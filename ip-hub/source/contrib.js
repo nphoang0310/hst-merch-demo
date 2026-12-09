@@ -10,7 +10,7 @@ class Component extends DCLogic {
       tierOpts: Object.values(TIERS).map(t => ({ full: t.full, desc: t.desc, color: t.color, on: S.tierSel === t.id, bd: S.tierSel === t.id ? t.color : '#2a2d33', select: () => this.setState({ tierSel: t.id }) })), isD3: S.tierSel === 'D3',
       steps: STEPS.map((t,k) => ({ t, no: k + 1, bar: k <= S.step ? '#f2b632' : '#2a2d33', color: k === S.step ? '#fff' : '#7d8088' })),
       st: { s0: S.step === 0, s1: S.step === 1, s2: S.step === 2, s3: S.step === 3, s4: S.step === 4 },
-      roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D'],['Bảo tàng / đơn vị giữ hiện vật','Cung cấp dữ liệu gốc, thẩm định']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#2a2d33', bg: S.role === k ? '#1f1a0f' : '#0d0e10', select: () => this.setState({ role: k }) })),
+      roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#2a2d33', bg: S.role === k ? '#1f1a0f' : '#0d0e10', select: () => this.setState({ role: k }) })),
       addFile: () => this.setState({ files: Math.min(2, S.files + 1) }),
       files: FILES.slice(0, S.files).map(([name,size],k) => ({ name, size, pct: '100%', status: k === 0 ? '✓ Đạt chuẩn 8K' : '✓ Đã tải', color: '#5fae7a' })),
       agree: S.agree, toggleAgree: e => this.setState({ agree: e.target.checked }),
@@ -18,14 +18,6 @@ class Component extends DCLogic {
       back: () => this.setState({ step: Math.max(0, S.step - 1) }), noBack: S.step === 0 || S.step === 4,
       next: () => this.setState({ step: S.step + 1 }), nextTxt: S.step === 3 ? 'Gửi thẩm định' : 'Tiếp tục →', blocked,
       notDone: S.step < 4, done: S.step === 4, restart: () => this.setState({ step: 0, files: 0, agree: false }),
-      mine: [
-        ['a-chim-muong.jpg','Chim, thú trên mặt trống – ảnh cận','IPH-IMG-000214','Đã xuất bản','#5fae7a',412,'Miễn phí'],
-        ['a-nguoi-long-chim.jpg','Người hóa trang lông chim – ảnh cận','IPH-IMG-000220','Đã xuất bản','#5fae7a',38,fmtVnd(5700000)],
-        ['a-trung-bay.jpg','Không gian trưng bày chuyên đề','IPH-IMG-000501','Đã xuất bản','#5fae7a',9,fmtVnd(810000)],
-        ['a-mat-trong.jpg','Hoa văn trống Cổ Loa – ảnh 8K','IPH-SUB-0388','Đang thẩm định','#f2b632',0,'—']
-      ].map(([img,name,code,status,color,sold,rev]) => ({ img: IMG + img, name, code, status, color, sold, rev })),
-      total: fmtVnd(14260000),
-      bars: [['T6',1.2],['T7',1.9],['T8',2.1],['T9',2.6],['T10',3.0],['T11',3.46]].map(([m,v],k) => ({ m, v: String(v).replace('.', ',') + 'tr', full: v + ' triệu đồng', h: Math.round(v / 3.6 * 100) + '%', bg: k === 5 ? '#f2b632' : '#5a4a24' })),
       specs: [['3D',['≥ 500k đa giác, lưới kín','Texture PBR ≥ 4K','GLB + OBJ/STL']],['Hình ảnh',['≥ 6.000 px cạnh dài','TIFF 16-bit, profile màu','Không watermark']],['Vector',['AI/EPS + SVG','Nét đã outline','Đặt tên layer']],['Video',['≥ 4K, 25 fps','Không nhạc có bản quyền','MP4/ProRes']],['Tư liệu',['PDF/A, WAV 48 kHz','Có nguồn trích dẫn','Không chứa dữ liệu cá nhân']]].map(([t,items]) => ({ t, items, bg: TYPE_BG[t], fg: t === '3D' ? '#111' : '#fff' }))
     };
   }

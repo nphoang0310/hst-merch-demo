@@ -111,7 +111,7 @@ textarea.inp{min-height:100px;resize:vertical}
 </ol>
 <div class="panel" style="padding: 28px">
 <sc-if value="{{ st.s0 }}"><div style="display: flex; flex-direction: column; gap: 16px"><strong class="mont" style="font-size: 18px">Bạn đóng góp với tư cách</strong>
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.select }}" aria-pressed="{{ r.on }}" style="text-align: left; padding: 18px; border-radius: 8px; border: 1px solid {{ r.bd }}; background: {{ r.bg }}; color: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><strong>{{ r.t }}</strong><span class="muted" style="font-size: 12px">{{ r.d }}</span></button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.select }}" aria-pressed="{{ r.on }}" style="text-align: left; padding: 18px; border-radius: 8px; border: 1px solid {{ r.bd }}; background: {{ r.bg }}; color: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><strong>{{ r.t }}</strong><span class="muted" style="font-size: 12px">{{ r.d }}</span></button></sc-for></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><label class="lbl">Họ tên / Tên tổ chức<input class="inp" value="[Tên người đóng góp]"></label><label class="lbl">Số CCCD / Mã số thuế<input class="inp" placeholder="Dùng để chi trả doanh thu"></label></div></div></sc-if>
 <sc-if value="{{ st.s1 }}"><div style="display: flex; flex-direction: column; gap: 16px"><strong class="mont" style="font-size: 18px">Tải file lên</strong>
 <button onClick="{{ addFile }}" style="border: 2px dashed #4b4e56; border-radius: 10px; padding: 36px; background: #1b1c20; color: #cfd0d4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="font-size: 28px; color: #f2b632">⇪</span><strong>Kéo thả file hoặc bấm để chọn</strong><span class="muted" style="font-size: 12px">GLB, OBJ, STL, FBX · TIFF, PSD, PNG · AI, EPS, SVG · MP4, MOV · PDF, WAV — tối đa 5 GB/file</span></button>
@@ -131,27 +131,12 @@ textarea.inp{min-height:100px;resize:vertical}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><label class="lbl">Giá mua lẻ đề xuất<input class="inp" value="300.000"></label><label class="lbl">Cho phép chỉnh sửa/phái sinh<select class="inp"><option>Có</option><option>Không</option></select></label></div>
 <div class="panel" style="padding: 14px; font-size: 13px; color: #cfd0d4; line-height: 1.7">File của bạn được bán theo hai cách: <strong style="color: #fff">mua lẻ</strong> (bạn nhận 60% giá bán) và <strong style="color: #fff">tải bằng gói thuê bao</strong> (bạn nhận 60% phần doanh thu gói chia theo lượt tải, khoảng 7.500 đ mỗi lượt). Người dùng nhận cùng một quyền sử dụng chuẩn.</div>
 <label style="display: flex; gap: 10px; font-size: 13px; color: #cfd0d4; align-items: flex-start"><input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}" style="accent-color: #f2b632; margin-top: 3px">Tôi cam kết thông tin quyền là đúng và đồng ý Thỏa thuận người đóng góp phiên bản 1.0, chia doanh thu 60% cho người đóng góp.</label></div></sc-if>
-<sc-if value="{{ st.s4 }}"><div style="display: flex; flex-direction: column; gap: 18px"><strong class="mont" style="font-size: 18px; color: #f2b632">✓ Đã gửi hồ sơ IPH-SUB-2026-0388</strong><span class="p" style="margin: 0">Theo dõi tiến độ thẩm định tại đây và trong email. Thời gian xử lý trung bình 5–7 ngày làm việc.</span>
+<sc-if value="{{ st.s4 }}"><div style="display: flex; flex-direction: column; gap: 18px"><strong class="mont" style="font-size: 18px; color: #f2b632">✓ Đã gửi hồ sơ IPH-SUB-2026-0388</strong><span class="p" style="margin: 0">Theo dõi tiến độ thẩm định và doanh thu trong <a href="tai-khoan.html#du-lieu" style="color: #e0b04a">Tài khoản của tôi → Dữ liệu & doanh thu</a> và qua email. Thời gian xử lý trung bình 5–7 ngày làm việc.</span>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px"><sc-for list="{{ review }}" as="r" hint-placeholder-count="5"><li class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 4px; border-color: {{ r.bd }}"><span style="font-size: 12px; color: {{ r.color }}">{{ r.s }}</span><strong style="font-size: 13px">{{ r.t }}</strong><span class="muted" style="font-size: 12px">{{ r.d }}</span></li></sc-for></ol></div></sc-if>
 <div style="display: flex; justify-content: space-between; margin-top: 24px; border-top: 1px solid #35373e; padding-top: 20px">
 <button class="btn btn-ghost" onClick="{{ back }}" disabled="{{ noBack }}">← Quay lại</button>
 <sc-if value="{{ notDone }}"><button class="btn" onClick="{{ next }}" disabled="{{ blocked }}">{{ nextTxt }}</button></sc-if>
 <sc-if value="{{ done }}"><button class="btn" onClick="{{ restart }}">Gửi thêm dữ liệu</button></sc-if>
-</div>
-</div>
-</section>
-
-<section class="wrap" style="padding-top: 64px">
-<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Bảng điều khiển</span><h2 class="h2">Dữ liệu và doanh thu của tôi</h2></div><span class="muted" style="font-size: 13px">Kỳ đối soát: tháng 11/2026</span></div>
-<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px">
-<div class="panel" style="padding: 8px 18px">
-<sc-for list="{{ mine }}" as="m" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 56px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #35373e"><img src="{{ m.img }}" alt="" style="width: 56px; height: 42px; object-fit: cover; border-radius: 4px; background: #1b1c20"><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{ m.name }}</strong><span class="muted" style="font-size: 12px">{{ m.code }} · {{ m.sold }} lượt bán</span></span><span class="chip" style="color: {{ m.color }}; border-color: {{ m.color }}">{{ m.status }}</span><strong style="font-size: 14px; width: 110px; text-align: right">{{ m.rev }}</strong></div></sc-for>
-</div>
-<div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 13px">Doanh thu được chia (6 tháng)</span><strong class="mont" style="font-size: 30px; color: #f2b632">{{ total }}</strong>
-<div style="display: flex; align-items: flex-end; gap: 10px; height: 150px; border-bottom: 1px solid #3b3d44"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%"><span class="muted" style="font-size: 11px">{{ b.v }}</span><span title="{{ b.full }}" style="width: 100%; height: {{ b.h }}; background: {{ b.bg }}; border-radius: 3px 3px 0 0"></span></div></sc-for></div>
-<div style="display: flex; gap: 10px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><span class="muted" style="flex: 1; text-align: center; font-size: 11px">{{ b.m }}</span></sc-for></div>
-<a href="#" class="btn btn-ghost" style="justify-content: center">Xuất báo cáo đối soát</a>
 </div>
 </div>
 </section>
@@ -259,7 +244,7 @@ class Component extends DCLogic {
       tierOpts: Object.values(TIERS).map(t => ({ full: t.full, desc: t.desc, color: t.color, on: S.tierSel === t.id, bd: S.tierSel === t.id ? t.color : '#3b3d44', select: () => this.setState({ tierSel: t.id }) })), isD3: S.tierSel === 'D3',
       steps: STEPS.map((t,k) => ({ t, no: k + 1, bar: k <= S.step ? '#f2b632' : '#3b3d44', color: k === S.step ? '#fff' : '#7d8088' })),
       st: { s0: S.step === 0, s1: S.step === 1, s2: S.step === 2, s3: S.step === 3, s4: S.step === 4 },
-      roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D'],['Bảo tàng / đơn vị giữ hiện vật','Cung cấp dữ liệu gốc, thẩm định']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#3b3d44', bg: S.role === k ? '#3a2f1b' : '#1b1c20', select: () => this.setState({ role: k }) })),
+      roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#3b3d44', bg: S.role === k ? '#3a2f1b' : '#1b1c20', select: () => this.setState({ role: k }) })),
       addFile: () => this.setState({ files: Math.min(2, S.files + 1) }),
       files: FILES.slice(0, S.files).map(([name,size],k) => ({ name, size, pct: '100%', status: k === 0 ? '✓ Đạt chuẩn 8K' : '✓ Đã tải', color: '#5fae7a' })),
       agree: S.agree, toggleAgree: e => this.setState({ agree: e.target.checked }),
@@ -267,14 +252,6 @@ class Component extends DCLogic {
       back: () => this.setState({ step: Math.max(0, S.step - 1) }), noBack: S.step === 0 || S.step === 4,
       next: () => this.setState({ step: S.step + 1 }), nextTxt: S.step === 3 ? 'Gửi thẩm định' : 'Tiếp tục →', blocked,
       notDone: S.step < 4, done: S.step === 4, restart: () => this.setState({ step: 0, files: 0, agree: false }),
-      mine: [
-        ['a-chim-muong.jpg','Chim, thú trên mặt trống – ảnh cận','IPH-IMG-000214','Đã xuất bản','#5fae7a',412,'Miễn phí'],
-        ['a-nguoi-long-chim.jpg','Người hóa trang lông chim – ảnh cận','IPH-IMG-000220','Đã xuất bản','#5fae7a',38,fmtVnd(5700000)],
-        ['a-trung-bay.jpg','Không gian trưng bày chuyên đề','IPH-IMG-000501','Đã xuất bản','#5fae7a',9,fmtVnd(810000)],
-        ['a-mat-trong.jpg','Hoa văn trống Cổ Loa – ảnh 8K','IPH-SUB-0388','Đang thẩm định','#f2b632',0,'—']
-      ].map(([img,name,code,status,color,sold,rev]) => ({ img: IMG + img, name, code, status, color, sold, rev })),
-      total: fmtVnd(14260000),
-      bars: [['T6',1.2],['T7',1.9],['T8',2.1],['T9',2.6],['T10',3.0],['T11',3.46]].map(([m,v],k) => ({ m, v: String(v).replace('.', ',') + 'tr', full: v + ' triệu đồng', h: Math.round(v / 3.6 * 100) + '%', bg: k === 5 ? '#f2b632' : '#5a4a24' })),
       specs: [['3D',['≥ 500k đa giác, lưới kín','Texture PBR ≥ 4K','GLB + OBJ/STL']],['Hình ảnh',['≥ 6.000 px cạnh dài','TIFF 16-bit, profile màu','Không watermark']],['Vector',['AI/EPS + SVG','Nét đã outline','Đặt tên layer']],['Video',['≥ 4K, 25 fps','Không nhạc có bản quyền','MP4/ProRes']],['Tư liệu',['PDF/A, WAV 48 kHz','Có nguồn trích dẫn','Không chứa dữ liệu cá nhân']]].map(([t,items]) => ({ t, items, bg: TYPE_BG[t], fg: t === '3D' ? '#111' : '#fff' }))
     };
   }

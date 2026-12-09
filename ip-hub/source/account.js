@@ -1,7 +1,7 @@
 /*@LIB*/
-const TABS = [['overview','Tổng quan',''],['owned','File đã sở hữu','4'],['plan','Gói thuê bao',''],['downloads','Lịch sử tải','5'],['orders','Đơn hàng','3'],['saved','Đã lưu','3'],['showcase','Gửi Showcase',''],['profile','Hồ sơ & hóa đơn','']];
+const TABS = [['overview','Tổng quan',''],['owned','File đã sở hữu','4'],['plan','Gói thuê bao',''],['downloads','Lịch sử tải','5'],['orders','Đơn hàng','3'],['saved','Đã lưu','3'],['showcase','Gửi Showcase',''],['contrib','Dữ liệu & doanh thu','4'],['profile','Hồ sơ & hóa đơn','']];
 class Component extends DCLogic {
-  constructor(p){ super(p); const h = location.hash.slice(1); this.state = { tab: h === 'bao-cao' ? 'showcase' : TABS.some(t => t[0] === h) ? h : 'overview', cert: null, reported: false, plan: 'pro', cancelled: false }; }
+  constructor(p){ super(p); const h = location.hash.slice(1); this.state = { tab: h === 'bao-cao' ? 'showcase' : h === 'du-lieu' ? 'contrib' : TABS.some(t => t[0] === h) ? h : 'overview', cert: null, reported: false, plan: 'pro', cancelled: false }; }
   renderVals(){
     const S = this.state;
     const OWN = [[0,'CN-2026-00731','05/12/2026','Tải bằng gói Pro'],[9,'CN-2026-00688','15/11/2026','Mua lẻ, ' + fmtVnd(ASSETS[9].price)],[10,'CN-2026-00512','03/10/2026','Tải bằng gói Pro'],[4,'CN-2026-00418','21/09/2026','Miễn phí, CC BY']];
@@ -20,6 +20,14 @@ class Component extends DCLogic {
       active: !S.cancelled, cancelled: S.cancelled, cancel: () => this.setState({ cancelled: true }), resume: () => this.setState({ cancelled: false }),
       dls: [[0,'GLB, 248 MB','05/12/2026 09:12','Gói Pro'],[0,'STL, 96 MB','05/12/2026 09:14','Gói Pro (tải lại, không trừ lượt)'],[9,'AI, 8 MB','16/11/2026 14:02','Mua lẻ'],[10,'SVG, 5 MB','03/10/2026 10:40','Gói Pro'],[4,'TIFF, 95 MB','21/09/2026 16:30','Miễn phí']].map(([k,file,date,lic]) => ({ name: ASSETS[k].name, file, date, lic })),
       orders: [['DH-IPH-2026-1201','Gói Pro tháng 12','01/12/2026',499000],['DH-IPH-2026-1115','Mua lẻ: Hoa văn mặt trời 14 cánh','15/11/2026',200000],['DH-IPH-2026-1101','Gói Pro tháng 11','01/11/2026',499000]].map(([id,items,date,v]) => ({ id, items, date, total: fmtVnd(v) })),
+      mine: [
+        ['a-chim-muong.jpg','Chim, thú trên mặt trống – ảnh cận','IPH-IMG-000214','Đã xuất bản','#5fae7a',412,'Miễn phí'],
+        ['a-nguoi-long-chim.jpg','Người hóa trang lông chim – ảnh cận','IPH-IMG-000220','Đã xuất bản','#5fae7a',38,fmtVnd(5700000)],
+        ['a-trung-bay.jpg','Không gian trưng bày chuyên đề','IPH-IMG-000501','Đã xuất bản','#5fae7a',9,fmtVnd(810000)],
+        ['a-mat-trong.jpg','Hoa văn trống Cổ Loa – ảnh 8K','IPH-SUB-0388','Đang thẩm định','#f2b632',0,'—']
+      ].map(([img,name,code,status,color,sold,rev]) => ({ img: IMG + img, name, code, status, color, sold, rev })),
+      total: fmtVnd(14260000),
+      bars: [['T6',1.2],['T7',1.9],['T8',2.1],['T9',2.6],['T10',3.0],['T11',3.46]].map(([m,v],k) => ({ m, v: String(v).replace('.', ',') + 'tr', full: v + ' triệu đồng', h: Math.round(v / 3.6 * 100) + '%', bg: k === 5 ? '#f2b632' : '#5a4a24' })),
       saved: [ASSETS[12], ASSETS[11], ASSETS[2]],
       notReported: !S.reported, reported: S.reported, report: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ reported: true }); }
     };

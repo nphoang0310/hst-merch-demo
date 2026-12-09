@@ -150,6 +150,20 @@ textarea.inp{min-height:100px;resize:vertical}
 <sc-if value="{{ reported }}"><div class="panel" style="padding: 22px; color: #5fae7a">✓ Đã gửi. HST sẽ báo lại khi sản phẩm xuất hiện trên Showcase.</div></sc-if>
 </div></sc-if>
 
+<sc-if value="{{ t.contrib }}"><div id="du-lieu" style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><span style="display: flex; flex-direction: column; gap: 6px"><h1 class="h1" style="font-size: 28px">Dữ liệu & doanh thu</h1><span class="p" style="margin: 0; font-size: 14px">Hồ sơ bạn đã đóng góp, trạng thái thẩm định và doanh thu được chia. <span class="muted" style="font-size: 13px">Kỳ đối soát: tháng 11/2026</span></span></span><a href="dong-gop.html#gui" class="btn">Gửi dữ liệu mới</a></div>
+<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px">
+<div class="panel" style="padding: 8px 18px">
+<sc-for list="{{ mine }}" as="m" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 56px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #35373e"><img src="{{ m.img }}" alt="" style="width: 56px; height: 42px; object-fit: cover; border-radius: 4px; background: #1b1c20"><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{ m.name }}</strong><span class="muted" style="font-size: 12px">{{ m.code }} · {{ m.sold }} lượt bán</span></span><span class="chip" style="color: {{ m.color }}; border-color: {{ m.color }}">{{ m.status }}</span><strong style="font-size: 14px; width: 110px; text-align: right">{{ m.rev }}</strong></div></sc-for>
+</div>
+<div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span class="muted" style="font-size: 13px">Doanh thu được chia (6 tháng)</span><strong class="mont" style="font-size: 30px; color: #f2b632">{{ total }}</strong>
+<div style="display: flex; align-items: flex-end; gap: 10px; height: 150px; border-bottom: 1px solid #3b3d44"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%"><span class="muted" style="font-size: 11px">{{ b.v }}</span><span title="{{ b.full }}" style="width: 100%; height: {{ b.h }}; background: {{ b.bg }}; border-radius: 3px 3px 0 0"></span></div></sc-for></div>
+<div style="display: flex; gap: 10px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><span class="muted" style="flex: 1; text-align: center; font-size: 11px">{{ b.m }}</span></sc-for></div>
+<a href="#" class="btn btn-ghost" style="justify-content: center">Xuất báo cáo đối soát</a>
+</div>
+</div>
+</div></sc-if>
+
 <sc-if value="{{ t.profile }}"><div style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Hồ sơ & hóa đơn</h1>
 <div class="panel" style="padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
 <label class="lbl">Loại tài khoản<select class="inp"><option>Doanh nghiệp</option><option>Cá nhân</option><option>Bảo tàng / đối tác</option></select></label>
@@ -161,7 +175,7 @@ textarea.inp{min-height:100px;resize:vertical}
 </div></sc-if>
 
 <sc-if value="{{ t.saved }}"><div style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Bộ sưu tập đã lưu</h1>
-<div class="grid-assets" style="grid-template-columns: repeat(3, 1fr)"><sc-for list="{{ saved }}" as="a" hint-placeholder-count="3"><a class="acard" href="chi-tiet.html">
+<div class="grid-assets" style="grid-template-columns: repeat(3, 1fr)"><sc-for list="{{ saved }}" as="a" hint-placeholder-count="3"><a class="acard" href="chi-tiet.html?ma={{ a.code }}">
 <span class="acard-img"><img src="{{ a.img }}" alt="{{ a.name }}" style="object-position: {{ a.pos }}"><span class="badge" style="background: {{ a.badgeBg }}; color: {{ a.badgeFg }}">{{ a.type }}</span></span>
 <span class="acard-body"><strong class="acard-name">{{ a.name }}</strong><span class="acard-meta"><span><b title="Dạng dữ liệu" style="color: {{ a.tierColor }}; font-weight: 700">{{ a.tierTag }}</b> · {{ a.fmtTxt }}</span><span title="Lượt tải"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"></path></svg> {{ a.dlTxt }}</span></span>
 <span class="acard-foot"><span class="acard-price"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e0b04a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2 3 2 3-.6 3-2"></path></svg>{{ a.priceTxt }}</span><span class="acard-cart" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg></span></span></span>
@@ -255,9 +269,9 @@ ASSETS.forEach(a => { const src = ASSETS.find(x => x.code === a.srcRef); a.src =
   a.derived = []; });
 ASSETS.forEach(a => { if (a.src) a.src.derived.push(a); });
 
-const TABS = [['overview','Tổng quan',''],['owned','File đã sở hữu','4'],['plan','Gói thuê bao',''],['downloads','Lịch sử tải','5'],['orders','Đơn hàng','3'],['saved','Đã lưu','3'],['showcase','Gửi Showcase',''],['profile','Hồ sơ & hóa đơn','']];
+const TABS = [['overview','Tổng quan',''],['owned','File đã sở hữu','4'],['plan','Gói thuê bao',''],['downloads','Lịch sử tải','5'],['orders','Đơn hàng','3'],['saved','Đã lưu','3'],['showcase','Gửi Showcase',''],['contrib','Dữ liệu & doanh thu','4'],['profile','Hồ sơ & hóa đơn','']];
 class Component extends DCLogic {
-  constructor(p){ super(p); const h = location.hash.slice(1); this.state = { tab: h === 'bao-cao' ? 'showcase' : TABS.some(t => t[0] === h) ? h : 'overview', cert: null, reported: false, plan: 'pro', cancelled: false }; }
+  constructor(p){ super(p); const h = location.hash.slice(1); this.state = { tab: h === 'bao-cao' ? 'showcase' : h === 'du-lieu' ? 'contrib' : TABS.some(t => t[0] === h) ? h : 'overview', cert: null, reported: false, plan: 'pro', cancelled: false }; }
   renderVals(){
     const S = this.state;
     const OWN = [[0,'CN-2026-00731','05/12/2026','Tải bằng gói Pro'],[9,'CN-2026-00688','15/11/2026','Mua lẻ, ' + fmtVnd(ASSETS[9].price)],[10,'CN-2026-00512','03/10/2026','Tải bằng gói Pro'],[4,'CN-2026-00418','21/09/2026','Miễn phí, CC BY']];
@@ -276,6 +290,14 @@ class Component extends DCLogic {
       active: !S.cancelled, cancelled: S.cancelled, cancel: () => this.setState({ cancelled: true }), resume: () => this.setState({ cancelled: false }),
       dls: [[0,'GLB, 248 MB','05/12/2026 09:12','Gói Pro'],[0,'STL, 96 MB','05/12/2026 09:14','Gói Pro (tải lại, không trừ lượt)'],[9,'AI, 8 MB','16/11/2026 14:02','Mua lẻ'],[10,'SVG, 5 MB','03/10/2026 10:40','Gói Pro'],[4,'TIFF, 95 MB','21/09/2026 16:30','Miễn phí']].map(([k,file,date,lic]) => ({ name: ASSETS[k].name, file, date, lic })),
       orders: [['DH-IPH-2026-1201','Gói Pro tháng 12','01/12/2026',499000],['DH-IPH-2026-1115','Mua lẻ: Hoa văn mặt trời 14 cánh','15/11/2026',200000],['DH-IPH-2026-1101','Gói Pro tháng 11','01/11/2026',499000]].map(([id,items,date,v]) => ({ id, items, date, total: fmtVnd(v) })),
+      mine: [
+        ['a-chim-muong.jpg','Chim, thú trên mặt trống – ảnh cận','IPH-IMG-000214','Đã xuất bản','#5fae7a',412,'Miễn phí'],
+        ['a-nguoi-long-chim.jpg','Người hóa trang lông chim – ảnh cận','IPH-IMG-000220','Đã xuất bản','#5fae7a',38,fmtVnd(5700000)],
+        ['a-trung-bay.jpg','Không gian trưng bày chuyên đề','IPH-IMG-000501','Đã xuất bản','#5fae7a',9,fmtVnd(810000)],
+        ['a-mat-trong.jpg','Hoa văn trống Cổ Loa – ảnh 8K','IPH-SUB-0388','Đang thẩm định','#f2b632',0,'—']
+      ].map(([img,name,code,status,color,sold,rev]) => ({ img: IMG + img, name, code, status, color, sold, rev })),
+      total: fmtVnd(14260000),
+      bars: [['T6',1.2],['T7',1.9],['T8',2.1],['T9',2.6],['T10',3.0],['T11',3.46]].map(([m,v],k) => ({ m, v: String(v).replace('.', ',') + 'tr', full: v + ' triệu đồng', h: Math.round(v / 3.6 * 100) + '%', bg: k === 5 ? '#f2b632' : '#5a4a24' })),
       saved: [ASSETS[12], ASSETS[11], ASSETS[2]],
       notReported: !S.reported, reported: S.reported, report: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ reported: true }); }
     };
