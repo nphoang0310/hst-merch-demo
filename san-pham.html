@@ -21,6 +21,33 @@ button,a{font-family:inherit}
 @media (max-width:760px){.hero-title{font-size:40px !important}.hide-sm{display:none !important}}
 @media (prefers-reduced-motion:reduce){.card-img{transition:none}}
 .dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;background:#fff;border:1px solid #e6e6e6;box-shadow:0 12px 28px rgba(0,0,0,.08);padding:10px 0;z-index:30;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:400}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 22px;font-size:14px;white-space:nowrap}.dd-menu a:hover{background:#f6f6f6}.dd-menu .dd-all{border-top:1px solid #eee;margin-top:6px;padding-top:12px;font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9a702f}
+.h1{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;line-height:1.15;text-transform:uppercase}
+.h2{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:28px;line-height:1.25;text-transform:uppercase}
+.h3{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+.lead{margin:0;font-size:17px;line-height:1.7;color:#3a3a3c}
+.p{margin:0;font-size:15px;line-height:1.75;color:#3a3a3c}
+.muted{color:#6b6b70}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;border:1px solid #000;cursor:pointer;background:#000;color:#fff}
+.btn:hover{color:#fff;background:#333}
+.btn-line{background:#fff;color:#000}.btn-line:hover{background:#f6f6f6;color:#000}
+.inp{width:100%;box-sizing:border-box;border:1px solid #cfcfd4;background:#fff;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;color:#1d1f22;border-radius:0}
+.inp:focus{border-color:#1d1f22;outline:none}
+textarea.inp{min-height:110px;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+.crumb{font-size:13px;color:#6b6b70;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#6b6b70}
+.tab{background:#fff;border:1px solid #dcdcdc;padding:9px 16px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;color:#1d1f22}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:#1d1f22;color:#fff;border-color:#1d1f22}
+.ph{background:#efe9e1;border:1px dashed #b9ad9c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6b5d48;text-align:center;font-size:13px;padding:16px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f3ece3;padding:5px 10px;font-size:12px;font-weight:500;color:#1d1f22}
+.rule{border:0;border-top:1px solid #e6e6e6;margin:0}
+.prose h2{font-family:Montserrat,sans-serif;font-size:22px;font-weight:700;margin:36px 0 12px;line-height:1.3}
+.prose h3{font-size:17px;font-weight:600;margin:24px 0 8px}
+.prose p,.prose li{font-size:16px;line-height:1.8;color:#2f2f33;margin:0 0 14px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 14px}
+.prose blockquote{margin:28px 0;padding:4px 0 4px 24px;border-left:3px solid #9a702f;font-size:20px;line-height:1.6;font-style:italic;color:#1d1f22}
+.prose figure{margin:28px 0}.prose figcaption{font-size:13px;color:#6b6b70;margin-top:8px}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1d1f22; background: #fff; min-width: 320px">
@@ -28,7 +55,7 @@ button,a{font-family:inherit}
 <!-- 1.1 Thanh thông báo -->
 <div style="background: #000; color: #fff; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; font-size: 13px; font-weight: 500">
 <span>Miễn phí giao hàng đơn từ 500.000 đ, áp dụng đến 31/12/2026</span>
-<a href="#" style="color: #fff; text-decoration: underline">Xem chi tiết</a>
+<a href="chinh-sach.html" style="color: #fff; text-decoration: underline">Xem chi tiết</a>
 </div>
 
 <!-- 1.1 Header -->
@@ -41,16 +68,16 @@ button,a{font-family:inherit}
 <span class="hide-sm" style="width: 1px; height: 16px; background: #e6e6e6"></span>
 <button aria-label="Tìm kiếm" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
 <button aria-label="Tài khoản" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
-<button aria-label="Giỏ hàng, 1 sản phẩm" style="position: relative; background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; border-radius: 8px; background: #000; color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center">1</span></button>
+<a href="gio-hang.html" aria-label="Giỏ hàng, 1 sản phẩm" style="position: relative; display: block; padding: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; border-radius: 8px; background: #000; color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center">1</span></a>
 </div>
 </div>
 <nav aria-label="Menu chính" style="position: relative; z-index: 20; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 44px; padding: 10px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em">
 <a href="index.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Trang chủ</a>
 <div class="dd"><a href="san-pham.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid #000; font-weight: 700">Sản phẩm <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="san-pham.html">Trang sức</a><a href="san-pham.html">Thời trang lụa</a><a href="san-pham.html">Phụ kiện</a><a href="san-pham.html">Văn phòng phẩm</a><a href="san-pham.html">Đồ trang trí</a><a class="dd-all" href="san-pham.html">Xem tất cả sản phẩm</a></div></div>
-<div class="dd"><a href="san-pham.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Bộ sưu tập <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="san-pham.html">Di sản Đông Sơn</a><a href="san-pham.html">Thăng Long</a><a href="san-pham.html">Dân gian Việt Nam</a><a class="dd-all" href="index.html">Câu chuyện các bộ sưu tập</a></div></div>
-<a href="index.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Tin tức</a>
-<a href="#" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Về chúng tôi</a>
-<a href="#" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Đối tác</a>
+<div class="dd"><a href="bo-suu-tap.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Bộ sưu tập <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="bo-suu-tap.html">Di sản Đông Sơn</a><a href="bo-suu-tap.html">Thăng Long</a><a href="bo-suu-tap.html">Dân gian Việt Nam</a><a class="dd-all" href="san-pham.html">Mua theo bộ sưu tập</a></div></div>
+<div class="dd"><a href="ve-chung-toi.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Về chúng tôi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="ve-chung-toi.html">Sứ mệnh &amp; câu chuyện</a><a href="ve-chung-toi.html">Đội ngũ &amp; các mốc</a><a href="ve-chung-toi.html">Chứng nhận &amp; bảo hộ</a><a href="ve-chung-toi.html">Cách nhận biết hàng thật</a><a class="dd-all" href="lien-he.html">Liên hệ &amp; điểm bán</a></div></div>
+<a href="doi-tac.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Đối tác</a>
+<a href="tin-tuc.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Tin tức</a>
 </nav>
 </header>
 
@@ -190,8 +217,8 @@ button,a{font-family:inherit}
 <img src="assets/img/logo.png" alt="Logo HST" style="height: 96px; width: auto; align-self: flex-start">
 <p style="margin: 0; font-size: 15px; font-weight: 500">Di sản Việt trong đời sống hôm nay</p>
 </div>
-<nav aria-label="Về chúng tôi" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Về chúng tôi</strong><a href="#">Giới thiệu</a><a href="san-pham.html">Sản phẩm</a><a href="san-pham.html">Bộ sưu tập</a><a href="#">Tin tức</a><a href="#">Liên hệ</a></nav>
-<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Hỗ trợ</strong><a href="#">Hướng dẫn mua hàng</a><a href="#">Chính sách đổi trả</a><a href="#">Câu hỏi thường gặp</a></nav>
+<nav aria-label="Về chúng tôi" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Về chúng tôi</strong><a href="ve-chung-toi.html">Giới thiệu</a><a href="san-pham.html">Sản phẩm</a><a href="bo-suu-tap.html">Bộ sưu tập</a><a href="tin-tuc.html">Tin tức</a><a href="doi-tac.html">Đối tác</a><a href="lien-he.html">Liên hệ &amp; điểm bán</a></nav>
+<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Hỗ trợ</strong><a href="chinh-sach.html">Hướng dẫn mua hàng</a><a href="chinh-sach.html">Chính sách đổi trả</a><a href="chinh-sach.html">Vận chuyển</a><a href="chinh-sach.html">Bảo mật &amp; điều khoản</a><a href="cau-hoi-thuong-gap.html">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#nhan-biet">Cách nhận biết hàng thật</a></nav>
 <div style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px; font-weight: 600">Kết nối với chúng tôi</strong>
 <div style="display: flex; gap: 4px; margin-left: -10px">
 <a href="#" aria-label="Facebook" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>

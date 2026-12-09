@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>HST – Liên hệ & điểm bán</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1d1f22;text-decoration:none}a:hover{color:#9a702f}
+button,a{font-family:inherit}
+:focus-visible{outline:2px solid #9a702f;outline-offset:2px}
+.card-img{transition:transform .5s ease}.card:hover .card-img{transform:scale(1.04)}
+@media (max-width:760px){.hero-title{font-size:40px !important}.hide-sm{display:none !important}}
+@media (prefers-reduced-motion:reduce){.card-img{transition:none}}
+.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;background:#fff;border:1px solid #e6e6e6;box-shadow:0 12px 28px rgba(0,0,0,.08);padding:10px 0;z-index:30;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:400}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 22px;font-size:14px;white-space:nowrap}.dd-menu a:hover{background:#f6f6f6}.dd-menu .dd-all{border-top:1px solid #eee;margin-top:6px;padding-top:12px;font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9a702f}
+.h1{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;line-height:1.15;text-transform:uppercase}
+.h2{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:28px;line-height:1.25;text-transform:uppercase}
+.h3{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+.lead{margin:0;font-size:17px;line-height:1.7;color:#3a3a3c}
+.p{margin:0;font-size:15px;line-height:1.75;color:#3a3a3c}
+.muted{color:#6b6b70}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;border:1px solid #000;cursor:pointer;background:#000;color:#fff}
+.btn:hover{color:#fff;background:#333}
+.btn-line{background:#fff;color:#000}.btn-line:hover{background:#f6f6f6;color:#000}
+.inp{width:100%;box-sizing:border-box;border:1px solid #cfcfd4;background:#fff;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;color:#1d1f22;border-radius:0}
+.inp:focus{border-color:#1d1f22;outline:none}
+textarea.inp{min-height:110px;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+.crumb{font-size:13px;color:#6b6b70;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#6b6b70}
+.tab{background:#fff;border:1px solid #dcdcdc;padding:9px 16px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;color:#1d1f22}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:#1d1f22;color:#fff;border-color:#1d1f22}
+.ph{background:#efe9e1;border:1px dashed #b9ad9c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6b5d48;text-align:center;font-size:13px;padding:16px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f3ece3;padding:5px 10px;font-size:12px;font-weight:500;color:#1d1f22}
+.rule{border:0;border-top:1px solid #e6e6e6;margin:0}
+.prose h2{font-family:Montserrat,sans-serif;font-size:22px;font-weight:700;margin:36px 0 12px;line-height:1.3}
+.prose h3{font-size:17px;font-weight:600;margin:24px 0 8px}
+.prose p,.prose li{font-size:16px;line-height:1.8;color:#2f2f33;margin:0 0 14px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 14px}
+.prose blockquote{margin:28px 0;padding:4px 0 4px 24px;border-left:3px solid #9a702f;font-size:20px;line-height:1.6;font-style:italic;color:#1d1f22}
+.prose figure{margin:28px 0}.prose figcaption{font-size:13px;color:#6b6b70;margin-top:8px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1d1f22; background: #fff; min-width: 320px">
+
+<!-- 1.1 Thanh thông báo -->
+<div style="background: #000; color: #fff; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; font-size: 13px; font-weight: 500">
+<span>Miễn phí giao hàng đơn từ 500.000 đ, áp dụng đến 31/12/2026</span>
+<a href="chinh-sach.html" style="color: #fff; text-decoration: underline">Xem chi tiết</a>
+</div>
+
+<!-- 1.1 Header -->
+<header style="border-bottom: 1px solid #e6e6e6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px 0; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center">
+<div></div>
+<a href="index.html" aria-label="HST – về trang chủ"><img src="assets/img/logo.png" alt="Logo HST" style="height: 76px; width: auto; display: block"></a>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px">
+<button style="display: flex; align-items: center; gap: 4px; background: none; border: 0; font-size: 13px; font-weight: 500; color: #1d1f22; padding: 10px 8px; cursor: pointer" aria-label="Chọn ngôn ngữ và tiền tệ">VI / VND <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<span class="hide-sm" style="width: 1px; height: 16px; background: #e6e6e6"></span>
+<button aria-label="Tìm kiếm" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
+<button aria-label="Tài khoản" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
+<a href="gio-hang.html" aria-label="Giỏ hàng, 1 sản phẩm" style="position: relative; display: block; padding: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; border-radius: 8px; background: #000; color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center">1</span></a>
+</div>
+</div>
+<nav aria-label="Menu chính" style="position: relative; z-index: 20; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 44px; padding: 10px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em">
+<a href="index.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Trang chủ</a>
+<div class="dd"><a href="san-pham.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Sản phẩm <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="san-pham.html">Trang sức</a><a href="san-pham.html">Thời trang lụa</a><a href="san-pham.html">Phụ kiện</a><a href="san-pham.html">Văn phòng phẩm</a><a href="san-pham.html">Đồ trang trí</a><a class="dd-all" href="san-pham.html">Xem tất cả sản phẩm</a></div></div>
+<div class="dd"><a href="bo-suu-tap.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Bộ sưu tập <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="bo-suu-tap.html">Di sản Đông Sơn</a><a href="bo-suu-tap.html">Thăng Long</a><a href="bo-suu-tap.html">Dân gian Việt Nam</a><a class="dd-all" href="san-pham.html">Mua theo bộ sưu tập</a></div></div>
+<div class="dd"><a href="ve-chung-toi.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid #000; font-weight: 700">Về chúng tôi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="ve-chung-toi.html">Sứ mệnh &amp; câu chuyện</a><a href="ve-chung-toi.html">Đội ngũ &amp; các mốc</a><a href="ve-chung-toi.html">Chứng nhận &amp; bảo hộ</a><a href="ve-chung-toi.html">Cách nhận biết hàng thật</a><a class="dd-all" href="lien-he.html">Liên hệ &amp; điểm bán</a></div></div>
+<a href="doi-tac.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Đối tác</a>
+<a href="tin-tuc.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Tin tức</a>
+</nav>
+</header>
+<main class="wrap" style="padding-top: 20px">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Trang chủ</a><span aria-hidden="true">›</span><a href="ve-chung-toi.html">Về chúng tôi</a><span aria-hidden="true">›</span><span style="color: #1d1f22">Liên hệ &amp; điểm bán</span></nav>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 0 40px; max-width: 720px">
+<h1 class="h1">Liên hệ &amp; hệ thống điểm bán</h1>
+<p class="lead">Mua trực tiếp tại quầy bảo tàng, di tích và cửa hàng đối tác, hoặc gửi câu hỏi cho đội ngũ chăm sóc khách hàng.</p>
+</div>
+
+<!-- Hệ thống điểm bán -->
+<section aria-labelledby="h-store">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px">
+<h2 id="h-store" class="h2" style="font-size: 22px">Điểm bán</h2>
+<div role="tablist" aria-label="Tỉnh/thành" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ cities }}" as="c" hint-placeholder-count="3"><button class="tab" role="tab" aria-selected="{{ c.on }}" onClick="{{ c.select }}">{{ c.name }} <span style="opacity: .6">{{ c.count }}</span></button></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 0; border: 1px solid #e6e6e6; height: 520px">
+<ul style="list-style: none; margin: 0; padding: 0; overflow: auto; border-right: 1px solid #e6e6e6">
+<sc-for list="{{ stores }}" as="s" hint-placeholder-count="4">
+<li><button onClick="{{ s.select }}" aria-pressed="{{ s.on }}" style="width: 100%; text-align: left; background: {{ s.bg }}; border: 0; border-left: 3px solid {{ s.bar }}; border-bottom: 1px solid #e6e6e6; padding: 18px 20px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font-family: Inter, sans-serif; color: #1d1f22">
+<span style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><strong style="font-size: 15px; font-weight: 600">{{ s.name }}</strong><span class="chip" style="flex: none">{{ s.type }}</span></span>
+<span style="font-size: 13px; color: #3a3a3c">{{ s.addr }}</span>
+<span style="font-size: 13px; color: {{ s.openColor }}">{{ s.hours }}</span>
+</button></li>
+</sc-for>
+</ul>
+<div style="position: relative; background: #eef0ea; overflow: hidden">
+<svg width="100%" height="100%" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 120 C150 90 260 180 600 140" stroke="#d6dccf" stroke-width="18" fill="none"></path><path d="M120 0 C160 200 90 360 180 520" stroke="#dfe3d8" stroke-width="12" fill="none"></path><path d="M0 380 C200 340 380 420 600 360" stroke="#d6dccf" stroke-width="10" fill="none"></path><path d="M420 0 L380 520" stroke="#e3e6dd" stroke-width="8"></path><path d="M260 240 C330 220 380 260 460 250" stroke="#bcd3e0" stroke-width="22" fill="none"></path></svg>
+<sc-for list="{{ stores }}" as="s" hint-placeholder-count="4"><button onClick="{{ s.select }}" aria-label="{{ s.name }}" style="position: absolute; left: {{ s.x }}; top: {{ s.y }}; transform: translate(-50%, -100%); background: none; border: 0; padding: 0; cursor: pointer"><span style="display: block; width: {{ s.pin }}px; height: {{ s.pin }}px"><svg width="100%" height="100%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z" fill="{{ s.pinFill }}"></path><circle cx="12" cy="10" r="2.6" fill="#fff"></circle></svg></span></button></sc-for>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 20px; background: #fff; padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.1)">
+<span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">{{ cur.name }}</strong><span style="font-size: 13px; color: #3a3a3c">{{ cur.addr }} · {{ cur.phone }}</span></span>
+<a href="#" class="btn" style="padding: 11px 18px; font-size: 13px">Chỉ đường</a>
+</div>
+<span style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,.85); padding: 4px 8px; font-size: 11px; color: #6b6b70">Bản đồ minh họa</span>
+</div>
+</div>
+</section>
+
+<!-- Form liên hệ -->
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; padding-top: 88px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2" style="font-size: 22px">Gửi câu hỏi cho HST</h2>
+<p class="p">Đội ngũ chăm sóc khách hàng trả lời trong giờ làm việc, thường trong vòng 24 giờ. Với đơn quà tặng doanh nghiệp, hãy ghi số lượng và thời hạn cần hàng.</p>
+<div style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #e6e6e6; padding-top: 20px; font-size: 14px; line-height: 1.6">
+<span><strong>Hotline</strong><br>[Số hotline] · 8:00 – 21:00 mỗi ngày</span>
+<span><strong>Email</strong><br>[Email CSKH]</span>
+<span><strong>Văn phòng</strong><br>[Địa chỉ trụ sở]</span>
+<span><strong>Quà tặng doanh nghiệp</strong><br>[Email B2B] · [Số điện thoại B2B]</span>
+</div>
+<a href="cau-hoi-thuong-gap.html" style="font-size: 14px; font-weight: 600; text-decoration: underline">Xem câu hỏi thường gặp trước khi gửi</a>
+</div>
+<div>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ send }}" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<label class="lbl">Họ tên<input class="inp" autocomplete="name"></label>
+<label class="lbl">Số điện thoại<input class="inp" type="tel" autocomplete="tel"></label>
+<label class="lbl" style="grid-column: span 2">Email<input class="inp" type="email" autocomplete="email"></label>
+<label class="lbl" style="grid-column: span 2">Chủ đề<select class="inp"><option>Hỏi về sản phẩm</option><option>Đơn hàng &amp; giao hàng</option><option>Đổi trả</option><option>Quà tặng doanh nghiệp</option><option>Hợp tác</option><option>Khác</option></select></label>
+<label class="lbl" style="grid-column: span 2">Nội dung<textarea class="inp" style="min-height: 140px"></textarea></label>
+<button class="btn" type="submit" style="grid-column: span 2">Gửi</button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #f3ece3; padding: 40px 32px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 18px">Đã nhận câu hỏi của bạn</strong><span class="p">HST sẽ trả lời qua email trong vòng 24 giờ làm việc.</span></div></sc-if>
+</div>
+</section>
+</main>
+<div style="height: 96px"></div>
+
+<footer style="background: #f6f6f6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+<img src="assets/img/logo.png" alt="Logo HST" style="height: 96px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; font-weight: 500">Di sản Việt trong đời sống hôm nay</p>
+</div>
+<nav aria-label="Về chúng tôi" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Về chúng tôi</strong><a href="ve-chung-toi.html">Giới thiệu</a><a href="san-pham.html">Sản phẩm</a><a href="bo-suu-tap.html">Bộ sưu tập</a><a href="tin-tuc.html">Tin tức</a><a href="doi-tac.html">Đối tác</a><a href="lien-he.html">Liên hệ &amp; điểm bán</a></nav>
+<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Hỗ trợ</strong><a href="chinh-sach.html">Hướng dẫn mua hàng</a><a href="chinh-sach.html">Chính sách đổi trả</a><a href="chinh-sach.html">Vận chuyển</a><a href="chinh-sach.html">Bảo mật &amp; điều khoản</a><a href="cau-hoi-thuong-gap.html">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#nhan-biet">Cách nhận biết hàng thật</a></nav>
+<div style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px; font-weight: 600">Kết nối với chúng tôi</strong>
+<div style="display: flex; gap: 4px; margin-left: -10px">
+<a href="#" aria-label="Facebook" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+<a href="#" aria-label="Instagram" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a>
+<a href="#" aria-label="TikTok" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"></path><path d="M14 3c0 3 2 5 5 5"></path></svg></a>
+<a href="#" aria-label="YouTube" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg></a>
+</div></div>
+</div>
+<div style="border-top: 1px solid #dcdcdc; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
+<span style="font-size: 12px; color: #6b6b70">©2026 HST. All rights reserved.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #6b6b70">Công ty [Tên pháp nhân] · MST [Mã số thuế] · [Địa chỉ trụ sở]<br>Hotline [Số hotline] · [Email CSKH]</p>
+<span style="display: inline-flex; align-items: center; gap: 6px; background: #0a6fb0; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 9px; font-weight: 700; line-height: 1.25"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>ĐÃ THÔNG BÁO<br>BỘ CÔNG THƯƠNG</span>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2030}}'>
+const IMG = {'7ff0b39cc924858319efc0dca4fd2826': 'logo.png', '67041471dae82c16efc8bbec7a6bf7f9': 'hero-trong-dong.jpg', '99c2218de6761ee06fcf2614c243a658': 'tin-tuc-trien-lam.jpg', '4e295f57741c127d0d4eaf7a13049cf3': 'bst-dong-son.jpg', 'b75fc4427cb2536a26c23f8f2f29ebac': 'bst-thang-long.jpg', '102fd48ae16ff970f3ae9f37f3dd78e5': 'bst-dan-gian.jpg', 'ab45ae948cf9e150e9a5dfa22f0f78d1': 'sp-vong-tay.jpg', '32d48eb1a358c18341d538b21e7fc721': 'sp-khan-lua.jpg', '8acb24b241fe567504ba1110fbf0cd21': 'sp-so-tay.jpg', '142e775c6e84a1543710621e5b4261aa': 'sp-khuyen-tai.jpg', '4a6c1f365e9c6360bf4596e7c26cfbd1': 'sp-tui-vai.jpg', '29953968563332b043e3cdb9bb1ff816': 'sp-moc-khoa.jpg', '00dc3dabb01c53aeb4cdaac0e25a8a22': 'sp-quat-lua.jpg', '8c0154a129469f5f9dee2d43e29ad472': 'sp-but-ky.jpg', '82ad163f324fd99bec2641cd0c90c725': 'sp-moc-khoa-canh.jpg', '4755d7a8dcfcd9ca5324162dd9da83fc': 'sp-moc-khoa-khoen.jpg'};
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { city: 'Hà Nội', sel: 0, sent: false }; }
+  renderVals(){
+    const S = this.state;
+    const ST = [
+      ['Quầy lưu niệm Bảo tàng Lịch sử Quốc gia','Quầy bảo tàng','Hà Nội','[Địa chỉ], Hoàn Kiếm, Hà Nội','8:00 – 17:00, nghỉ thứ Hai',true,'38%','34%'],
+      ['Quầy quà tặng Văn Miếu – Quốc Tử Giám','Quầy di tích','Hà Nội','[Địa chỉ], Đống Đa, Hà Nội','8:00 – 17:00 mỗi ngày',true,'22%','46%'],
+      ['Cửa hàng HST Phố cổ','Cửa hàng','Hà Nội','[Địa chỉ], Hoàn Kiếm, Hà Nội','9:00 – 21:30 mỗi ngày',true,'52%','26%'],
+      ['Cửa hàng đối tác sân bay Nội Bài','Đối tác','Hà Nội','Nhà ga T2, Sóc Sơn, Hà Nội','Theo giờ bay',true,'70%','58%'],
+      ['Cửa hàng đối tác Quận 1','Đối tác','TP. Hồ Chí Minh','[Địa chỉ], Quận 1, TP. Hồ Chí Minh','9:00 – 21:00 mỗi ngày',true,'46%','40%'],
+      ['Quầy quà tặng Đại Nội','Quầy di tích','Huế','[Địa chỉ], TP. Huế','Tạm đóng cửa đến 15/01/2027',false,'40%','44%']
+    ].map(([name,type,city,addr,hours,open,x,y]) => ({ name, type, city, addr, hours, open, x, y, phone: '[Số điện thoại]' }));
+    const list = ST.filter(s => s.city === S.city);
+    const sel = Math.min(S.sel, list.length - 1);
+    return {
+      cities: ['Hà Nội','TP. Hồ Chí Minh','Huế'].map(name => ({ name, on: S.city === name, count: ST.filter(s => s.city === name).length, select: () => this.setState({ city: name, sel: 0 }) })),
+      stores: list.map((s,k) => Object.assign({}, s, { on: k === sel, bg: k === sel ? '#f6f6f6' : '#fff', bar: k === sel ? '#1d1f22' : 'transparent',
+        openColor: s.open ? '#1f6b34' : '#c00000', pin: k === sel ? 40 : 30, pinFill: k === sel ? '#c00000' : '#1d1f22', select: () => this.setState({ sel: k }) })),
+      cur: list[sel],
+      sent: S.sent, notSent: !S.sent,
+      send: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

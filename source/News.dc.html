@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>HST – Tin tức</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1d1f22;text-decoration:none}a:hover{color:#9a702f}
+button,a{font-family:inherit}
+:focus-visible{outline:2px solid #9a702f;outline-offset:2px}
+.card-img{transition:transform .5s ease}.card:hover .card-img{transform:scale(1.04)}
+@media (max-width:760px){.hero-title{font-size:40px !important}.hide-sm{display:none !important}}
+@media (prefers-reduced-motion:reduce){.card-img{transition:none}}
+.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;background:#fff;border:1px solid #e6e6e6;box-shadow:0 12px 28px rgba(0,0,0,.08);padding:10px 0;z-index:30;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:400}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 22px;font-size:14px;white-space:nowrap}.dd-menu a:hover{background:#f6f6f6}.dd-menu .dd-all{border-top:1px solid #eee;margin-top:6px;padding-top:12px;font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9a702f}
+.h1{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;line-height:1.15;text-transform:uppercase}
+.h2{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:28px;line-height:1.25;text-transform:uppercase}
+.h3{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+.lead{margin:0;font-size:17px;line-height:1.7;color:#3a3a3c}
+.p{margin:0;font-size:15px;line-height:1.75;color:#3a3a3c}
+.muted{color:#6b6b70}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;border:1px solid #000;cursor:pointer;background:#000;color:#fff}
+.btn:hover{color:#fff;background:#333}
+.btn-line{background:#fff;color:#000}.btn-line:hover{background:#f6f6f6;color:#000}
+.inp{width:100%;box-sizing:border-box;border:1px solid #cfcfd4;background:#fff;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;color:#1d1f22;border-radius:0}
+.inp:focus{border-color:#1d1f22;outline:none}
+textarea.inp{min-height:110px;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+.crumb{font-size:13px;color:#6b6b70;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#6b6b70}
+.tab{background:#fff;border:1px solid #dcdcdc;padding:9px 16px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;color:#1d1f22}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:#1d1f22;color:#fff;border-color:#1d1f22}
+.ph{background:#efe9e1;border:1px dashed #b9ad9c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6b5d48;text-align:center;font-size:13px;padding:16px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f3ece3;padding:5px 10px;font-size:12px;font-weight:500;color:#1d1f22}
+.rule{border:0;border-top:1px solid #e6e6e6;margin:0}
+.prose h2{font-family:Montserrat,sans-serif;font-size:22px;font-weight:700;margin:36px 0 12px;line-height:1.3}
+.prose h3{font-size:17px;font-weight:600;margin:24px 0 8px}
+.prose p,.prose li{font-size:16px;line-height:1.8;color:#2f2f33;margin:0 0 14px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 14px}
+.prose blockquote{margin:28px 0;padding:4px 0 4px 24px;border-left:3px solid #9a702f;font-size:20px;line-height:1.6;font-style:italic;color:#1d1f22}
+.prose figure{margin:28px 0}.prose figcaption{font-size:13px;color:#6b6b70;margin-top:8px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1d1f22; background: #fff; min-width: 320px">
+
+<!-- 1.1 Thanh thông báo -->
+<div style="background: #000; color: #fff; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; font-size: 13px; font-weight: 500">
+<span>Miễn phí giao hàng đơn từ 500.000 đ, áp dụng đến 31/12/2026</span>
+<a href="Policy.dc.html" style="color: #fff; text-decoration: underline">Xem chi tiết</a>
+</div>
+
+<!-- 1.1 Header -->
+<header style="border-bottom: 1px solid #e6e6e6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px 0; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center">
+<div></div>
+<a href="Main.dc.html" aria-label="HST – về trang chủ"><img src="/_blob/7ff0b39cc924858319efc0dca4fd2826" alt="Logo HST" style="height: 76px; width: auto; display: block"></a>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px">
+<button style="display: flex; align-items: center; gap: 4px; background: none; border: 0; font-size: 13px; font-weight: 500; color: #1d1f22; padding: 10px 8px; cursor: pointer" aria-label="Chọn ngôn ngữ và tiền tệ">VI / VND <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<span class="hide-sm" style="width: 1px; height: 16px; background: #e6e6e6"></span>
+<button aria-label="Tìm kiếm" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
+<button aria-label="Tài khoản" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
+<a href="Cart.dc.html" aria-label="Giỏ hàng, 1 sản phẩm" style="position: relative; display: block; padding: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; border-radius: 8px; background: #000; color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center">1</span></a>
+</div>
+</div>
+<nav aria-label="Menu chính" style="position: relative; z-index: 20; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 44px; padding: 10px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em">
+<a href="Main.dc.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Trang chủ</a>
+<div class="dd"><a href="Products.dc.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Sản phẩm <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="Products.dc.html">Trang sức</a><a href="Products.dc.html">Thời trang lụa</a><a href="Products.dc.html">Phụ kiện</a><a href="Products.dc.html">Văn phòng phẩm</a><a href="Products.dc.html">Đồ trang trí</a><a class="dd-all" href="Products.dc.html">Xem tất cả sản phẩm</a></div></div>
+<div class="dd"><a href="Collection.dc.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Bộ sưu tập <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="Collection.dc.html">Di sản Đông Sơn</a><a href="Collection.dc.html">Thăng Long</a><a href="Collection.dc.html">Dân gian Việt Nam</a><a class="dd-all" href="Products.dc.html">Mua theo bộ sưu tập</a></div></div>
+<div class="dd"><a href="About.dc.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Về chúng tôi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="About.dc.html">Sứ mệnh &amp; câu chuyện</a><a href="About.dc.html">Đội ngũ &amp; các mốc</a><a href="About.dc.html">Chứng nhận &amp; bảo hộ</a><a href="About.dc.html">Cách nhận biết hàng thật</a><a class="dd-all" href="Contact.dc.html">Liên hệ &amp; điểm bán</a></div></div>
+<a href="Partners.dc.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Đối tác</a>
+<a href="News.dc.html" style="padding: 8px 0 12px; border-bottom: 2px solid #000; font-weight: 700">Tin tức</a>
+</nav>
+</header>
+<main>
+<!-- 1.7.3 Đầu trang: tiêu đề, banner, breadcrumb -->
+<section aria-label="Đầu trang" style="position: relative; height: 300px; overflow: hidden; background: #1d1f22">
+<img src="/_blob/99c2218de6761ee06fcf2614c243a658" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55">
+<div class="wrap" style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding-bottom: 44px; color: #fff">
+<nav aria-label="Breadcrumb" style="font-size: 13px; display: flex; gap: 8px"><a href="Main.dc.html" style="color: #fff">Trang chủ</a><span aria-hidden="true">›</span><span>Tin tức</span></nav>
+<h1 class="h1" style="font-size: 48px">Tin tức</h1>
+<p style="margin: 0; font-size: 16px; max-width: 620px; line-height: 1.6">Câu chuyện di sản, tin ra mắt bộ sưu tập, sự kiện và triển lãm của HST cùng các bảo tàng, làng nghề.</p>
+</div>
+</section>
+
+<div class="wrap">
+<!-- Bài nổi bật (ghim) -->
+<sc-if value="{{ showFeatured }}" hint-placeholder-val="{{ true }}">
+<a href="Article.dc.html" class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); margin-top: 48px; background: #f6f6f6; color: #1d1f22">
+<div style="aspect-ratio: 16 / 9; overflow: hidden"><img class="card-img" src="{{ featured.img }}" alt="{{ featured.t }}" style="width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ featured.pos }}"></div>
+<div style="padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<span style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="chip" style="background: #1d1f22; color: #fff">Nổi bật</span><span class="eyebrow">{{ featured.cat }}</span></span>
+<strong style="font-size: 28px; line-height: 1.3; font-weight: 600">{{ featured.t }}</strong>
+<span class="p">{{ featured.sapo }}</span>
+<span style="font-size: 13px" class="muted">{{ featured.date }} · {{ featured.read }} phút đọc · {{ featured.viewsTxt }} lượt xem</span>
+<span class="btn" style="align-self: flex-start; margin-top: 6px">Đọc bài</span>
+</div>
+</a>
+</sc-if>
+
+<!-- Tab chuyên mục + tìm kiếm + sắp xếp -->
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-bottom: 20px; border-bottom: 1px solid #e6e6e6">
+<div role="tablist" aria-label="Chuyên mục" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ cats }}" as="ct" hint-placeholder-count="7"><button class="tab" role="tab" aria-selected="{{ ct.on }}" onClick="{{ ct.select }}">{{ ct.name }} <span style="opacity: .6">{{ ct.count }}</span></button></sc-for>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<label style="position: relative; display: block; width: 260px"><span style="position: absolute; left: -9999px">Tìm bài viết</span>
+<input id="news-search" class="inp" type="search" placeholder="Tìm theo tiêu đề hoặc tag" value="{{ q }}" onInput="{{ search }}" style="padding-left: 38px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b6b70" stroke-width="1.8" aria-hidden="true" style="position: absolute; left: 12px; top: 13px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></label>
+<sc-for list="{{ sorts }}" as="s" hint-placeholder-count="2"><button class="tab" aria-pressed="{{ s.on }}" onClick="{{ s.select }}">{{ s.label }}</button></sc-for>
+</div>
+</div>
+<p class="muted" style="margin: 16px 0 0; font-size: 14px">{{ catDesc }}</p>
+
+<!-- Thẻ tin -->
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 44px 24px; padding-top: 28px">
+<sc-for list="{{ items }}" as="n" hint-placeholder-count="6">
+<a href="Article.dc.html" class="card" style="display: flex; flex-direction: column; gap: 10px; color: #1d1f22">
+<div style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #f6f6f6; margin-bottom: 6px">
+<img class="card-img" src="{{ n.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ n.pos }}">
+<sc-if value="{{ n.isEvent }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 12px; left: 12px; background: {{ n.evBg }}; color: #fff; font-size: 11px; font-weight: 600; padding: 4px 8px">{{ n.evState }}</span></sc-if>
+</div>
+<span style="font-size: 13px" class="muted"><span style="color: #9a702f; font-weight: 600">{{ n.cat }}</span> · {{ n.date }}</span>
+<strong style="font-size: 19px; line-height: 1.4; font-weight: 600">{{ n.t }}</strong>
+<span style="font-size: 14px; line-height: 1.65; color: #3a3a3c">{{ n.sapo }}</span>
+<sc-if value="{{ n.isEvent }}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #e6e6e6; padding-top: 10px; font-size: 13px">
+<span style="display: flex; gap: 8px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9a702f" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{ n.when }}</span>
+<span style="display: flex; gap: 8px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9a702f" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>{{ n.where }}</span>
+</span>
+</sc-if>
+<sc-if value="{{ n.isPress }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px" class="muted">Nguồn: {{ n.source }}</span></sc-if>
+</a>
+</sc-for>
+</div>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 28px; padding: 56px 24px; background: #f6f6f6; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<strong style="font-family: Montserrat, sans-serif; text-transform: uppercase">Không tìm thấy bài viết</strong>
+<span class="muted" style="font-size: 14px">Thử từ khóa khác hoặc chọn chuyên mục “Tất cả”.</span>
+<button class="btn btn-line" onClick="{{ reset }}">Xem tất cả bài viết</button>
+</div>
+</sc-if>
+
+<!-- Phân trang: nút Xem thêm -->
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 52px">
+<span class="muted" style="font-size: 13px">Đang xem {{ shown }} / {{ total }} bài viết</span>
+<sc-if value="{{ hasMore }}" hint-placeholder-val="{{ true }}"><button class="btn btn-line" onClick="{{ more }}">Xem thêm bài viết</button></sc-if>
+</div>
+</div>
+
+<!-- Đăng ký nhận tin (dùng chung với trang chủ) -->
+<section class="wrap" style="margin-top: 88px">
+<div style="background: #f3ece3; padding: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Bản tin HST</span><strong class="h2" style="font-size: 24px">Nhận câu chuyện di sản mỗi tháng</strong><span class="p">Bài viết mới, lịch sự kiện và ưu đãi dành riêng cho người đăng ký.</span></div>
+<sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 0"><input class="inp" type="email" placeholder="Email của bạn" aria-label="Email"><button class="btn" onClick="{{ subscribe }}" style="flex: none">Đăng ký</button></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #3a3a3c"><input type="checkbox" style="margin-top: 3px; accent-color: #1d1f22">Tôi đồng ý nhận thông tin từ HST và đã đọc Chính sách bảo mật. Thời điểm đồng ý được lưu theo Nghị định 13/2023/NĐ-CP.</label>
+</div>
+</sc-if>
+<sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 15px; font-weight: 500">Cảm ơn bạn đã đăng ký. HST đã gửi email xác nhận.</div></sc-if>
+</div>
+</section>
+</main>
+<div style="height: 96px"></div>
+
+<footer style="background: #f6f6f6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+<img src="/_blob/7ff0b39cc924858319efc0dca4fd2826" alt="Logo HST" style="height: 96px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; font-weight: 500">Di sản Việt trong đời sống hôm nay</p>
+</div>
+<nav aria-label="Về chúng tôi" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Về chúng tôi</strong><a href="About.dc.html">Giới thiệu</a><a href="Products.dc.html">Sản phẩm</a><a href="Collection.dc.html">Bộ sưu tập</a><a href="News.dc.html">Tin tức</a><a href="Partners.dc.html">Đối tác</a><a href="Contact.dc.html">Liên hệ &amp; điểm bán</a></nav>
+<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Hỗ trợ</strong><a href="Policy.dc.html">Hướng dẫn mua hàng</a><a href="Policy.dc.html">Chính sách đổi trả</a><a href="Policy.dc.html">Vận chuyển</a><a href="Policy.dc.html">Bảo mật &amp; điều khoản</a><a href="FAQ.dc.html">Câu hỏi thường gặp</a><a href="About.dc.html#nhan-biet">Cách nhận biết hàng thật</a></nav>
+<div style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px; font-weight: 600">Kết nối với chúng tôi</strong>
+<div style="display: flex; gap: 4px; margin-left: -10px">
+<a href="#" aria-label="Facebook" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+<a href="#" aria-label="Instagram" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a>
+<a href="#" aria-label="TikTok" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"></path><path d="M14 3c0 3 2 5 5 5"></path></svg></a>
+<a href="#" aria-label="YouTube" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg></a>
+</div></div>
+</div>
+<div style="border-top: 1px solid #dcdcdc; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
+<span style="font-size: 12px; color: #6b6b70">©2026 HST. All rights reserved.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #6b6b70">Công ty [Tên pháp nhân] · MST [Mã số thuế] · [Địa chỉ trụ sở]<br>Hotline [Số hotline] · [Email CSKH]</p>
+<span style="display: inline-flex; align-items: center; gap: 6px; background: #0a6fb0; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 9px; font-weight: 700; line-height: 1.25"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>ĐÃ THÔNG BÁO<br>BỘ CÔNG THƯƠNG</span>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { cat: 'Tất cả', q: '', sort: 'new', limit: 9, sub: false }; }
+  renderVals(){
+    const B = '/_blob/', S = this.state;
+    const CATS = [
+      ['Tất cả', 'Mọi bài viết của HST, mới nhất trước.'],
+      ['Tin HST', 'Hoạt động, hợp tác và thông báo của HST.'],
+      ['Ra mắt sản phẩm & bộ sưu tập', 'Sản phẩm mới, bộ sưu tập mới và phiên bản giới hạn.'],
+      ['Câu chuyện di sản', 'Đọc hiện vật, hoa văn và nghề truyền thống phía sau từng sản phẩm.'],
+      ['Sự kiện & triển lãm', 'Lịch sự kiện, triển lãm, workshop. Sự kiện đã qua được gắn nhãn “Đã diễn ra”.'],
+      ['Báo chí nói về HST', 'Bài báo viết về HST, đăng lại có ghi nguồn và link bài gốc.'],
+      ['Khuyến mãi', 'Ưu đãi theo mùa và chương trình quà tặng.']
+    ];
+    // [ảnh, vị trí ảnh, chuyên mục, tiêu đề, sapo, ngày (yyyy-mm-dd), lượt xem, phút đọc, tag, sự kiện {từ, đến, nơi}, nguồn, ghim]
+    const A = [
+      ['67041471dae82c16efc8bbec7a6bf7f9','70% center','Sự kiện & triển lãm','Không gian trải nghiệm “Di sản Đông Sơn” mở cửa cuối tuần này','Chạm tay vào bản sao trống đồng, xem quy trình đúc đồng và thử in hoa văn lên túi vải cùng nghệ nhân.','2026-12-01',3120,6,['trống đồng','Đông Sơn','workshop'],{ from: '2026-12-12', to: '2026-12-20', where: '[Địa điểm], Hà Nội' },'',true],
+      ['99c2218de6761ee06fcf2614c243a658','center','Sự kiện & triển lãm','Chuyên đề “Mùa đông lịch sử 1946 – Ký ức và Tri ân”','Hoạt động chào mừng Ngày Văn hóa Việt Nam (24/11) và hướng tới kỷ niệm 80 năm Ngày Toàn quốc kháng chiến.','2026-11-23',2450,4,['bảo tàng','triển lãm'],{ from: '2026-11-23', to: '2026-11-30', where: 'Bảo tàng Lịch sử Quốc gia, Hà Nội' },'',false],
+      ['b75fc4427cb2536a26c23f8f2f29ebac','70% 40%','Ra mắt sản phẩm & bộ sưu tập','Ra mắt bộ sưu tập Thăng Long: hoa sen và Khuê Văn Các trên lụa','Bộ sưu tập mới lấy cảm hứng từ kiến trúc và biểu tượng của kinh thành Thăng Long – Hà Nội.','2026-11-15',1980,5,['Thăng Long','lụa','quà Tết'],null,'',false],
+      ['4e295f57741c127d0d4eaf7a13049cf3','center','Câu chuyện di sản','Mặt trời và đàn chim Lạc: đọc hoa văn trên trống đồng Ngọc Lũ','Từ ngôi sao ở tâm mặt trống đến các vành người, chim, thú: hoa văn kể gì về đời sống cư dân Đông Sơn?','2026-11-02',4210,8,['trống đồng','Ngọc Lũ','hoa văn'],null,'',false],
+      ['4e295f57741c127d0d4eaf7a13049cf3','30% 30%','Báo chí nói về HST','Khi hiện vật bảo tàng bước vào đời sống thường ngày','Bài phỏng vấn về cách HST cùng bảo tàng và làng nghề đưa hoa văn di sản vào sản phẩm.','2026-10-28',1340,6,['báo chí'],null,'[Tên báo] – link bài gốc',false],
+      ['102fd48ae16ff970f3ae9f37f3dd78e5','70% 30%','Câu chuyện di sản','Giấy dó, màu điệp và một mùa tranh Tết','Đi cùng nghệ nhân làng tranh để hiểu vì sao mỗi màu trên tranh dân gian cần một bản khắc riêng.','2026-10-20',2760,7,['tranh dân gian','Đông Hồ','quà Tết'],null,'',false],
+      ['29953968563332b043e3cdb9bb1ff816','center','Khuyến mãi','Giảm 50% móc khóa Trống Đồng bản giới hạn đến hết tháng 12','Ưu đãi dành cho 200 chiếc đầu tiên, kèm hộp quà và thiệp kể câu chuyện hiện vật.','2026-10-15',5230,2,['ưu đãi','quà Tết'],null,'',false],
+      ['8c0154a129469f5f9dee2d43e29ad472','center','Tin HST','HST nhận đặt quà tặng doanh nghiệp dịp cuối năm','Khắc logo, đóng hộp và kèm thiệp câu chuyện hiện vật cho đơn từ 50 sản phẩm.','2026-10-05',980,3,['quà tặng doanh nghiệp'],null,'',false],
+      ['32d48eb1a358c18341d538b21e7fc721','center','Ra mắt sản phẩm & bộ sưu tập','Khăn lụa hoa văn Lạc Việt: từ bản vẽ đến tấm lụa','Hành trình 6 tháng chuyển đàn chim Lạc từ mặt trống sang tấm khăn lụa tơ tằm.','2026-09-22',1650,5,['lụa','chim Lạc'],null,'',false],
+      ['00dc3dabb01c53aeb4cdaac0e25a8a22','center','Sự kiện & triển lãm','Workshop vẽ quạt lụa cùng nghệ nhân','Buổi thực hành vẽ họa tiết dân gian lên quạt lụa, phù hợp cho gia đình có trẻ nhỏ.','2026-09-10',890,3,['workshop','tranh dân gian'],{ from: '2026-09-21', to: '2026-09-21', where: 'Trực tuyến qua Zoom' },'',false],
+      ['8acb24b241fe567504ba1110fbf0cd21','center','Tin HST','HST ký kết hợp tác cùng xưởng đúc đồng làng nghề','Hợp tác sản xuất các sản phẩm đồng mạ vàng, có tem truy xuất nguồn gốc cho từng lô.','2026-08-30',760,3,['làng nghề','đối tác'],null,'',false]
+    ];
+    const today = '2026-12-09';
+    const d = s => s.split('-').reverse().join('/');
+    const all = A.map(([img,pos,cat,t,sapo,date,views,read,tags,ev,source,pin],k) => {
+      const isEvent = !!ev, past = isEvent && ev.to < today, live = isEvent && ev.from <= today && ev.to >= today;
+      return { k, img: B+img, pos, cat, t, sapo, date: d(date), raw: date, views, viewsTxt: views.toLocaleString('vi-VN'), read, tags, pin, isEvent,
+        when: isEvent ? (ev.from === ev.to ? d(ev.from) : d(ev.from) + ' – ' + d(ev.to)) : '', where: isEvent ? ev.where : '',
+        evState: past ? 'Đã diễn ra' : live ? 'Đang diễn ra' : 'Sắp diễn ra', evBg: past ? '#6b6b70' : live ? '#c00000' : '#9a702f',
+        isPress: !!source, source };
+    });
+    const featured = all.find(a => a.pin);
+    const q = S.q.trim().toLowerCase();
+    const inCat = a => S.cat === 'Tất cả' || a.cat === S.cat;
+    const hit = a => !q || a.t.toLowerCase().includes(q) || a.tags.some(t => t.toLowerCase().includes(q));
+    const showFeatured = S.cat === 'Tất cả' && !q;
+    let list = all.filter(a => inCat(a) && hit(a) && !(showFeatured && a.pin));
+    list.sort(S.sort === 'new' ? (a,b) => b.raw.localeCompare(a.raw) : (a,b) => b.views - a.views);
+    const shown = Math.min(S.limit, list.length);
+    return {
+      featured, showFeatured,
+      cats: CATS.map(([name]) => ({ name, on: S.cat === name, count: name === 'Tất cả' ? all.length : all.filter(a => a.cat === name).length, select: () => this.setState({ cat: name, limit: 9 }) })),
+      catDesc: CATS.find(c => c[0] === S.cat)[1],
+      sorts: [['new','Mới nhất'],['views','Xem nhiều']].map(([id,label]) => ({ label, on: S.sort === id, select: () => this.setState({ sort: id }) })),
+      q: S.q, search: e => this.setState({ q: e.target.value, limit: 9 }),
+      items: list.slice(0, S.limit), total: list.length, shown, hasMore: list.length > S.limit, empty: list.length === 0,
+      more: () => this.setState({ limit: S.limit + 9 }),
+      reset: () => this.setState({ cat: 'Tất cả', q: '' }),
+      subscribed: S.sub, notSubscribed: !S.sub, subscribe: () => this.setState({ sub: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -60,9 +60,12 @@
     var root = document.getElementById('dc-root'), comp, queued = false;
     function render() {
       queued = false;
+      var a = document.activeElement, fid = a && a.id, s0 = null, s1 = null;
+      try { if (fid) { s0 = a.selectionStart; s1 = a.selectionEnd; } } catch (e) {}
       var frag = document.createDocumentFragment();
       build(tpl.content, [comp.renderVals()], frag);
       root.replaceChildren(frag);
+      if (fid) { var b = document.getElementById(fid); if (b) { b.focus(); try { if (s0 != null) b.setSelectionRange(s0, s1); } catch (e) {} } }
     }
     function DCLogic(p) { this.props = p || {}; this.state = {}; }
     DCLogic.prototype.setState = function (s) {
@@ -73,6 +76,7 @@
     comp = new Component(props);
     render();
     if (comp.componentDidMount) comp.componentDidMount();
+    if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

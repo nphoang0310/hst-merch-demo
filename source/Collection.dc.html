@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>HST – Bộ sưu tập</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1d1f22;text-decoration:none}a:hover{color:#9a702f}
+button,a{font-family:inherit}
+:focus-visible{outline:2px solid #9a702f;outline-offset:2px}
+.card-img{transition:transform .5s ease}.card:hover .card-img{transform:scale(1.04)}
+@media (max-width:760px){.hero-title{font-size:40px !important}.hide-sm{display:none !important}}
+@media (prefers-reduced-motion:reduce){.card-img{transition:none}}
+.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;background:#fff;border:1px solid #e6e6e6;box-shadow:0 12px 28px rgba(0,0,0,.08);padding:10px 0;z-index:30;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:400}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 22px;font-size:14px;white-space:nowrap}.dd-menu a:hover{background:#f6f6f6}.dd-menu .dd-all{border-top:1px solid #eee;margin-top:6px;padding-top:12px;font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9a702f}
+.h1{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;line-height:1.15;text-transform:uppercase}
+.h2{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:28px;line-height:1.25;text-transform:uppercase}
+.h3{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+.lead{margin:0;font-size:17px;line-height:1.7;color:#3a3a3c}
+.p{margin:0;font-size:15px;line-height:1.75;color:#3a3a3c}
+.muted{color:#6b6b70}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;border:1px solid #000;cursor:pointer;background:#000;color:#fff}
+.btn:hover{color:#fff;background:#333}
+.btn-line{background:#fff;color:#000}.btn-line:hover{background:#f6f6f6;color:#000}
+.inp{width:100%;box-sizing:border-box;border:1px solid #cfcfd4;background:#fff;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;color:#1d1f22;border-radius:0}
+.inp:focus{border-color:#1d1f22;outline:none}
+textarea.inp{min-height:110px;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+.crumb{font-size:13px;color:#6b6b70;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#6b6b70}
+.tab{background:#fff;border:1px solid #dcdcdc;padding:9px 16px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;color:#1d1f22}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:#1d1f22;color:#fff;border-color:#1d1f22}
+.ph{background:#efe9e1;border:1px dashed #b9ad9c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6b5d48;text-align:center;font-size:13px;padding:16px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f3ece3;padding:5px 10px;font-size:12px;font-weight:500;color:#1d1f22}
+.rule{border:0;border-top:1px solid #e6e6e6;margin:0}
+.prose h2{font-family:Montserrat,sans-serif;font-size:22px;font-weight:700;margin:36px 0 12px;line-height:1.3}
+.prose h3{font-size:17px;font-weight:600;margin:24px 0 8px}
+.prose p,.prose li{font-size:16px;line-height:1.8;color:#2f2f33;margin:0 0 14px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 14px}
+.prose blockquote{margin:28px 0;padding:4px 0 4px 24px;border-left:3px solid #9a702f;font-size:20px;line-height:1.6;font-style:italic;color:#1d1f22}
+.prose figure{margin:28px 0}.prose figcaption{font-size:13px;color:#6b6b70;margin-top:8px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1d1f22; background: #fff; min-width: 320px">
+
+<!-- 1.1 Thanh thông báo -->
+<div style="background: #000; color: #fff; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; font-size: 13px; font-weight: 500">
+<span>Miễn phí giao hàng đơn từ 500.000 đ, áp dụng đến 31/12/2026</span>
+<a href="Policy.dc.html" style="color: #fff; text-decoration: underline">Xem chi tiết</a>
+</div>
+
+<!-- 1.1 Header -->
+<header style="border-bottom: 1px solid #e6e6e6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px 0; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center">
+<div></div>
+<a href="Main.dc.html" aria-label="HST – về trang chủ"><img src="/_blob/7ff0b39cc924858319efc0dca4fd2826" alt="Logo HST" style="height: 76px; width: auto; display: block"></a>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px">
+<button style="display: flex; align-items: center; gap: 4px; background: none; border: 0; font-size: 13px; font-weight: 500; color: #1d1f22; padding: 10px 8px; cursor: pointer" aria-label="Chọn ngôn ngữ và tiền tệ">VI / VND <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<span class="hide-sm" style="width: 1px; height: 16px; background: #e6e6e6"></span>
+<button aria-label="Tìm kiếm" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
+<button aria-label="Tài khoản" style="background: none; border: 0; padding: 11px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
+<a href="Cart.dc.html" aria-label="Giỏ hàng, 1 sản phẩm" style="position: relative; display: block; padding: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; border-radius: 8px; background: #000; color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center">1</span></a>
+</div>
+</div>
+<nav aria-label="Menu chính" style="position: relative; z-index: 20; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 44px; padding: 10px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em">
+<a href="Main.dc.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Trang chủ</a>
+<div class="dd"><a href="Products.dc.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Sản phẩm <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="Products.dc.html">Trang sức</a><a href="Products.dc.html">Thời trang lụa</a><a href="Products.dc.html">Phụ kiện</a><a href="Products.dc.html">Văn phòng phẩm</a><a href="Products.dc.html">Đồ trang trí</a><a class="dd-all" href="Products.dc.html">Xem tất cả sản phẩm</a></div></div>
+<div class="dd"><a href="Collection.dc.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid #000; font-weight: 700">Bộ sưu tập <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="Collection.dc.html">Di sản Đông Sơn</a><a href="Collection.dc.html">Thăng Long</a><a href="Collection.dc.html">Dân gian Việt Nam</a><a class="dd-all" href="Products.dc.html">Mua theo bộ sưu tập</a></div></div>
+<div class="dd"><a href="About.dc.html" aria-haspopup="true" style="padding: 8px 0 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent">Về chúng tôi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="About.dc.html">Sứ mệnh &amp; câu chuyện</a><a href="About.dc.html">Đội ngũ &amp; các mốc</a><a href="About.dc.html">Chứng nhận &amp; bảo hộ</a><a href="About.dc.html">Cách nhận biết hàng thật</a><a class="dd-all" href="Contact.dc.html">Liên hệ &amp; điểm bán</a></div></div>
+<a href="Partners.dc.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Đối tác</a>
+<a href="News.dc.html" style="padding: 8px 0 12px; border-bottom: 2px solid transparent">Tin tức</a>
+</nav>
+</header>
+<main>
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px">
+<nav aria-label="Breadcrumb" class="crumb"><a href="Main.dc.html">Trang chủ</a><span aria-hidden="true">›</span><a href="Collection.dc.html">Bộ sưu tập</a><span aria-hidden="true">›</span><span style="color: #1d1f22">{{ c.name }}</span></nav>
+<div role="tablist" aria-label="Chọn bộ sưu tập" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button class="tab" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.select }}">{{ t.name }}</button></sc-for>
+</div>
+</div>
+
+<!-- 1.4 Banner bộ sưu tập (1920×600) -->
+<section aria-label="Banner bộ sưu tập" style="position: relative; height: 480px; overflow: hidden; background: #e9e6e1">
+<img src="{{ c.img }}" alt="{{ c.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ c.pos }}">
+<div style="position: absolute; inset: 0; background: {{ c.overlay }}"></div>
+<div class="wrap" style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding-bottom: 56px; color: {{ c.fg }}">
+<span style="font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">Bộ sưu tập</span>
+<h1 class="h1" style="font-size: 56px; max-width: 640px">{{ c.name }}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 520px">{{ c.tagline }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px">
+<a href="#sp-bst" class="btn" style="background: {{ c.btnBg }}; color: {{ c.btnFg }}; border-color: {{ c.btnBg }}">Xem {{ c.count }} sản phẩm</a>
+<span style="font-size: 14px">{{ c.status }}</span>
+</div>
+</div>
+</section>
+
+<!-- Giới thiệu bộ sưu tập + hiện vật liên quan -->
+<section class="wrap" style="padding-top: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 18px; grid-column: span 1">
+<span class="eyebrow">Câu chuyện bộ sưu tập</span>
+<h2 class="h2">{{ c.storyTitle }}</h2>
+<sc-for list="{{ c.story }}" as="para" hint-placeholder-count="3"><p class="p" style="font-size: 16px">{{ para }}</p></sc-for>
+<blockquote style="margin: 12px 0 0; padding: 4px 0 4px 22px; border-left: 3px solid #9a702f; font-size: 19px; line-height: 1.6; font-style: italic">{{ c.quote }}</blockquote>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 10px">
+<span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 26px; background: #d9cdbb; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #6b5d48">TK</span>
+<span style="font-size: 14px; line-height: 1.5"><strong>[Tên nhà thiết kế]</strong><br><span class="muted">{{ c.maker }}</span></span>
+</div>
+</div>
+<aside aria-label="Hiện vật gốc" style="background: #f6f6f6; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span class="eyebrow">Hiện vật / chủ đề liên quan</span>
+<div style="aspect-ratio: 16 / 10; overflow: hidden; background: #e9e6e1"><img src="{{ c.img }}" alt="{{ c.artifact }}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ c.pos }}; transform: scale(1.35)"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 20px; font-weight: 600">{{ c.artifact }}</strong><span class="chip" style="align-self: flex-start">{{ c.rank }}</span></div>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px 12px; font-size: 14px; line-height: 1.5">
+<sc-for list="{{ c.facts }}" as="f" hint-placeholder-count="3"><dt class="muted">{{ f.k }}</dt><dd style="margin: 0">{{ f.v }}</dd></sc-for>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ c.tags }}" as="tg" hint-placeholder-count="3"><span style="border: 1px solid #dcdcdc; background: #fff; padding: 4px 10px; font-size: 12px">{{ tg }}</span></sc-for></div>
+<a href="#" style="font-size: 14px; font-weight: 600; text-decoration: underline">Xem hồ sơ hiện vật trên HST IP Hub ↗</a>
+</aside>
+</section>
+
+<!-- Hoa văn -->
+<section class="wrap" style="padding-top: 88px">
+<span class="eyebrow">Từ hiện vật đến sản phẩm</span>
+<h2 class="h2" style="margin: 10px 0 32px">Hoa văn trong bộ sưu tập</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{ c.motifs }}" as="m" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="aspect-ratio: 4 / 3; overflow: hidden; background: #e9e6e1"><img src="{{ c.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ m.pos }}; transform: scale({{ m.zoom }}); transform-origin: {{ m.pos }}"></div>
+<span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 13px; color: #9a702f">{{ m.no }}</span>
+<strong class="h3">{{ m.t }}</strong>
+<p class="p" style="font-size: 14px">{{ m.d }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- Danh sách sản phẩm của bộ sưu tập -->
+<section id="sp-bst" class="wrap" style="padding-top: 88px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 32px">
+<h2 class="h2">Sản phẩm trong bộ sưu tập</h2>
+<a href="Products.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: underline">Lọc thêm trong trang Sản phẩm</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 40px 20px">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="4">
+<a class="card" href="Product.dc.html" style="display: flex; flex-direction: column; gap: 6px; color: #1d1f22">
+<div style="position: relative; aspect-ratio: 1 / 1; background: #f6f6f6; overflow: hidden; margin-bottom: 8px">
+<img class="card-img" src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 12px; left: 12px; background: {{ p.badgeBg }}; color: #fff; font-size: 11px; font-weight: 600; padding: 4px 8px">{{ p.badge }}</span></sc-if>
+</div>
+<span class="eyebrow" style="font-size: 11px">{{ p.coll }}</span>
+<span style="font-size: 15px; line-height: 1.4">{{ p.name }}</span>
+<span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 16px; color: {{ p.priceColor }}">{{ p.price }}</strong><sc-if value="{{ p.hasOld }}" hint-placeholder-val="{{ false }}"><s style="font-size: 13px; color: #6b6b70">{{ p.old }}</s></sc-if></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- Tin liên quan + bộ sưu tập khác -->
+<section class="wrap" style="padding-top: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px">
+<div>
+<h2 class="h2" style="font-size: 22px; margin-bottom: 24px">Tin tức về bộ sưu tập</h2>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{ c.news }}" as="n" hint-placeholder-count="2">
+<a href="Article.dc.html" style="display: flex; gap: 20px; align-items: flex-start">
+<img src="{{ n.img }}" alt="" style="width: 150px; height: 112px; object-fit: cover; flex: none">
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px" class="muted"><span style="color: #9a702f; font-weight: 600">{{ n.cat }}</span>, {{ n.date }}</span><strong style="font-size: 17px; line-height: 1.45; font-weight: 600">{{ n.t }}</strong></span>
+</a>
+</sc-for>
+</div>
+</div>
+<div>
+<h2 class="h2" style="font-size: 22px; margin-bottom: 24px">Bộ sưu tập khác</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<sc-for list="{{ others }}" as="o" hint-placeholder-count="2">
+<button class="card" onClick="{{ o.select }}" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 0; padding: 0; cursor: pointer; text-align: left; background: #e9e6e1">
+<img class="card-img" src="{{ o.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ o.pos }}">
+<span style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0) 65%)"></span>
+<span style="position: absolute; left: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 2px; color: #fff"><span style="font-size: 12px">Bộ sưu tập</span><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 17px">{{ o.name }}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+</main>
+<div style="height: 96px"></div>
+
+<footer style="background: #f6f6f6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+<img src="/_blob/7ff0b39cc924858319efc0dca4fd2826" alt="Logo HST" style="height: 96px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; font-weight: 500">Di sản Việt trong đời sống hôm nay</p>
+</div>
+<nav aria-label="Về chúng tôi" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Về chúng tôi</strong><a href="About.dc.html">Giới thiệu</a><a href="Products.dc.html">Sản phẩm</a><a href="Collection.dc.html">Bộ sưu tập</a><a href="News.dc.html">Tin tức</a><a href="Partners.dc.html">Đối tác</a><a href="Contact.dc.html">Liên hệ &amp; điểm bán</a></nav>
+<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 14px"><strong style="font-size: 15px; font-weight: 600">Hỗ trợ</strong><a href="Policy.dc.html">Hướng dẫn mua hàng</a><a href="Policy.dc.html">Chính sách đổi trả</a><a href="Policy.dc.html">Vận chuyển</a><a href="Policy.dc.html">Bảo mật &amp; điều khoản</a><a href="FAQ.dc.html">Câu hỏi thường gặp</a><a href="About.dc.html#nhan-biet">Cách nhận biết hàng thật</a></nav>
+<div style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px; font-weight: 600">Kết nối với chúng tôi</strong>
+<div style="display: flex; gap: 4px; margin-left: -10px">
+<a href="#" aria-label="Facebook" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+<a href="#" aria-label="Instagram" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a>
+<a href="#" aria-label="TikTok" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"></path><path d="M14 3c0 3 2 5 5 5"></path></svg></a>
+<a href="#" aria-label="YouTube" style="padding: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1f22" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg></a>
+</div></div>
+</div>
+<div style="border-top: 1px solid #dcdcdc; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
+<span style="font-size: 12px; color: #6b6b70">©2026 HST. All rights reserved.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #6b6b70">Công ty [Tên pháp nhân] · MST [Mã số thuế] · [Địa chỉ trụ sở]<br>Hotline [Số hotline] · [Email CSKH]</p>
+<span style="display: inline-flex; align-items: center; gap: 6px; background: #0a6fb0; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 9px; font-weight: 700; line-height: 1.25"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>ĐÃ THÔNG BÁO<br>BỘ CÔNG THƯƠNG</span>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3940}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { c: 0 }; }
+  renderVals(){
+    const B = '/_blob/';
+    const fmt = n => n.toLocaleString('vi-VN') + ' đ';
+    const PR = [
+      ['ab45ae948cf9e150e9a5dfa22f0f78d1','Vòng tay họa tiết Đông Sơn',590000,0,'Di sản Đông Sơn','Bán chạy'],
+      ['32d48eb1a358c18341d538b21e7fc721','Khăn lụa hoa văn Lạc Việt',780000,0,'Di sản Đông Sơn','Mới'],
+      ['8acb24b241fe567504ba1110fbf0cd21','Sổ tay Di sản',290000,0,'Thăng Long',''],
+      ['142e775c6e84a1543710621e5b4261aa','Khuyên tai Trống Đồng',450000,0,'Di sản Đông Sơn',''],
+      ['4a6c1f365e9c6360bf4596e7c26cfbd1','Túi vải thời Đông Sơn',350000,0,'Di sản Đông Sơn',''],
+      ['29953968563332b043e3cdb9bb1ff816','Móc khóa Trống Đồng',150000,300000,'Di sản Đông Sơn','Giới hạn'],
+      ['00dc3dabb01c53aeb4cdaac0e25a8a22','Quạt lụa hoa văn Lạc Việt',320000,0,'Dân gian Việt Nam','Mới'],
+      ['8c0154a129469f5f9dee2d43e29ad472','Bút ký Ngọc Lũ',690000,0,'Di sản Đông Sơn','']
+    ].map(([id,name,price,old,coll,badge]) => ({ img: B+id, name, price: fmt(price), old: old ? fmt(old) : '', hasOld: !!old, coll, badge, hasBadge: !!badge, badgeBg: badge === 'Giới hạn' ? '#9a702f' : '#000', priceColor: old ? '#c00000' : '#1d1f22' }));
+    const C = [
+      { name: 'Di sản Đông Sơn', img: B+'4e295f57741c127d0d4eaf7a13049cf3', pos: 'center', dark: true, alt: 'Hoa văn chim Lạc trên mặt trống đồng',
+        tagline: 'Cảm hứng từ Trống Đồng, tinh hoa văn hóa Việt', status: 'Bộ sưu tập thường trực · có phiên bản giới hạn',
+        storyTitle: 'Đọc lại mặt trống đồng', maker: 'Đúc cùng xưởng đồng làng nghề Đại Bái',
+        story: ['Trống đồng là hiện vật tiêu biểu của văn hóa Đông Sơn, nền văn hóa thời đại kim khí ở lưu vực sông Hồng, sông Mã và sông Cả. Trên mặt và thân trống, người xưa khắc lại mặt trời, chim muông, cảnh lễ hội và đời sống lúa nước.',
+                'Bộ sưu tập lấy hoa văn đo vẽ lại từ hiện vật gốc, giữ đúng nhịp các vành hoa văn, rồi thu nhỏ cho vừa từng món đồ: một chiếc khuyên tai, một tấm khăn lụa, một chiếc móc khóa.',
+                'Mỗi sản phẩm ghi rõ hoa văn nào được giữ nguyên và phần nào đã được chuyển thể, để người mua biết mình đang cầm trên tay mảnh nào của câu chuyện.'],
+        quote: '“Giữ nhịp của hoa văn, đổi kích thước của đồ vật.”',
+        artifact: 'Trống đồng Ngọc Lũ', rank: 'Bảo vật quốc gia',
+        facts: [['Nền văn hóa','Văn hóa Đông Sơn'],['Niên đại','Khoảng 2.500–2.000 năm trước'],['Nơi lưu giữ','Bảo tàng Lịch sử Quốc gia'],['Chất liệu','Đồng, đúc khuôn']],
+        tags: ['Trống đồng','Chim Lạc','Mặt trời'],
+        motifs: [['Mặt trời nhiều cánh','Ngôi sao ở tâm mặt trống, các tia tỏa đều ra vành ngoài. Dùng cho khuyên tai, mặt vòng tay và nắp móc khóa.','50% 50%','2.4'],
+                 ['Chim Lạc','Đàn chim mỏ dài bay ngược chiều kim đồng hồ quanh mặt trống. Chuyển thành họa tiết chạy viền trên khăn lụa và túi vải.','20% 25%','2.2'],
+                 ['Người hóa trang lông chim','Cảnh lễ hội, giã gạo, đánh trống trên các vành giữa. Giữ làm chi tiết khắc trên thân móc khóa và bút ký.','80% 75%','2.2']],
+        news: [['Ra mắt bộ sưu tập','01/12/2026','Không gian trải nghiệm “Di sản Đông Sơn” mở cửa cuối tuần này','67041471dae82c16efc8bbec7a6bf7f9'],['Câu chuyện di sản','02/11/2026','Mặt trời và đàn chim Lạc: đọc hoa văn trên trống đồng Ngọc Lũ','4e295f57741c127d0d4eaf7a13049cf3']] },
+      { name: 'Thăng Long', img: B+'b75fc4427cb2536a26c23f8f2f29ebac', pos: '70% 40%', dark: false, alt: 'Khuê Văn Các và hoa sen',
+        tagline: 'Hoa sen, mái ngói và Khuê Văn Các trên lụa tơ tằm', status: 'Bộ sưu tập mới · ra mắt 11/2026',
+        storyTitle: 'Kinh thành trên trang giấy', maker: 'Thiết kế cùng xưởng lụa và đóng sổ thủ công',
+        story: ['Thăng Long là tên kinh đô Đại Việt từ năm 1010. Bộ sưu tập chọn những hình ảnh quen thuộc của Hà Nội xưa: mái ngói cong, hoa sen và gác Khuê Văn Các ở Văn Miếu – Quốc Tử Giám.',
+                'Các họa tiết được vẽ lại bằng nét mảnh, in trên bìa sổ, lụa tơ tằm và hộp quà, hợp làm quà tặng cho khách nước ngoài hoặc đối tác.',
+                'Bộ sưu tập sẽ bổ sung thêm sản phẩm theo từng đợt, mỗi đợt gắn với một công trình hoặc một lễ hội của kinh thành.'],
+        quote: '“Một nét mái ngói cũng đủ gợi cả kinh thành.”',
+        artifact: 'Khuê Văn Các – Văn Miếu', rank: 'Di tích quốc gia đặc biệt',
+        facts: [['Công trình','Gác Khuê Văn Các'],['Niên đại','Xây năm 1805'],['Địa điểm','Văn Miếu – Quốc Tử Giám, Hà Nội'],['Biểu tượng','Biểu tượng của Thủ đô Hà Nội']],
+        tags: ['Kiến trúc cổ','Hoa sen','Hà Nội'],
+        motifs: [['Khuê Văn Các','Gác vuông hai tầng với bốn cửa sổ tròn, vẽ lại thành biểu tượng trung tâm trên bìa sổ.','60% 40%','1.5'],
+                 ['Hoa sen','Nụ và lá sen vẽ nét mảnh, dùng làm họa tiết lặp trên giấy gói và lót hộp.','85% 85%','1.7'],
+                 ['Mái ngói cong','Đường cong đầu đao tạo nhịp cho viền khăn và dải ruy băng hộp quà.','40% 20%','1.6']],
+        news: [['Ra mắt bộ sưu tập','15/11/2026','Ra mắt bộ sưu tập Thăng Long: hoa sen và Khuê Văn Các trên lụa','b75fc4427cb2536a26c23f8f2f29ebac']] },
+      { name: 'Dân gian Việt Nam', img: B+'102fd48ae16ff970f3ae9f37f3dd78e5', pos: '70% 30%', dark: false, alt: 'Tranh dân gian người con gái áo tứ thân',
+        tagline: 'Nét tranh làng nghề trên đồ dùng hằng ngày', status: 'Bộ sưu tập theo mùa',
+        storyTitle: 'Màu điệp vào đời sống', maker: 'Phối hợp cùng nghệ nhân làng tranh',
+        story: ['Tranh dân gian Đông Hồ in bằng ván khắc gỗ trên giấy dó quét điệp, mỗi màu một bản khắc. Đề tài là sinh hoạt, lễ Tết và mong ước của người nông dân.',
+                'Bộ sưu tập giữ lại bảng màu tự nhiên của tranh làng nghề và đường nét khắc gỗ, đưa lên quạt lụa, túi và đồ trang trí.',
+                'Một phần doanh thu được dùng để hỗ trợ nghệ nhân duy trì nghề in tranh truyền thống.'],
+        quote: '“Tranh làng không cần khung, tranh làng sống trong nhà.”',
+        artifact: 'Tranh dân gian Đông Hồ', rank: 'Nghề truyền thống',
+        facts: [['Làng nghề','Đông Hồ, Bắc Ninh'],['Kỹ thuật','In ván khắc gỗ, mỗi màu một bản'],['Chất liệu','Giấy dó quét điệp, màu tự nhiên'],['Đề tài','Sinh hoạt, lễ Tết, chúc tụng']],
+        tags: ['Tranh dân gian','Áo tứ thân','Màu điệp'],
+        motifs: [['Áo tứ thân','Hình người con gái trong tranh, giữ nét viền đen dày của bản khắc.','75% 40%','1.5'],
+                 ['Mây cuộn','Họa tiết mây tạo nền chuyển động cho quạt và khăn.','30% 15%','1.7'],
+                 ['Bảng màu điệp','Vàng nghệ, đỏ son, xanh chàm lấy từ màu tự nhiên của tranh.','50% 80%','1.4']],
+        news: [['Câu chuyện di sản','20/10/2026','Giấy dó, màu điệp và một mùa tranh Tết','102fd48ae16ff970f3ae9f37f3dd78e5']] }
+    ];
+    const i = this.state.c, c0 = C[i];
+    const go = k => () => { this.setState({ c: k }); if (window.scrollTo) window.scrollTo({ top: 0 }); };
+    const c = Object.assign({}, c0, {
+      fg: c0.dark ? '#ffffff' : '#1d1f22',
+      overlay: c0.dark ? 'linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.15) 70%)' : 'linear-gradient(90deg, rgba(255,255,255,.9), rgba(255,255,255,0) 65%)',
+      btnBg: c0.dark ? '#ffffff' : '#000000', btnFg: c0.dark ? '#000000' : '#ffffff',
+      count: PR.filter(p => p.coll === c0.name).length,
+      facts: c0.facts.map(([k,v]) => ({ k, v })),
+      motifs: c0.motifs.map(([t,d,pos,zoom],k) => ({ t, d, pos, zoom, no: '0' + (k+1) })),
+      news: c0.news.map(([cat,date,t,img]) => ({ cat, date, t, img: B+img }))
+    });
+    return {
+      c,
+      tabs: C.map((x,k) => ({ name: x.name, on: k === i, select: go(k) })),
+      items: PR.filter(p => p.coll === c0.name),
+      others: C.map((x,k) => ({ name: x.name, img: x.img, pos: x.pos, k, select: go(k) })).filter(o => o.k !== i)
+    };
+  }
+}
+</script>
+</body>
+</html>
