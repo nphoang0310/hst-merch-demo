@@ -12,7 +12,7 @@ class Component extends DCLogic {
     const TABS = [['specs','Mô tả & thông số'],['rights','Quyền sử dụng'],['artifact','Hiện vật gốc'],['log','Lịch sử phiên bản']];
     const kv = arr => arr.map(([k,v]) => ({ k, v }));
     return {
-      a, view: views[S.v], rot: S.rot, zoom: S.zoom,
+      a, tier: TIERS[a.tier], derived: a.derived, view: views[S.v], rot: S.rot, zoom: S.zoom,
       thumbs: views.map((t,k) => Object.assign({}, t, { on: k === S.v, bd: k === S.v ? '#f2b632' : '#24262b', select: () => this.setState({ v: k, rot: 0, zoom: 1 }) })),
       setRot: e => this.setState({ rot: +e.target.value }),
       zoomIn: () => this.setState({ zoom: Math.min(2, S.zoom + .25) }), zoomOut: () => this.setState({ zoom: Math.max(1, S.zoom - .25) }),
@@ -26,7 +26,7 @@ class Component extends DCLogic {
       copy: () => { try { navigator.clipboard.writeText(credit); } catch (e) {} this.setState({ copied: true }); },
       tabs: TABS.map(([id,name]) => ({ name, on: S.tab === id, bd: S.tab === id ? '#f2b632' : 'transparent', color: S.tab === id ? '#fff' : '#9a9ca3', select: () => this.setState({ tab: id }) })),
       tab: { specs: S.tab === 'specs', rights: S.tab === 'rights', artifact: S.tab === 'artifact', log: S.tab === 'log' },
-      specs: kv([['Loại tài nguyên','Mô hình 3D'],['Định dạng','GLB, STL, OBJ (kèm texture PBR 8K)'],['Dung lượng','248 MB'],['Số đa giác','2,4 triệu (bản gốc) · 180k (bản tối ưu web)'],['Phương pháp số hóa','Quét laser + chụp quang trắc (photogrammetry)'],['In 3D được','Có (STL đã kiểm tra kín lưới)'],['Bộ dữ liệu','Di sản Đông Sơn'],['Loại di sản','Hiện vật'],['Thời kỳ','Văn hóa Đông Sơn, khoảng 2.500–2.000 năm trước'],['Chất liệu','Đồng']]),
+      specs: kv([['Dạng dữ liệu', TIERS[a.tier].full],['Loại tài nguyên','Mô hình 3D'],['Định dạng','GLB, STL, OBJ (kèm texture PBR 8K)'],['Dung lượng','248 MB'],['Số đa giác','2,4 triệu (bản gốc) · 180k (bản tối ưu web)'],['Phương pháp số hóa','Quét laser + chụp quang trắc (photogrammetry)'],['In 3D được','Có (STL đã kiểm tra kín lưới)'],['Bộ dữ liệu','Di sản Đông Sơn'],['Loại di sản','Hiện vật'],['Thời kỳ','Văn hóa Đông Sơn, khoảng 2.500–2.000 năm trước'],['Chất liệu','Đồng']]),
       keywords: ['trống đồng','Ngọc Lũ','Đông Sơn','mặt trời 14 cánh','chim Lạc','bảo vật quốc gia','3D scan'],
       rights: kv([['Chủ sở hữu quyền','Bảo tàng Lịch sử Quốc gia'],['Đơn vị số hóa','HST × Trung tâm số hóa di sản'],['Tình trạng quyền','Đã xác lập, có hợp đồng ủy quyền khai thác số 12/2026/HĐ-HST'],['Cách sở hữu','Mua lẻ ' + fmtVnd(a.price) + ' hoặc tải bằng gói ' + a.plan],['Phạm vi','Cá nhân và thương mại, tối đa 50.000 bản mỗi sản phẩm, toàn cầu, vĩnh viễn'],['Chỉnh sửa / phái sinh','Được phép, giữ ghi nguồn; không thay đổi tên gọi hiện vật'],['Chia doanh thu','60% đơn vị giữ quyền, 25% đơn vị số hóa, 15% HST (cả mua lẻ và lượt tải từ gói)'],['Điều khoản','Quyền sử dụng chuẩn phiên bản 2.0 (09/12/2026)']]),
       artifact: kv([['Tên hiện vật','Trống đồng Ngọc Lũ'],['Ký hiệu','LSb 21718'],['Danh hiệu','Bảo vật quốc gia (đợt 1, 2012)'],['Niên đại','Khoảng 2.500–2.000 năm trước'],['Nơi phát hiện','Ngọc Lũ, Bình Lục, Hà Nam (1893–1894)'],['Kích thước','Cao 63 cm, đường kính mặt 79 cm'],['Nơi lưu giữ','Bảo tàng Lịch sử Quốc gia, Hà Nội']]),

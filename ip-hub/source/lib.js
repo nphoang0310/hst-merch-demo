@@ -23,6 +23,16 @@ const COLLS = [
   { id: 'daiviet', name: 'Đại Việt', img: IMG + 'c-dai-viet.svg', era: 'Lý – Trần – Lê', region: 'Bắc Bộ', desc: 'Hoa văn cung đình, mây cuộn, rồng và lá đề thời Đại Việt.' }
 ];
 // [mã, tên, loại, ảnh, vị trí ảnh, định dạng, MB, giá mua lẻ (0 = miễn phí), giấy phép miễn phí, lượt tải, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, ngày thêm, chỉnh sửa được]
+const TIERS = {
+  D2: { id: 'D2', q: 'd2', name: 'Dữ liệu số hóa', full: 'D2 · Dữ liệu số hóa chuẩn hóa', desc: 'Bộ dữ liệu hình ảnh chuẩn hóa sau khi số hóa hiện vật: quét 3D, ảnh chụp độ phân giải cao, bản đo vẽ, tư liệu gốc.', color: '#6fb3e0' },
+  D3: { id: 'D3', q: 'd3', name: 'Dữ liệu thiết kế', full: 'D3 · Dữ liệu thiết kế từ D2', desc: 'Bộ dữ liệu hình ảnh thiết kế phát triển từ D2: vector họa tiết, mô hình in 3D, minh họa số, sẵn sàng đưa vào sản phẩm.', color: '#e0a04a' }
+};
+// Dạng dữ liệu: D2 hoặc D3; D3 ghi nguồn D2 (mã IPH trong kho, hoặc mô tả nếu D2 chưa công bố)
+const TIER_OF = {
+  'IPH-3D-000131': ['D3','IPH-3D-000123'], 'IPH-3D-000140': ['D3','IPH-IMG-000210'], 'IPH-IMG-000305': ['D3','Ảnh số hóa Khuê Văn Các, Văn Miếu (D2 nội bộ)'],
+  'IPH-VEC-000601': ['D3','IPH-IMG-000210'], 'IPH-VEC-000602': ['D3','IPH-IMG-000214'], 'IPH-VEC-000610': ['D3','Ảnh số hóa bệ đá chùa Phật Tích (D2 nội bộ)'],
+  'IPH-VEC-000615': ['D3','Ảnh số hóa chân tảng hoa sen thời Lý (D2 nội bộ)'], 'IPH-VEC-000620': ['D3','Ảnh số hóa bình gốm hoa lam Chu Đậu (D2 nội bộ)']
+};
 const ASSETS = [
   ['IPH-3D-000123','Trống Đồng Ngọc Lũ','3D','a-trong-dong-3d.jpg','62% center',['GLB','STL','OBJ'],248,500000,'',27000,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-02',true],
   ['IPH-3D-000131','Trống đồng thu nhỏ – bản in 3D','3D','a-trong-mini-3d.jpg','center',['STL','OBJ'],36,200000,'',12400,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','HST','2026-11-20',true],
@@ -45,6 +55,10 @@ const ASSETS = [
 ].map(([code,name,type,img,pos,fmt,mb,price,free,dl,coll,htype,era,region,material,provider,added,editable], k) => ({
   k, code, name, type, img: IMG + img, pos, fmt, mb, price, free, isFree: price === 0, dl, coll, collName: COLLS.find(c => c.id === coll).name,
   htype, era, region, material, provider, added, editable,
+  tier: (TIER_OF[code] || ['D2'])[0], srcRef: (TIER_OF[code] || [])[1] || '', tierColor: TIERS[(TIER_OF[code] || ['D2'])[0]].color,
   plan: price === 0 ? '' : planFor(type), lic: price === 0 ? free : 'Gói ' + planFor(type), licBg: price === 0 ? '#1f6b34' : 'rgba(0,0,0,.6)',
   priceTxt: price === 0 ? 'Miễn phí' : fmtVnd(price), fmtTxt: fmt.join(' · '), dlTxt: fmtK(dl), badgeBg: TYPE_BG[type], badgeFg: type === '3D' ? '#111' : '#fff'
 }));
+ASSETS.forEach(a => { const src = ASSETS.find(x => x.code === a.srcRef); a.src = src || null; a.srcTxt = src ? src.name + ' (' + src.code + ')' : a.srcRef;
+  a.derived = []; });
+ASSETS.forEach(a => { if (a.src) a.src.derived.push(a); });

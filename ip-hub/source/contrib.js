@@ -1,12 +1,13 @@
 /*@LIB*/
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { step: 0, role: 1, files: 0, agree: false }; }
+  constructor(p){ super(p); this.state = { tierSel: 'D2', step: 0, role: 1, files: 0, agree: false }; }
   renderVals(){
     const S = this.state, STEPS = ['Người đóng góp','Tải file','Thông tin','Quyền & giá','Thẩm định'];
     const FILES = [['co-loa-mat-trong_8k.tif','412 MB'],['co-loa-mat-trong_preview.jpg','6 MB']];
     const blocked = (S.step === 1 && !S.files) || (S.step === 3 && !S.agree);
     return {
       perks: [['60%','doanh thu mua lẻ và lượt tải gói về người đóng góp'],['5–7 ngày','thời gian thẩm định trung bình'],['Hằng tháng','đối soát và chi trả'],['Bảo hộ','theo dõi và xử lý vi phạm quyền']].map(([n,t]) => ({ n, t })),
+      tierOpts: Object.values(TIERS).map(t => ({ full: t.full, desc: t.desc, color: t.color, on: S.tierSel === t.id, bd: S.tierSel === t.id ? t.color : '#2a2d33', select: () => this.setState({ tierSel: t.id }) })), isD3: S.tierSel === 'D3',
       steps: STEPS.map((t,k) => ({ t, no: k + 1, bar: k <= S.step ? '#f2b632' : '#2a2d33', color: k === S.step ? '#fff' : '#7d8088' })),
       st: { s0: S.step === 0, s1: S.step === 1, s2: S.step === 2, s3: S.step === 3, s4: S.step === 4 },
       roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D'],['Bảo tàng / đơn vị giữ hiện vật','Cung cấp dữ liệu gốc, thẩm định']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#2a2d33', bg: S.role === k ? '#1f1a0f' : '#0d0e10', select: () => this.setState({ role: k }) })),

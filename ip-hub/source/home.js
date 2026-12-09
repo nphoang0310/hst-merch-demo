@@ -32,7 +32,12 @@ class Component extends DCLogic {
         select: () => { if (this.moved) return; d === 0 ? (location.href = 'bo-du-lieu.html?bo=' + c.id) : go(k); } }; });
     const providers = new Set(ASSETS.map(a => a.provider));
     const B = '../assets/img/';
+    const tiers = Object.values(TIERS).map((t,k) => ({ id: t.id, name: t.name, desc: t.desc, color: t.color, arrow: k > 0, href: 'kho-du-lieu.html?dang=' + t.q,
+      n: ASSETS.filter(a => a.tier === t.id).length,
+      img: IMG + (k ? 'v-mat-troi.svg' : 'a-mat-trong.jpg'), alt: k ? 'Vector hoa văn mặt trời 14 cánh (D3)' : 'Ảnh 8K mặt trống Đông Sơn (D2)',
+      ex: k ? 'Ví dụ: vector mặt trời 14 cánh, trống thu nhỏ bản in 3D' : 'Ví dụ: quét 3D trống Ngọc Lũ, ảnh 8K mặt trống, bản đo vẽ' }));
     return {
+      tiers,
       slide: [{ img: IMG + s[0], pos: s[1], alt: s[2], eyebrow: s[3], title: s[4], title2: s[5], desc: s[6], cta: s[7] }],
       dots: SL.map((x,k) => ({ label: 'Slide ' + (k+1), on: k === S.i, w: k === S.i ? '28px' : '8px', bg: k === S.i ? '#f2b632' : '#4a4d55', go: () => this.setState({ i: k }) })),
       prev: () => this.setState({ i: (S.i + 4) % 5 }), next: () => this.setState({ i: (S.i + 1) % 5 }),

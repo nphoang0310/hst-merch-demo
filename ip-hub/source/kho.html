@@ -7,6 +7,9 @@
 <button class="btn" type="submit" style="border-radius: 0">Tìm</button>
 </form>
 </div>
+<div role="radiogroup" aria-label="Dạng dữ liệu" style="display: grid; grid-template-columns: 0.7fr 1fr 1fr; gap: 12px; margin-bottom: 18px">
+<sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3"><button role="radio" aria-checked="{{ t.on }}" onClick="{{ t.select }}" style="text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 8px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: #fff; cursor: pointer; box-shadow: var(--e1)"><span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><strong class="mont" style="font-size: 15px; color: {{ t.color }}">{{ t.name }}</strong><span class="muted" style="font-size: 12px">{{ t.n }} file</span></span><span class="muted" style="font-size: 12px; line-height: 1.5">{{ t.desc }}</span></button></sc-for>
+</div>
 <div role="tablist" aria-label="Loại tài nguyên" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px">
 <sc-for list="{{ types }}" as="t" hint-placeholder-count="6"><button class="tab" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.select }}">{{ t.name }} <span class="muted" style="font-size: 12px">{{ t.n }}</span></button></sc-for>
 </div>
