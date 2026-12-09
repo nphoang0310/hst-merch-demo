@@ -28,9 +28,9 @@
 </div>
 </section>
 
-<!-- Dữ liệu bán chạy -->
+<!-- Dữ liệu trending -->
 <section class="wrap" style="padding-top: 72px">
-<div class="sec-head"><h2 class="h2">Dữ liệu bán chạy <span style="color: #f2b632">›</span></h2><a href="kho-du-lieu.html">Xem tất cả trong kho →</a></div>
+<div class="sec-head"><div><h2 class="h2">Dữ liệu trending <span style="color: #f2b632">›</span></h2><p style="margin: 6px 0 0; color: #9a9da5; font-size: 14px">Lượt tải tăng nhanh nhất trong 7 ngày qua</p></div><a href="kho-du-lieu.html">Xem tất cả trong kho →</a></div>
 <div role="tablist" aria-label="Loại tài nguyên" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button class="tab" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.select }}" style="justify-content: center">{{ t.icon }} {{ t.name }}</button></sc-for>
 </div>

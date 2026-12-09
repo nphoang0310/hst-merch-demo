@@ -18,7 +18,8 @@ class Component extends DCLogic {
     const s = SL[S.i];
     const types = [['Tất cả','◎'],['3D','⬢'],['Hình ảnh','▣'],['Vector','✦'],['Video','▶']];
     const label = { '3D': 'Mô hình 3D', 'Vector': 'Đồ họa Vector' };
-    const best = ASSETS.filter(a => S.tab === 'Tất cả' || a.type === S.tab).slice().sort((a,b) => b.dl - a.dl).slice(0, 6);
+    const heat = a => a.dl / Math.max(7, (Date.parse('2026-12-09') - Date.parse(a.added)) / 864e5);
+    const best = ASSETS.filter(a => S.tab === 'Tất cả' || a.type === S.tab).slice().sort((a,b) => heat(b) - heat(a)).slice(0, 6);
     const n = COLLS.length;
     const go = k => this.setState({ flow: ((k % n) + n) % n });
     const flow = COLLS.map((c,k) => { let d = k - S.flow; if (d > n/2) d -= n; if (d < -n/2) d += n; const ad = Math.abs(d);
