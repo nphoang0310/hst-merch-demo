@@ -51,9 +51,9 @@ class Component extends DCLogic {
       wheel: e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 15) return; e.preventDefault(); const t = Date.now(); if (t - (this.wt || 0) < 450) return; this.wt = t; go(S.flow + (e.deltaX > 0 ? 1 : -1)); },
       key: e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(S.flow + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.flow - 1); } else if (e.key === 'Enter') location.href = 'bo-du-lieu.html?bo=' + COLLS[S.flow].id; },
       showcase: [
-        ['sp-moc-khoa.jpg','Móc khóa Trống Đồng','Trống đồng thu nhỏ – bản in 3D','HST Store, gói Pro'],
-        ['sp-khuyen-tai.jpg','Khuyên tai Trống Đồng','Hoa văn mặt trời 14 cánh','HST Store, gói Pro'],
-        ['sp-khan-lua.jpg','Khăn lụa hoa văn Lạc Việt','Chim Lạc – dải hoa văn','HST Store, gói Pro'],
+        ['sp-moc-khoa.jpg','Móc khóa Trống Đồng','Trống đồng thu nhỏ – bản in 3D','HIA Store, gói Pro'],
+        ['sp-khuyen-tai.jpg','Khuyên tai Trống Đồng','Hoa văn mặt trời 14 cánh','HIA Store, gói Pro'],
+        ['sp-khan-lua.jpg','Khăn lụa hoa văn Lạc Việt','Chim Lạc – dải hoa văn','HIA Store, gói Pro'],
         ['sp-tui-vai.jpg','Túi vải thời Đông Sơn','Chim Lạc – dải hoa văn','[Tên studio], mua lẻ']
       ].map(([img,name,asset,maker]) => ({ img: B + img, name, asset, maker })),
       eco: [['BT','Bảo tàng','Cung cấp hiện vật, thẩm định'],['ST','Cộng đồng sáng tạo','Số hóa, thiết kế, đóng góp'],['TM','Thương mại','Doanh nghiệp mua license'],['SX','Sản xuất','Làng nghề, xưởng in, đúc']].map(([ic,t,d]) => ({ ic, t, d })),

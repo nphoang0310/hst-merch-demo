@@ -1,6 +1,6 @@
 # HIA | IP HUB – Demo kho dữ liệu IP di sản văn hóa
 
-Demo giao diện IP Hub, dựng theo tài liệu đặc tả IP Hub (mục 1.1–1.7, 2.1, 2.2) và ngôn ngữ thiết kế tối màu, điểm nhấn vàng đồng trong ảnh tham khảo. Logo dùng biểu tượng HIA Heritage Innovation Alliance (lấy từ logo của web bán hàng) kèm chữ "IP HUB". Góc trái header có nút HST Store dẫn sang web bán hàng.
+Demo giao diện IP Hub, dựng theo tài liệu đặc tả IP Hub (mục 1.1–1.7, 2.1, 2.2) và ngôn ngữ thiết kế tối màu, điểm nhấn vàng đồng trong ảnh tham khảo. Logo dùng biểu tượng HIA Heritage Innovation Alliance (lấy từ logo của web bán hàng) kèm chữ "IP HUB". Góc trái header có nút HIA Store dẫn sang web bán hàng.
 
 Xem online: https://nphoang0310.github.io/hst-merch-demo/ip-hub/
 
