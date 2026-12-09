@@ -32,9 +32,9 @@ class Component extends DCLogic {
         select: () => { if (this.moved) return; d === 0 ? (location.href = 'bo-du-lieu.html?bo=' + c.id) : go(k); } }; });
     const providers = new Set(ASSETS.map(a => a.provider));
     const B = '../assets/img/';
-    const tiers = Object.values(TIERS).map((t,k) => ({ id: t.id, name: t.name, desc: t.desc, color: t.color, arrow: k > 0, href: 'kho-du-lieu.html?dang=' + t.q,
+    const tiers = Object.values(TIERS).map((t,k) => ({ id: t.id, no: t.no, name: t.name, desc: t.desc, color: t.color, arrow: k > 0, href: 'kho-du-lieu.html?dang=' + t.q,
       n: ASSETS.filter(a => a.tier === t.id).length,
-      img: IMG + (k ? 'v-mat-troi.svg' : 'a-mat-trong.jpg'), alt: k ? 'Vector hoa văn mặt trời 14 cánh (D3)' : 'Ảnh 8K mặt trống Đông Sơn (D2)',
+      img: IMG + (k ? 'v-mat-troi.svg' : 'a-mat-trong.jpg'), alt: k ? 'Vector hoa văn mặt trời 14 cánh ' : 'Ảnh 8K mặt trống Đông Sơn ',
       ex: k ? 'Ví dụ: vector mặt trời 14 cánh, trống thu nhỏ bản in 3D' : 'Ví dụ: quét 3D trống Ngọc Lũ, ảnh 8K mặt trống, bản đo vẽ' }));
     return {
       tiers,

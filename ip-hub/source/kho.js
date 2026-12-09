@@ -13,8 +13,8 @@ const GROUPS = [
 const PRICES = [['Tất cả', () => true], ['Miễn phí', a => a.isFree], ['Dưới 300.000 đ', a => !a.isFree && a.price < 300000], ['300.000 – 600.000 đ', a => a.price >= 300000 && a.price <= 600000], ['Trên 600.000 đ', a => a.price > 600000]];
 class Component extends DCLogic {
   constructor(p){ super(p);
-    const m = /loai=([^&]+)/.exec(location.search), d = /dang=(d2|d3)/i.exec(location.search);
-    this.state = { tier: d ? d[1].toUpperCase() : '', q: '', type: m && Q2T[m[1]] || 'Tất cả', f: {}, price: 0, sort: 'best', view: 'grid', open: { fmt: true, coll: true, era: true } };
+    const m = /loai=([^&]+)/.exec(location.search), d = /dang=([a-z-]+)/i.exec(location.search), dt = d && Object.values(TIERS).find(t => t.q === d[1]);
+    this.state = { tier: dt ? dt.id : '', q: '', type: m && Q2T[m[1]] || 'Tất cả', f: {}, price: 0, sort: 'best', view: 'grid', open: { fmt: true, coll: true, era: true } };
   }
   renderVals(){
     const S = this.state;
@@ -33,7 +33,7 @@ class Component extends DCLogic {
     const base = ASSETS.filter(a => (!S.tier || a.tier === S.tier) && (!q || (a.name + ' ' + a.code).toLowerCase().includes(q)));
     const tq = ASSETS.filter(a => !q || (a.name + ' ' + a.code).toLowerCase().includes(q));
     return {
-      tiers: [['', 'Tất cả dữ liệu', 'D2 và D3', '#9a9da5']].concat(Object.values(TIERS).map(t => [t.id, t.id + ' · ' + t.name, t.desc, t.color])).map(([id, name, desc, color]) => { const on = S.tier === id; return { name, desc, color, on, n: id ? tq.filter(a => a.tier === id).length : tq.length, bd: on ? color : '#2a2d33', bg: on ? 'rgba(242,182,50,.06)' : '#16171a', select: () => this.setState({ tier: id }) }; }),
+      tiers: [['', 'Tất cả dữ liệu', 'Dữ liệu gốc và thiết kế sẵn dùng', '#9a9da5']].concat(Object.values(TIERS).map(t => [t.id, t.name, t.desc, t.color])).map(([id, name, desc, color]) => { const on = S.tier === id; return { name, desc, color, on, n: id ? tq.filter(a => a.tier === id).length : tq.length, bd: on ? color : '#2a2d33', bg: on ? 'rgba(242,182,50,.06)' : '#16171a', select: () => this.setState({ tier: id }) }; }),
       q: S.q, setQ: e => this.setState({ q: e.target.value }), noop: e => e && e.preventDefault && e.preventDefault(),
       types: ['Tất cả','3D','Hình ảnh','Vector','Video','Tư liệu'].map(t => ({ name: t === '3D' ? 'Mô hình 3D' : t === 'Vector' ? 'Đồ họa Vector' : t, n: t === 'Tất cả' ? base.length : base.filter(a => a.type === t).length, on: S.type === t, select: () => this.setState({ type: t }) })),
       prices: PRICES.map(([name], k) => ({ name, on: S.price === k, bd: S.price === k ? '#f2b632' : '#4a4d55', bg: S.price === k ? 'radial-gradient(#f2b632 40%, transparent 45%)' : 'transparent', toggle: () => this.setState({ price: k }) })),
