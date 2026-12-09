@@ -8,7 +8,7 @@ class Component extends DCLogic {
     const ways = [['buy','Mua lẻ file này','Thanh toán một lần, dùng vĩnh viễn', fmtVnd(a.price)],['sub','Tải bằng gói thuê bao','Có trong gói ' + a.plan + '. Mỗi lần tải trừ 1 lượt', '1 lượt']]
       .map(([id,name,sub,price]) => { const on = S.way === id; return { name, sub, price, on, bd: on ? '#f2b632' : 'transparent', bg: on ? '#1f1a0f' : 'transparent', dot: on ? '#f2b632' : '#4a4d55', fill: on ? 'radial-gradient(#f2b632 40%, transparent 45%)' : 'transparent', select: () => this.setState({ way: id }) }; });
     const flash = t => { this.setState({ toast: t }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ toast: '' }), 3000); };
-    const credit = '© Bảo tàng Lịch sử Quốc gia / HST IP Hub – IPH-3D-000123';
+    const credit = '© Bảo tàng Lịch sử Quốc gia / HIA IP Hub – IPH-3D-000123';
     const TABS = [['specs','Mô tả & thông số'],['rights','Quyền sử dụng'],['artifact','Hiện vật gốc'],['log','Lịch sử phiên bản']];
     const kv = arr => arr.map(([k,v]) => ({ k, v }));
     return {

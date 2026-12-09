@@ -8,7 +8,7 @@ class Component extends DCLogic {
     const t = {}; TABS.forEach(([id]) => t[id] = S.tab === id);
     let cert = null;
     if (S.cert != null) { const [k,id,date,via] = OWN[S.cert], a = ASSETS[k];
-      cert = { id, rows: [['Mã chứng nhận',id],['Tài nguyên',a.name + ' (' + a.code + ')'],['Người được sử dụng','[Tên doanh nghiệp], MST [MST]'],['Cách sở hữu',via],['Phạm vi',a.isFree ? 'Theo giấy phép ' + a.free : 'Cá nhân và thương mại, tối đa 50.000 bản mỗi sản phẩm'],['Lãnh thổ, thời hạn','Toàn cầu, vĩnh viễn'],['Ngày cấp',date],['Chủ sở hữu quyền',a.provider],['Dòng ghi nguồn','© ' + a.provider + ' / HST IP Hub – ' + a.code],['Điều khoản áp dụng','Quyền sử dụng chuẩn phiên bản 2.0']].map(([k2,v]) => ({ k: k2, v })) }; }
+      cert = { id, rows: [['Mã chứng nhận',id],['Tài nguyên',a.name + ' (' + a.code + ')'],['Người được sử dụng','[Tên doanh nghiệp], MST [MST]'],['Cách sở hữu',via],['Phạm vi',a.isFree ? 'Theo giấy phép ' + a.free : 'Cá nhân và thương mại, tối đa 50.000 bản mỗi sản phẩm'],['Lãnh thổ, thời hạn','Toàn cầu, vĩnh viễn'],['Ngày cấp',date],['Chủ sở hữu quyền',a.provider],['Dòng ghi nguồn','© ' + a.provider + ' / HIA IP Hub – ' + a.code],['Điều khoản áp dụng','Quyền sử dụng chuẩn phiên bản 2.0']].map(([k2,v]) => ({ k: k2, v })) }; }
     const P = PLANS.find(x => x.id === S.plan);
     return {
       menu: TABS.map(([id,name,n]) => ({ name, n, on: S.tab === id, bg: S.tab === id ? '#1f1a0f' : 'transparent', color: S.tab === id ? '#f2b632' : '#cfd0d4', select: () => this.setState({ tab: id, cert: null }) })), t,

@@ -50,6 +50,10 @@ textarea.inp{min-height:100px;resize:vertical}
 .prose h2{font-family:Montserrat,sans-serif;font-size:20px;margin:32px 0 10px;color:#f1f1f2}.prose p,.prose li{font-size:15px;line-height:1.8;color:#b8bac1;margin:0 0 12px}
 .flow.dragging{cursor:grabbing}.flow.dragging>button{transition:none!important}.flow:focus-visible{outline:2px solid #f2b632;outline-offset:-2px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.flow>button{transition:none!important}}
+.store-pill{display:inline-flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border:1px solid #5a4a24;border-radius:999px;background:linear-gradient(90deg,#2a2213,#16171a);box-shadow:var(--e1);transition:border-color .2s,transform .2s}
+.store-pill:hover{border-color:#f2b632;color:inherit}.store-pill:hover .store-go{transform:translate(2px,-2px)}
+.store-ic{width:34px;height:34px;border-radius:17px;background:#f2b632;color:#111;display:flex;align-items:center;justify-content:center;flex:none}
+.store-go{width:26px;height:26px;border-radius:13px;border:1px solid #5a4a24;color:#f2b632;display:flex;align-items:center;justify-content:center;transition:transform .2s;flex:none}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #26282e;padding:12px 14px;text-align:left;vertical-align:top}.tbl th{color:#9a9ca3;font-weight:500;font-size:13px}
 @media (prefers-reduced-motion:reduce){.acard,.acard-img img{transition:none}}'''
 def header(active):
@@ -57,12 +61,19 @@ def header(active):
     CH='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>'
     types=''.join('<a href="kho-du-lieu.html?loai=%s">%s<span class="muted">%s</span></a>'%(q,t,n) for q,t,n in [('3D','Mô hình 3D','GLB · STL · OBJ'),('anh','Hình ảnh','TIFF · PSD · PNG'),('vector','Đồ họa Vector','AI · EPS · SVG'),('video','Video','MP4 · MOV'),('tulieu','Tư liệu','PDF · WAV')])+'<a href="bo-du-lieu.html" style="border-top:1px solid #2a2d33;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a>'
     guide='<a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#cach-mua">Mua lẻ hoặc thuê bao</a><a href="huong-dan.html#goi">Bảng giá gói</a><a href="huong-dan.html#dieu-khoan">Quyền sử dụng</a>'
+    about=''.join('<a href="ve-chung-toi.html#%s">%s</a>'%(h,t) for h,t in [('gioi-thieu','Giới thiệu'),('he-sinh-thai','Hệ sinh thái'),('doi-tac','Đối tác'),('lien-he','Liên hệ & hỗ trợ'),('phap-ly','Thông tin pháp lý')])
     return f'''<header style="background: #0d0e10; border-bottom: 1px solid #202227; position: relative; z-index: 20">
 <div class="wrap" style="display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; padding-top: 14px">
-<a href="../index.html" style="justify-self: start; font-size: 12px; color: #9a9ca3; display: flex; align-items: center; gap: 6px">← HST Store</a>
-<a href="index.html" aria-label="HST IP Hub – về trang chủ" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff">
-<span style="display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: .04em"><span>HST</span><span style="width: 2px; height: 24px; background: #f2b632"></span><span style="font-weight: 600; font-size: 20px; letter-spacing: .12em">IP HUB</span></span>
-<span style="font-size: 9px; letter-spacing: .22em; color: #9a9ca3; text-transform: uppercase">Kho dữ liệu IP di sản văn hóa</span></a>
+<a href="../index.html" class="store-pill" aria-label="Sang HST Store để mua sản phẩm" style="justify-self: start">
+<span class="store-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span>
+<span style="display: flex; flex-direction: column; line-height: 1.25"><strong style="font-size: 13px; color: #fff">HST Store</strong><span style="font-size: 11px; color: #b8bac1">Mua sản phẩm di sản</span></span>
+<span class="store-go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a>
+<a href="index.html" aria-label="HIA Heritage Innovation Alliance, IP Hub – về trang chủ" style="display: flex; align-items: center; gap: 12px; color: #fff">
+<img src="img/hia-mark.png" alt="" width="46" height="45" style="display: block">
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif"><strong style="font-weight: 800; font-size: 26px; letter-spacing: .06em; line-height: 1">HIA</strong><span style="width: 2px; height: 20px; background: #f2b632"></span><span style="font-weight: 600; font-size: 15px; letter-spacing: .14em; color: #f2c45a">IP HUB</span></span>
+<span style="font-size: 10px; letter-spacing: .16em; color: #b8bac1; text-transform: uppercase">Heritage Innovation Alliance</span>
+</span></a>
 <div style="justify-self: end; display: flex; align-items: center; gap: 4px">
 <a href="dong-gop.html" class="hide-sm" style="font-size: 13px; font-weight: 600; color: #f2c45a; border: 1px solid #5a4a24; padding: 7px 12px; border-radius: 4px; margin-right: 8px">Đóng góp dữ liệu</a>
 <a href="kho-du-lieu.html" aria-label="Tìm kiếm" style="padding: 10px; display: flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ececee" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></a>
@@ -73,23 +84,23 @@ def header(active):
 <a href="index.html" style="{st('home')}">Trang chủ</a>
 <div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="{st('kho')}; display: flex; align-items: center; gap: 6px">Kho dữ liệu {CH}</a><div class="dd-menu">{types}</div></div>
 <div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="{st('guide')}; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng {CH}</a><div class="dd-menu">{guide}</div></div>
-<a href="ve-chung-toi.html" style="{st('about')}">Về chúng tôi</a>
+<div class="dd"><a href="ve-chung-toi.html" aria-haspopup="true" style="{st('about')}; display: flex; align-items: center; gap: 6px">Về chúng tôi {CH}</a><div class="dd-menu">{about}</div></div>
 </nav></header>'''
 FOOTER='''<footer style="background: #0a0a0c; border-top: 1px solid #202227">
 <div class="wrap" style="padding-top: 56px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
-<span style="display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px; color: #fff"><span>HST</span><span style="width: 2px; height: 22px; background: #f2b632"></span><span style="font-weight: 600; font-size: 18px; letter-spacing: .12em">IP HUB</span></span>
+<span style="display: flex; align-items: center; gap: 12px; color: #fff"><img src="img/hia-mark.png" alt="" width="40" height="39"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .06em">HIA <span style="font-weight: 600; font-size: 14px; color: #f2c45a; letter-spacing: .14em">IP HUB</span></span><span style="font-size: 10px; letter-spacing: .16em; color: #b8bac1; text-transform: uppercase">Heritage Innovation Alliance</span></span></span>
 <p class="p" style="font-size: 14px; max-width: 320px">Kho dữ liệu IP di sản văn hóa Việt Nam cho designer, nhà sản xuất và doanh nghiệp.</p>
-<a href="../index.html" style="font-size: 13px; color: #e0b04a">Xem sản phẩm merch tại HST Store ↗</a>
+<a href="../index.html" class="store-pill" style="align-self: flex-start"><span class="store-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><span style="display: flex; flex-direction: column; line-height: 1.25"><strong style="font-size: 13px; color: #fff">HST Store</strong><span style="font-size: 11px; color: #b8bac1">Mua sản phẩm làm từ dữ liệu này</span></span><span class="store-go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a>
 </div>
 <nav aria-label="Kho dữ liệu" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Kho dữ liệu</strong><a href="kho-du-lieu.html?loai=3D">Mô hình 3D</a><a href="kho-du-lieu.html?loai=anh">Hình ảnh</a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector</a><a href="kho-du-lieu.html?loai=video">Video</a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu</a></nav>
 <nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Hỗ trợ</strong><a href="huong-dan.html">Hướng dẫn sử dụng</a><a href="huong-dan.html#goi">Bảng giá gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Quyền sử dụng chuẩn</a><a href="huong-dan.html#hoi-dap">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#lien-he">Liên hệ</a></nav>
-<nav aria-label="HST" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">HST</strong><a href="ve-chung-toi.html">Về chúng tôi</a><a href="ve-chung-toi.html#doi-tac">Đối tác</a><a href="dong-gop.html">Đóng góp dữ liệu</a><a href="tai-khoan.html">Tài khoản</a></nav>
+<nav aria-label="Về chúng tôi" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Về chúng tôi</strong><a href="ve-chung-toi.html#gioi-thieu">Giới thiệu</a><a href="ve-chung-toi.html#he-sinh-thai">Hệ sinh thái</a><a href="ve-chung-toi.html#doi-tac">Đối tác</a><a href="ve-chung-toi.html#phap-ly">Thông tin pháp lý</a><a href="dong-gop.html">Đóng góp dữ liệu</a><a href="tai-khoan.html">Tài khoản</a></nav>
 <div style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px"><strong style="color: #fff; font-size: 14px">Kết nối với chúng tôi</strong><div style="display: flex; gap: 14px; color: #b8bac1; font-size: 13px"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="Behance">Bē</a><a href="#" aria-label="YouTube">Yt</a></div></div>
 </div>
 <div style="border-top: 1px solid #202227; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
-<span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Quyền sử dụng chuẩn phiên bản 2.0 (09/12/2026)</span>
+<span>©2026 HIA Heritage Innovation Alliance. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Quyền sử dụng chuẩn phiên bản 2.0 (09/12/2026)</span>
 </div></div></footer>'''
 
 TONE={'#0d0e10':'#1b1c20','#16171a':'#25262b','#121315':'#222327','#111215':'#1c1d21','#101113':'#1c1d21',
@@ -109,7 +120,7 @@ def page(name, out, title, active):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HST IP Hub – {title}</title>
+<title>HIA IP Hub – {title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>{CSS}

@@ -1,6 +1,6 @@
-# HST | IP HUB – Demo kho dữ liệu IP di sản văn hóa
+# HIA | IP HUB – Demo kho dữ liệu IP di sản văn hóa
 
-Demo giao diện IP Hub, dựng theo tài liệu đặc tả IP Hub (mục 1.1–1.7, 2.1, 2.2) và ngôn ngữ thiết kế tối màu, điểm nhấn vàng đồng trong ảnh tham khảo. Logo theo đặc tả là "HST | IP HUB".
+Demo giao diện IP Hub, dựng theo tài liệu đặc tả IP Hub (mục 1.1–1.7, 2.1, 2.2) và ngôn ngữ thiết kế tối màu, điểm nhấn vàng đồng trong ảnh tham khảo. Logo dùng biểu tượng HIA Heritage Innovation Alliance (lấy từ logo của web bán hàng) kèm chữ "IP HUB". Góc trái header có nút HST Store dẫn sang web bán hàng.
 
 Xem online: https://nphoang0310.github.io/hst-merch-demo/ip-hub/
 
@@ -14,7 +14,7 @@ Xem online: https://nphoang0310.github.io/hst-merch-demo/ip-hub/
 | Đóng góp dữ liệu | [`dong-gop.html`](dong-gop.html) | 1.7 | Wizard 5 bước (người đóng góp → tải file → thông tin → quyền & giá mua lẻ → thẩm định), bảng dữ liệu và doanh thu của người đóng góp, tiêu chuẩn kỹ thuật |
 | Tài khoản | [`tai-khoan.html`](tai-khoan.html) | 1.6 | Tổng quan, file đã sở hữu (mua lẻ hay tải bằng gói) và chứng nhận, quản lý gói thuê bao (nâng/hạ, hủy gia hạn), lịch sử tải, đơn hàng, đã lưu, gửi Showcase, hồ sơ & hóa đơn |
 | Giỏ hàng | [`gio-hang.html`](gio-hang.html) | 1.6 | File mua lẻ và gói thuê bao (`gio-hang.html?goi=pro`), gợi ý đổi sang gói khi rẻ hơn, người mua, thanh toán, VAT, mã `IPHUB10`, đồng ý quyền sử dụng, màn hoàn tất |
-| Về chúng tôi | [`ve-chung-toi.html`](ve-chung-toi.html) | 2.2 | Giá trị cốt lõi, dòng chảy hệ sinh thái, đối tác (lọc theo loại), liên hệ theo chủ đề (hỗ trợ, doanh nghiệp/API, hợp tác, báo vi phạm) |
+| Về chúng tôi | [`ve-chung-toi.html`](ve-chung-toi.html) | 2.2 | Chia 5 nhóm thông tin, chọn ở cột trái (link trực tiếp bằng `#gioi-thieu`, `#he-sinh-thai`, `#doi-tac`, `#lien-he`, `#phap-ly`): giới thiệu và số liệu, dòng chảy giá trị và chia doanh thu, đối tác (lọc theo loại), liên hệ theo chủ đề, thông tin pháp lý |
 
 ## Mô hình bán
 
