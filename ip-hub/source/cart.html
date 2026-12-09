@@ -1,0 +1,58 @@
+<main class="wrap" style="padding-top: 28px; padding-bottom: 96px">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Giỏ giấy phép</span></nav>
+<sc-if value="{{ notDone }}">
+<h1 class="h1" style="font-size: 32px; margin: 14px 0 24px">Giỏ giấy phép</h1>
+<div style="display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="panel" style="padding: 4px 18px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 96px 1fr 200px 110px 28px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid #24262b">
+<img src="{{ it.img }}" alt="" style="width: 96px; height: 72px; object-fit: cover; object-position: {{ it.pos }}; border-radius: 4px; background: #0d0e10">
+<span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">{{ it.name }}</strong><span class="muted" style="font-size: 12px">{{ it.code }} · {{ it.fmtTxt }}</span><span style="font-size: 12px; color: #cfd0d4">{{ it.scope }}</span></span>
+<label class="lbl" style="font-size: 12px">Giấy phép<select class="inp" onChange="{{ it.setLic }}" style="padding: 8px"><sc-for list="{{ it.opts }}" as="o" hint-placeholder-count="3"><option value="{{ o.id }}" selected="{{ o.on }}">{{ o.name }}</option></sc-for></select></label>
+<strong style="color: #f2b632; text-align: right">{{ it.priceTxt }}</strong>
+<button onClick="{{ it.remove }}" aria-label="Xóa" style="background: none; border: 0; color: #7d8088; cursor: pointer; font-size: 16px">✕</button>
+</div></sc-for>
+<sc-if value="{{ empty }}"><div style="padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><span class="p">Giỏ giấy phép đang trống.</span><a href="kho-du-lieu.html" class="btn">Vào kho dữ liệu</a></div></sc-if>
+</div>
+
+<div class="panel" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<strong class="mont" style="font-size: 17px">Bên được cấp phép</strong>
+<div role="group" style="display: flex; gap: 8px"><button class="tab" aria-pressed="{{ isBiz }}" onClick="{{ setBiz }}">Doanh nghiệp</button><button class="tab" aria-pressed="{{ isPerson }}" onClick="{{ setPerson }}">Cá nhân</button></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<label class="lbl">{{ nameLbl }}<input class="inp" value="[Tên doanh nghiệp]"></label>
+<label class="lbl">{{ idLbl }}<input class="inp" value="[MST]"></label>
+<label class="lbl">Email nhận giấy phép<input class="inp" type="email" placeholder="ten@congty.vn"></label>
+<label class="lbl">Số điện thoại<input class="inp" placeholder="09xx xxx xxx"></label>
+</div>
+<sc-if value="{{ needKyc }}"><div style="font-size: 13px; color: #f2c45a; background: #241d0e; border: 1px solid #5a4a24; padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; gap: 12px; align-items: center"><span>Giấy phép Thương mại mở rộng cần xác minh doanh nghiệp (KYC). Tài khoản của bạn đã được xác minh ngày 28/11/2026.</span><span style="color: #5fae7a; white-space: nowrap">✓ Đã xác minh</span></div></sc-if>
+</div>
+
+<div class="panel" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<strong class="mont" style="font-size: 17px">Thanh toán</strong>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px"><sc-for list="{{ pays }}" as="p" hint-placeholder-count="4"><button onClick="{{ p.select }}" aria-pressed="{{ p.on }}" style="padding: 14px; border-radius: 6px; border: 1px solid {{ p.bd }}; background: {{ p.bg }}; color: #fff; cursor: pointer; font-size: 13px">{{ p.name }}</button></sc-for></div>
+<label style="display: flex; gap: 10px; font-size: 13px; color: #cfd0d4"><input type="checkbox" checked="{{ vat }}" onChange="{{ toggleVat }}" style="accent-color: #f2b632">Xuất hóa đơn VAT cho doanh nghiệp</label>
+</div>
+</div>
+
+<aside class="panel" style="padding: 22px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px">
+<strong class="mont" style="font-size: 17px">Tóm tắt</strong>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span class="muted">Tạm tính ({{ count }} giấy phép)</span><span>{{ sub }}</span></div>
+<form onSubmit="{{ applyCode }}" style="display: flex; gap: 8px"><input id="code" class="inp" aria-label="Mã ưu đãi" placeholder="Mã ưu đãi (thử IPHUB10)" value="{{ code }}" onInput="{{ setCode }}" style="flex: 1"><button class="btn btn-ghost" type="submit" style="padding: 8px 12px">Áp dụng</button></form>
+<sc-if value="{{ codeMsg }}"><span style="font-size: 12px; color: {{ codeColor }}">{{ codeMsg }}</span></sc-if>
+<sc-if value="{{ hasDisc }}"><div style="display: flex; justify-content: space-between; font-size: 14px; color: #5fae7a"><span>Giảm 10%</span><span>−{{ disc }}</span></div></sc-if>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span class="muted">VAT 10%</span><span>{{ vatAmt }}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 18px; border-top: 1px solid #24262b; padding-top: 12px"><strong>Tổng cộng</strong><strong class="mont" style="color: #f2b632">{{ total }}</strong></div>
+<label style="display: flex; gap: 10px; font-size: 12px; color: #cfd0d4; align-items: flex-start"><input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}" style="accent-color: #f2b632; margin-top: 2px"><span>Tôi đã đọc và đồng ý <a href="huong-dan.html#dieu-khoan" style="color: #e0b04a">Điều khoản cấp phép chuẩn phiên bản 1.2</a>. Giấy phép ghi nhận phiên bản này.</span></label>
+<button class="btn" onClick="{{ pay }}" disabled="{{ cantPay }}" style="justify-content: center">Thanh toán & nhận giấy phép</button>
+<span class="muted" style="font-size: 12px">Giấy phép và link tải gửi ngay sau khi thanh toán thành công.</span>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{ done }}"><div style="max-width: 760px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center">
+<span style="width: 64px; height: 64px; border-radius: 32px; background: #1f3a28; color: #5fae7a; font-size: 30px; display: flex; align-items: center; justify-content: center">✓</span>
+<h1 class="h1" style="font-size: 30px">Thanh toán thành công</h1>
+<p class="p" style="margin: 0">Đơn hàng DH-IPH-2026-1209 · {{ total }}. Chứng nhận giấy phép đã gửi về email và lưu trong Tài khoản.</p>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left"><sc-for list="{{ issued }}" as="l" hint-placeholder-count="2"><div class="panel" style="padding: 14px 18px; display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center"><span style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px">{{ l.name }}</strong><span class="muted" style="font-size: 12px">{{ l.id }} · {{ l.lic }} · Điều khoản v1.2</span></span><a href="tai-khoan.html#licenses" class="btn btn-ghost" style="padding: 8px 12px">Chứng nhận PDF</a><a href="tai-khoan.html#downloads" class="btn" style="padding: 8px 12px">Tải file gốc</a></div></sc-for></div>
+<a href="kho-du-lieu.html" style="color: #e0b04a">← Tiếp tục khám phá kho</a>
+</div></sc-if>
+</main>

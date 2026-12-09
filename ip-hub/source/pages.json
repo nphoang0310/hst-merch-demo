@@ -1,0 +1,9 @@
+{"home": ["index.html", "Trang chủ", "home"],
+ "kho": ["kho-du-lieu.html", "Kho dữ liệu", "kho"],
+ "detail": ["chi-tiet.html", "Trống Đồng Ngọc Lũ – Mô hình 3D", "kho"],
+ "coll": ["bo-du-lieu.html", "Bộ dữ liệu theo chủ đề", "kho"],
+ "guide": ["huong-dan.html", "Hướng dẫn sử dụng", "guide"],
+ "contrib": ["dong-gop.html", "Đóng góp dữ liệu", ""],
+ "account": ["tai-khoan.html", "Tài khoản", ""],
+ "cart": ["gio-hang.html", "Giỏ giấy phép", ""],
+ "about": ["ve-chung-toi.html", "Về chúng tôi", "about"]}

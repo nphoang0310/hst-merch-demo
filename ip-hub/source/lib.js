@@ -1,0 +1,43 @@
+const IMG = 'img/';
+const fmtVnd = n => n.toLocaleString('vi-VN') + ' đ';
+const fmtK = n => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + 'k' : String(n);
+const TYPE_BG = { '3D': '#e0b04a', 'Hình ảnh': '#4f8cc9', 'Vector': '#5fae7a', 'Video': '#d0574f', 'Tư liệu': '#9b7fd1' };
+const LICENSES = [
+  { id: 'personal', name: 'Cá nhân', sub: 'Phi thương mại', mult: 1, scope: 'Học tập, nghiên cứu, dự án cá nhân, portfolio', qty: 'Không dùng để bán', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: false },
+  { id: 'standard', name: 'Thương mại tiêu chuẩn', sub: 'In ấn, quảng cáo, số', mult: 3, scope: 'In ấn, quảng cáo, nội dung số, bao bì', qty: 'Tối đa 5.000 bản', territory: 'Việt Nam', term: '24 tháng', kyc: false },
+  { id: 'extended', name: 'Thương mại mở rộng', sub: 'Merch, sản xuất số lượng lớn', mult: 9, scope: 'Sản phẩm hàng hóa (merch), phim/game, in số lượng lớn', qty: 'Tối đa 100.000 bản', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: true },
+  { id: 'exclusive', name: 'Độc quyền', sub: 'Theo thỏa thuận', mult: 0, scope: 'Theo hợp đồng riêng', qty: 'Theo hợp đồng', territory: 'Theo hợp đồng', term: 'Theo hợp đồng', kyc: true }
+];
+const COLLS = [
+  { id: 'gom', name: 'Gốm Việt Nam', img: IMG + 'c-gom-viet-nam.svg', era: 'Lý – Trần – Lê', region: 'Bát Tràng, Chu Đậu', desc: 'Họa tiết gốm men lam, men ngọc và gốm hoa nâu qua các triều đại.' },
+  { id: 'thanglong', name: 'Thăng Long', img: IMG + 'a-khue-van-cac.jpg', era: 'Lý – Nguyễn', region: 'Hà Nội', desc: 'Kiến trúc, hoa sen và biểu tượng của kinh thành Thăng Long – Hà Nội.' },
+  { id: 'dongson', name: 'Di sản Đông Sơn', img: IMG + 'a-mat-trong.jpg', era: 'Đông Sơn, khoảng 2.500–2.000 năm trước', region: 'Lưu vực sông Hồng, sông Mã, sông Cả', desc: 'Trống đồng, hoa văn mặt trời, chim Lạc và đời sống cư dân Đông Sơn, số hóa từ hiện vật gốc.' },
+  { id: 'dangian', name: 'Dân gian Việt Nam', img: IMG + 'a-tranh-dan-gian.jpg', era: 'Lê – Nguyễn', region: 'Đồng bằng Bắc Bộ', desc: 'Tranh dân gian, trang phục và sinh hoạt làng quê qua nét khắc gỗ.' },
+  { id: 'daiviet', name: 'Đại Việt', img: IMG + 'c-dai-viet.svg', era: 'Lý – Trần – Lê', region: 'Bắc Bộ', desc: 'Hoa văn cung đình, mây cuộn, rồng và lá đề thời Đại Việt.' }
+];
+// [mã, tên, loại, ảnh, vị trí ảnh, định dạng, MB, giá cá nhân (0 = miễn phí), giấy phép miễn phí, lượt tải, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, ngày thêm, chỉnh sửa được]
+const ASSETS = [
+  ['IPH-3D-000123','Trống Đồng Ngọc Lũ','3D','a-trong-dong-3d.jpg','62% center',['GLB','STL','OBJ'],248,500000,'',27000,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-02',true],
+  ['IPH-3D-000131','Trống đồng thu nhỏ – bản in 3D','3D','a-trong-mini-3d.jpg','center',['STL','OBJ'],36,200000,'',12400,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','HST','2026-11-20',true],
+  ['IPH-3D-000140','Vành hoa văn mặt trống – mô hình nổi','3D','a-vanh-hoa-van.jpg','center',['GLB','FBX'],120,350000,'',6100,'dongson','Họa tiết/hoa văn','Đông Sơn','Thanh Hóa','Đồng','HST','2026-11-28',true],
+  ['IPH-IMG-000210','Mặt trống Đông Sơn – ảnh 8K','Hình ảnh','a-mat-trong.jpg','center',['TIFF','PNG'],180,300000,'',18200,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-09-14',false],
+  ['IPH-IMG-000214','Chim, thú trên mặt trống – ảnh cận','Hình ảnh','a-chim-muong.jpg','center',['TIFF','JPG'],95,0,'CC BY',31000,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-09-14',true],
+  ['IPH-IMG-000220','Người hóa trang lông chim – ảnh cận','Hình ảnh','a-nguoi-long-chim.jpg','center',['TIFF','JPG'],88,250000,'',9400,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-20',false],
+  ['IPH-IMG-000305','Khuê Văn Các và hoa sen – minh họa số','Hình ảnh','a-khue-van-cac.jpg','60% center',['PSD','PNG'],140,400000,'',7300,'thanglong','Kiến trúc','Nguyễn','Hà Nội','Gỗ','[Tên studio]','2026-11-15',true],
+  ['IPH-IMG-000410','Thiếu nữ áo tứ thân – tranh dân gian','Hình ảnh','a-tranh-dan-gian.jpg','70% 30%',['PSD','PNG'],120,350000,'',8800,'dangian','Tranh dân gian','Nguyễn','Bắc Ninh','Giấy','Nghệ nhân làng tranh','2026-10-28',true],
+  ['IPH-IMG-000501','Không gian trưng bày chuyên đề – ảnh tư liệu','Hình ảnh','a-trung-bay.jpg','center',['JPG'],24,150000,'',2100,'thanglong','Di sản phi vật thể','Cận đại','Hà Nội','Giấy','Bảo tàng Lịch sử Quốc gia','2026-11-23',false],
+  ['IPH-VEC-000601','Hoa văn mặt trời 14 cánh','Vector','v-mat-troi.svg','center',['AI','EPS','SVG'],8,200000,'',22100,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','HST','2026-08-30',true],
+  ['IPH-VEC-000602','Chim Lạc – dải hoa văn','Vector','v-chim-lac.svg','center',['AI','SVG'],5,200000,'',15800,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','HST','2026-09-05',true],
+  ['IPH-VEC-000610','Mây cuộn – họa tiết lặp liền','Vector','v-may-cuon.svg','center',['AI','EPS','SVG','PDF'],6,250000,'',11300,'daiviet','Họa tiết/hoa văn','Lý','Bắc Ninh','Đá','HST','2026-10-10',true],
+  ['IPH-VEC-000615','Hoa sen nét mảnh','Vector','v-hoa-sen.svg','center',['SVG','PDF'],2,0,'CC0',26400,'thanglong','Họa tiết/hoa văn','Lý','Hà Nội','Đá','HST','2026-07-21',true],
+  ['IPH-VEC-000620','Gốm hoa lam – họa tiết cúc dây','Vector','c-gom-viet-nam.svg','center',['AI','SVG'],4,250000,'',5400,'gom','Họa tiết/hoa văn','Lê','Hải Dương','Gốm sứ','HST','2026-11-30',true],
+  ['IPH-VID-000701','Quy trình đúc đồng làng Đại Bái','Video','a-trong-can-canh.jpg','center',['MP4','MOV'],2100,1200000,'',3200,'dongson','Di sản phi vật thể','Cận đại','Bắc Ninh','Đồng','Xưởng đúc đồng Đại Bái','2026-11-05',false],
+  ['IPH-VID-000705','Xoay 360° trống đồng Ngọc Lũ','Video','a-trong-dong-3d.jpg','40% center',['MP4','ProRes'],860,600000,'',4700,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-02',false],
+  ['IPH-DOC-000801','Bản đo vẽ mặt trống Ngọc Lũ','Tư liệu','t-ban-do-ve.svg','center',['PDF'],12,0,'CC BY',9800,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-09-01',false],
+  ['IPH-DOC-000805','Tiếng trống đồng – bản ghi âm','Tư liệu','t-tieng-trong.svg','center',['WAV','MP3'],64,300000,'',2600,'dongson','Di sản phi vật thể','Cận đại','Hà Nội','Đồng','HST','2026-11-12',false]
+].map(([code,name,type,img,pos,fmt,mb,price,free,dl,coll,htype,era,region,material,provider,added,editable], k) => ({
+  k, code, name, type, img: IMG + img, pos, fmt, mb, price, free, isFree: price === 0, dl, coll, collName: COLLS.find(c => c.id === coll).name,
+  htype, era, region, material, provider, added, editable,
+  lic: price === 0 ? free : 'Thương mại', licBg: price === 0 ? '#1f6b34' : 'rgba(0,0,0,.6)',
+  priceTxt: price === 0 ? 'Miễn phí' : fmtVnd(price), fmtTxt: fmt.join(' · '), dlTxt: fmtK(dl), badgeBg: TYPE_BG[type], badgeFg: type === '3D' ? '#111' : '#fff'
+}));

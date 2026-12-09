@@ -2,6 +2,10 @@
 
 Bản demo giao diện website bán hàng HST, dựng theo tài liệu **"Đặc tả trường thông tin website bán hàng – v0.3"** (mục 1.1, 1.2, 1.3), dùng hình ảnh và ngôn ngữ thiết kế từ Figma *VTC MERCH – Giới thiệu sản phẩm v2*. Logo "Heritage Innovation Alliance" là logo giả định.
 
+> **Mới:** demo **HST | IP HUB** (kho dữ liệu IP di sản văn hóa) ở thư mục [`ip-hub/`](ip-hub/), xem [README riêng](ip-hub/README.md) hoặc online tại https://nphoang0310.github.io/hst-merch-demo/ip-hub/
+
+![IP Hub – Trang chủ](docs/screenshots/ip-hub/index.jpg)
+
 Gồm 12 trang, chạy thẳng trên trình duyệt, không cần cài đặt hay build:
 
 | Trang | File | Mục đặc tả | Nội dung chính |
@@ -31,7 +35,7 @@ python3 -m http.server 8000
 
 Sau đó mở http://localhost:8000.
 
-**Muốn có link xem online:** chuyển repo sang Public, vào **Settings → Pages**, chọn *Deploy from a branch*, nhánh `main`, thư mục `/ (root)`. Vài phút sau trang sẽ có ở `https://<tên-tài-khoản>.github.io/hst-merch-demo/`.
+**Xem online:** https://nphoang0310.github.io/hst-merch-demo/ (website bán hàng) và https://nphoang0310.github.io/hst-merch-demo/ip-hub/ (IP Hub).
 
 ## Ảnh màn hình
 
@@ -136,6 +140,7 @@ assets/img/                Logo, ảnh hero, bộ sưu tập, sản phẩm, tin 
 assets/dc-lite.js          Trình chạy nhỏ dựng giao diện từ template của từng trang
 source/                    Bản gốc dạng canvas (*.dc.html + canvas.json) để chỉnh tiếp trên Claude
 docs/screenshots/          Ảnh màn hình dùng trong README
+ip-hub/                    Demo IP Hub (9 trang, xem ip-hub/README.md)
 ```
 
 Mỗi trang HTML gồm hai phần: một `<template>` chứa giao diện và một đoạn `class Component` trả về dữ liệu (`renderVals`). Muốn sửa danh sách sản phẩm, giá hoặc thuộc tính lọc thì sửa mảng `P` trong `san-pham.html`. Muốn sửa sản phẩm tiêu biểu trên trang chủ thì sửa mảng `products` trong `index.html`.

@@ -1,0 +1,112 @@
+<main>
+<!-- 1.2 Hero carousel 5 slide + tìm kiếm -->
+<section aria-roledescription="carousel" aria-label="Banner" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="position: relative; height: 600px; overflow: hidden; background: #0d0e10">
+<sc-for list="{{ slide }}" as="s" hint-placeholder-count="1">
+<img src="{{ s.img }}" alt="{{ s.alt }}" style="position: absolute; top: 0; right: 0; width: 66%; height: 100%; object-fit: cover; object-position: {{ s.pos }}">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, #0d0e10 34%, rgba(13,14,16,.85) 48%, rgba(13,14,16,0) 75%), linear-gradient(0deg, #0d0e10, rgba(13,14,16,0) 25%)"></div>
+<div class="wrap" style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+<span class="eyebrow">{{ s.eyebrow }}</span>
+<h1 class="h1" style="font-size: 50px; max-width: 600px">{{ s.title }}<br><span style="color: #f2b632">{{ s.title2 }}</span></h1>
+<p class="p" style="font-size: 17px; max-width: 500px">{{ s.desc }}</p>
+<form onSubmit="{{ go }}" role="search" style="display: flex; max-width: 600px; background: #fff; border-radius: 6px; overflow: hidden; margin-top: 6px">
+<select aria-label="Loại tài nguyên" style="border: 0; border-right: 1px solid #ddd; padding: 0 14px; font-size: 14px; background: #f4f4f5; color: #111"><option>Tất cả</option><option>Mô hình 3D</option><option>Hình ảnh</option><option>Vector</option><option>Video</option><option>Tư liệu</option></select>
+<input aria-label="Tìm trong kho" placeholder="Tìm trống đồng, hoa sen, chim Lạc…" style="flex: 1; border: 0; padding: 16px; font-size: 15px; color: #111; min-width: 0">
+<button class="btn" type="submit" style="border-radius: 0">{{ s.cta }}</button>
+</form>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px"><span class="muted">Phổ biến:</span><a href="kho-du-lieu.html" class="chip">trống đồng</a><a href="kho-du-lieu.html" class="chip">chim Lạc</a><a href="kho-du-lieu.html" class="chip">hoa sen</a><a href="kho-du-lieu.html" class="chip">seamless pattern</a><a href="kho-du-lieu.html" class="chip">miễn phí CC0</a></div>
+</div>
+</sc-for>
+<button onClick="{{ prev }}" aria-label="Slide trước" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 22px; border: 1px solid #3a3d44; background: rgba(13,14,16,.6); color: #fff; cursor: pointer; font-size: 18px">‹</button>
+<button onClick="{{ next }}" aria-label="Slide sau" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 22px; border: 1px solid #3a3d44; background: rgba(13,14,16,.6); color: #fff; cursor: pointer; font-size: 18px">›</button>
+<div style="position: absolute; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; gap: 8px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.on }}" style="width: {{ d.w }}; height: 6px; border-radius: 3px; border: 0; padding: 0; background: {{ d.bg }}; cursor: pointer"></button></sc-for></div>
+</section>
+
+<!-- Số liệu kho (đề xuất) -->
+<section class="wrap" style="margin-top: -1px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid #24262b; border-radius: 8px; background: #121315">
+<sc-for list="{{ stats }}" as="st" hint-placeholder-count="4"><div style="padding: 22px 24px; border-right: 1px solid #24262b; display: flex; flex-direction: column; gap: 4px"><strong class="mont" style="font-size: 28px; color: #fff">{{ st.n }}</strong><span class="muted" style="font-size: 13px">{{ st.l }}</span></div></sc-for>
+</div>
+</section>
+
+<!-- Dữ liệu bán chạy -->
+<section class="wrap" style="padding-top: 72px">
+<div class="sec-head"><h2 class="h2">Dữ liệu bán chạy <span style="color: #f2b632">›</span></h2><a href="kho-du-lieu.html">Xem tất cả trong kho →</a></div>
+<div role="tablist" aria-label="Loại tài nguyên" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button class="tab" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.select }}" style="justify-content: center">{{ t.icon }} {{ t.name }}</button></sc-for>
+</div>
+<div class="grid-assets" style="grid-template-columns: repeat(3, 1fr)">
+<sc-for list="{{ best }}" as="a" hint-placeholder-count="6"><!--@CARD a--></sc-for>
+</div>
+</section>
+
+<!-- Bộ dữ liệu theo chủ đề: coverflow -->
+<section style="padding-top: 88px; overflow: hidden">
+<div class="wrap"><div class="sec-head"><h2 class="h2">Bộ dữ liệu theo chủ đề <span style="color: #f2b632">›</span></h2><a href="bo-du-lieu.html">Tất cả bộ dữ liệu →</a></div></div>
+<div style="position: relative; height: 440px; display: flex; justify-content: center; align-items: center">
+<sc-for list="{{ flow }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.select }}" aria-label="{{ c.name }}" style="position: absolute; left: 50%; width: 300px; height: 400px; margin-left: -150px; transform: translateX({{ c.x }}px) scale({{ c.scale }}) perspective(900px) rotateY({{ c.rot }}deg); z-index: {{ c.z }}; opacity: {{ c.op }}; transition: transform .45s, opacity .45s; border: 1px solid #2a2d33; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: #16171a; text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,.6)">
+<img src="{{ c.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 55%)"></span>
+<span style="position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; color: #fff"><strong class="mont" style="font-size: 20px">{{ c.name }}</strong><span style="font-size: 13px; color: #cfd0d4">{{ c.count }} tài nguyên · {{ c.era }}</span></span>
+</button>
+</sc-for>
+</div>
+<div class="wrap" style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px">
+<button onClick="{{ flowPrev }}" aria-label="Bộ trước" class="tab">‹</button>
+<a href="bo-du-lieu.html" class="btn btn-ghost">Xem bộ “{{ flowName }}”</a>
+<button onClick="{{ flowNext }}" aria-label="Bộ sau" class="tab">›</button>
+</div>
+</section>
+
+<!-- Showcase (đề xuất: Rijksstudio inspiration) -->
+<section class="wrap" style="padding-top: 88px">
+<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Showcase</span><h2 class="h2">Sản phẩm làm từ dữ liệu IP Hub</h2></div><a href="tai-khoan.html#bao-cao">Gửi sản phẩm của bạn →</a></div>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px">
+<sc-for list="{{ showcase }}" as="sc" hint-placeholder-count="4">
+<a href="../chi-tiet-san-pham.html" class="panel" style="display: flex; flex-direction: column; overflow: hidden">
+<img src="{{ sc.img }}" alt="{{ sc.name }}" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #f3f3f3">
+<span style="padding: 14px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 15px">{{ sc.name }}</strong><span class="muted" style="font-size: 12px">Dùng: {{ sc.asset }}</span><span style="font-size: 12px; color: #e0b04a">{{ sc.maker }}</span></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- Hệ sinh thái HST -->
+<section class="wrap" style="padding-top: 88px">
+<div style="position: relative; overflow: hidden; border-radius: 12px; background: radial-gradient(circle at 78% 50%, #b8322a 0%, #6e1216 38%, #2a0709 100%); padding: 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1">
+<span class="eyebrow" style="color: #f2c45a">Hệ sinh thái HST</span>
+<h2 class="mont" style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; color: #fff">Kết nối di sản văn hóa<br>tới cộng đồng</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #f0d6d3; max-width: 460px">IP Hub nối bảo tàng giữ hiện vật, cộng đồng sáng tạo dựng dữ liệu, doanh nghiệp thương mại hóa và xưởng sản xuất làm ra sản phẩm. Mỗi lượt cấp phép đều chia doanh thu lại cho đơn vị giữ di sản.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 4px">
+<sc-for list="{{ eco }}" as="e" hint-placeholder-count="4"><div style="display: flex; gap: 10px; align-items: center; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 12px"><span style="width: 34px; height: 34px; border-radius: 17px; background: #f2b632; color: #2a0709; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none">{{ e.ic }}</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; color: #fff">{{ e.t }}</strong><span style="font-size: 12px; color: #e8c4c0">{{ e.d }}</span></span></div></sc-for>
+</div>
+<a href="ve-chung-toi.html" class="btn btn-ghost" style="align-self: flex-start; color: #fff; border-color: rgba(255,255,255,.5)">Tìm hiểu hệ sinh thái</a>
+</div>
+<div style="position: relative; display: flex; justify-content: center"><img src="img/v-mat-troi.svg" alt="" style="width: 380px; height: 380px; border-radius: 50%; box-shadow: 0 0 120px rgba(242,182,50,.45)"></div>
+</div>
+</section>
+
+<!-- Đối tác -->
+<section class="wrap" style="padding-top: 64px">
+<p class="muted" style="text-align: center; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 20px">Dữ liệu được cung cấp và bảo chứng bởi</p>
+<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 36px">
+<sc-for list="{{ partners }}" as="pt" hint-placeholder-count="5"><a href="ve-chung-toi.html#doi-tac" style="display: flex; align-items: center; gap: 10px; color: #b8bac1; font-size: 14px"><span style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #3a3d44; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #e0b04a">{{ pt.ini }}</span>{{ pt.name }}</a></sc-for>
+</div>
+</section>
+
+<!-- Hướng dẫn sử dụng kho (4 bước) -->
+<section class="wrap" style="padding-top: 88px; padding-bottom: 96px">
+<div class="sec-head"><h2 class="h2">Hướng dẫn sử dụng kho dữ liệu <span style="color: #f2b632">›</span></h2><a href="huong-dan.html">Xem chi tiết →</a></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<li class="panel" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative">
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="width: 44px; height: 44px; border-radius: 10px; background: #221d10; border: 1px solid #5a4a24; display: flex; align-items: center; justify-content: center; color: #f2b632; font-size: 20px">{{ s.ic }}</span><span class="mont" style="font-size: 28px; font-weight: 800; color: #2a2d33">{{ s.no }}</span></span>
+<strong style="font-size: 16px; color: #fff">{{ s.t }}</strong>
+<span class="p" style="font-size: 13px">{{ s.d }}</span>
+<a href="{{ s.href }}" style="font-size: 13px; color: #e0b04a; font-weight: 600; margin-top: auto">{{ s.link }} →</a>
+</li>
+</sc-for>
+</ol>
+</section>
+</main>

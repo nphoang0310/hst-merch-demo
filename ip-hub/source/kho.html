@@ -1,0 +1,52 @@
+<main class="wrap" style="padding-top: 28px; padding-bottom: 96px">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Kho dữ liệu</span></nav>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 14px 0 22px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 class="h1" style="font-size: 34px">Khám phá kho dữ liệu IP</h1><p class="p" style="margin: 0">Dữ liệu số hóa từ hiện vật gốc, có giấy phép rõ ràng cho từng mục đích sử dụng.</p></div>
+<form onSubmit="{{ noop }}" role="search" style="display: flex; flex: 0 1 520px; background: #16171a; border: 1px solid #2f3238; border-radius: 6px; overflow: hidden">
+<input id="q" class="inp" aria-label="Tìm trong kho" value="{{ q }}" onInput="{{ setQ }}" placeholder="Tên, mã IPH, từ khóa…" style="flex: 1; border: 0; background: transparent">
+<button class="btn" type="submit" style="border-radius: 0">Tìm</button>
+</form>
+</div>
+<div role="tablist" aria-label="Loại tài nguyên" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="6"><button class="tab" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.select }}">{{ t.name }} <span class="muted" style="font-size: 12px">{{ t.n }}</span></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start">
+<aside aria-label="Bộ lọc" class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><strong class="mont" style="font-size: 15px">Bộ lọc</strong><button onClick="{{ reset }}" style="background: none; border: 0; color: #e0b04a; font-size: 13px; cursor: pointer">Xóa tất cả ({{ active }})</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Giá (bản cá nhân)</span>
+<sc-for list="{{ prices }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.toggle }}" aria-pressed="{{ o.on }}" style="display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: #cfd0d4; font-size: 13px; cursor: pointer; text-align: left"><span style="width: 16px; height: 16px; border-radius: 8px; border: 1px solid {{ o.bd }}; background: {{ o.bg }}; flex: none"></span>{{ o.name }}</button></sc-for>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #24262b; padding-top: 14px">
+<button onClick="{{ g.fold }}" aria-expanded="{{ g.open }}" style="display: flex; justify-content: space-between; background: none; border: 0; padding: 0; cursor: pointer"><span class="lbl">{{ g.name }}</span><span class="muted">{{ g.arrow }}</span></button>
+<sc-if value="{{ g.open }}">
+<sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.toggle }}" aria-pressed="{{ o.on }}" style="display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: #cfd0d4; font-size: 13px; cursor: pointer; text-align: left"><span style="width: 16px; height: 16px; border-radius: 3px; border: 1px solid {{ o.bd }}; background: {{ o.bg }}; color: #111; font-size: 11px; line-height: 14px; text-align: center; flex: none">{{ o.tick }}</span><span style="flex: 1">{{ o.name }}</span><span class="muted" style="font-size: 12px">{{ o.n }}</span></button></sc-for>
+</sc-if>
+</div>
+</sc-for>
+</aside>
+<section aria-label="Kết quả">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap">
+<span aria-live="polite" class="p" style="margin: 0"><strong style="color: #fff">{{ count }}</strong> tài nguyên</span>
+<div style="display: flex; gap: 10px; align-items: center">
+<label class="muted" for="sort" style="font-size: 13px">Sắp xếp</label>
+<select id="sort" class="inp" onChange="{{ setSort }}" style="padding: 8px 10px; width: auto"><sc-for list="{{ sorts }}" as="s" hint-placeholder-count="5"><option value="{{ s.id }}" selected="{{ s.on }}">{{ s.name }}</option></sc-for></select>
+<button class="tab" aria-pressed="{{ isGrid }}" onClick="{{ toGrid }}" aria-label="Dạng lưới">▦</button><button class="tab" aria-pressed="{{ isList }}" onClick="{{ toList }}" aria-label="Dạng danh sách">☰</button>
+</div>
+</div>
+<sc-if value="{{ chips.length }}"><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="2"><button class="chip" onClick="{{ c.remove }}" style="cursor: pointer">{{ c.name }} ✕</button></sc-for></div></sc-if>
+<sc-if value="{{ isGrid }}"><div class="grid-assets" style="grid-template-columns: repeat(3, 1fr)"><sc-for list="{{ items }}" as="a" hint-placeholder-count="9"><!--@CARD a--></sc-for></div></sc-if>
+<sc-if value="{{ isList }}"><div style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ items }}" as="a" hint-placeholder-count="6">
+<a href="chi-tiet.html" class="panel" style="display: grid; grid-template-columns: 120px 1fr auto; gap: 18px; align-items: center; padding: 10px">
+<img src="{{ a.img }}" alt="" style="width: 120px; height: 84px; object-fit: cover; object-position: {{ a.pos }}; border-radius: 4px; background: #0d0e10">
+<span style="display: flex; flex-direction: column; gap: 5px"><span style="display: flex; gap: 8px; align-items: center"><span class="badge" style="position: static; background: {{ a.badgeBg }}; color: {{ a.badgeFg }}">{{ a.type }}</span><span class="muted" style="font-size: 12px">{{ a.code }}</span></span><strong style="font-size: 15px">{{ a.name }}</strong><span class="muted" style="font-size: 12px">{{ a.collName }} · {{ a.era }} · {{ a.provider }} · {{ a.fmtTxt }} · {{ a.mb }} MB</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-right: 8px"><strong style="color: #f2b632">{{ a.priceTxt }}</strong><span class="muted" style="font-size: 12px">⇩ {{ a.dlTxt }}</span></span>
+</a></sc-for></div></sc-if>
+<sc-if value="{{ empty }}"><div class="panel" style="padding: 48px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><strong class="mont" style="font-size: 18px">Không tìm thấy tài nguyên phù hợp</strong><span class="p">Thử bỏ bớt bộ lọc, hoặc gửi yêu cầu số hóa để HST bổ sung vào kho.</span><button class="btn" onClick="{{ reset }}">Xóa bộ lọc</button></div></sc-if>
+<div class="panel" style="margin-top: 32px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: linear-gradient(90deg, #1d1810, #16171a)">
+<span style="display: flex; flex-direction: column; gap: 4px"><strong>Chưa thấy dữ liệu bạn cần?</strong><span class="p" style="margin: 0; font-size: 13px">Gửi yêu cầu số hóa hoặc giấy phép riêng. Đội ngũ HST phản hồi trong 2 ngày làm việc.</span></span>
+<a href="chi-tiet.html#yeu-cau" class="btn btn-ghost">Gửi yêu cầu</a>
+</div>
+</section>
+</div>
+</main>

@@ -1,0 +1,45 @@
+<main style="padding-bottom: 96px">
+<section style="position: relative; overflow: hidden; background: radial-gradient(circle at 80% 40%, #3a2a10, #0d0e10 60%)">
+<div class="wrap" style="padding: 56px 0 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Về chúng tôi</span></nav><span class="eyebrow">Về HST IP Hub</span><h1 class="h1" style="font-size: 42px">Số hóa di sản,<br><span style="color: #f2b632">trả giá trị về cho di sản</span></h1><p class="p" style="margin: 0">IP Hub là kho dữ liệu IP di sản văn hóa của HST. Chúng tôi số hóa hiện vật cùng bảo tàng, cấp phép minh bạch cho người sáng tạo và doanh nghiệp, và chia doanh thu lại cho đơn vị giữ di sản.</p></div>
+<img src="img/a-trong-dong-3d.jpg" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% center; border-radius: 12px; border: 1px solid #2a2d33">
+</div>
+</section>
+<section class="wrap" style="padding-top: 56px">
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3"><div class="panel" style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="color: #f2b632; font-size: 24px">{{ p.ic }}</span><strong class="mont" style="font-size: 17px">{{ p.t }}</strong><span class="p" style="margin: 0; font-size: 14px">{{ p.d }}</span></div></sc-for>
+</div>
+</section>
+<section class="wrap" style="padding-top: 72px">
+<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Hệ sinh thái</span><h2 class="h2">Dòng chảy giá trị</h2></div></div>
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch">
+<sc-for list="{{ flow }}" as="f" hint-placeholder-count="5"><div style="display: flex; align-items: center"><div class="panel" style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 6px; height: 100%"><span style="width: 36px; height: 36px; border-radius: 18px; background: #f2b632; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ f.ic }}</span><strong style="font-size: 15px">{{ f.t }}</strong><span class="muted" style="font-size: 12px">{{ f.d }}</span></div><span style="color: #f2b632; padding: 0 6px; visibility: {{ f.arrow }}">→</span></div></sc-for>
+</div>
+</section>
+<section id="doi-tac" class="wrap" style="padding-top: 72px">
+<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Đối tác</span><h2 class="h2">Đơn vị cung cấp dữ liệu</h2></div>
+<div style="display: flex; gap: 8px"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button class="tab" aria-pressed="{{ k.on }}" onClick="{{ k.select }}">{{ k.name }}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px">
+<sc-for list="{{ partners }}" as="p" hint-placeholder-count="5"><div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #5a4a24; color: #e0b04a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ p.ini }}</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">{{ p.name }}</strong><span class="muted" style="font-size: 12px">{{ p.kind }}</span></span></div>
+<span class="p" style="margin: 0; font-size: 13px">{{ p.role }}</span>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9ca3; border-top: 1px solid #24262b; padding-top: 10px"><span>{{ p.n }} tài nguyên</span><span>Hợp tác từ {{ p.since }}</span></div>
+</div></sc-for>
+</div>
+<div class="panel" style="margin-top: 18px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: linear-gradient(90deg, #1f1a0f, #16171a)"><span style="display: flex; flex-direction: column; gap: 4px"><strong>Bảo tàng, di tích hoặc làng nghề muốn số hóa và khai thác dữ liệu?</strong><span class="p" style="margin: 0; font-size: 13px">HST hỗ trợ số hóa, xác lập quyền và vận hành cấp phép, đơn vị giữ di sản nhận phần lớn doanh thu.</span></span><a href="#lien-he" class="btn">Trở thành đối tác</a></div>
+</section>
+<section id="lien-he" class="wrap" style="padding-top: 72px">
+<div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px"><span class="eyebrow">Liên hệ</span><h2 class="h2">Chúng tôi có thể giúp gì?</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #cfd0d4"><span>✉ iphub@[tên miền]</span><span>☎ [Số hotline]</span><span>⌖ [Địa chỉ văn phòng], Hà Nội</span></div>
+<p class="muted" style="font-size: 13px; margin: 0">Báo cáo vi phạm quyền được xử lý trong 3 ngày làm việc.</p></div>
+<sc-if value="{{ notSent }}"><form onSubmit="{{ send }}" class="panel" style="padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div role="group" aria-label="Chủ đề" style="grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ topics }}" as="t" hint-placeholder-count="4"><button type="button" class="tab" aria-pressed="{{ t.on }}" onClick="{{ t.select }}">{{ t.name }}</button></sc-for></div>
+<label class="lbl">Họ tên<input class="inp" required></label>
+<label class="lbl">Email<input class="inp" type="email" required></label>
+<label class="lbl" style="grid-column: 1 / -1">{{ msgLbl }}<textarea class="inp" rows="4" placeholder="{{ msgPh }}"></textarea></label>
+<button class="btn" type="submit" style="justify-self: start">Gửi</button></form></sc-if>
+<sc-if value="{{ sent }}"><div class="panel" style="padding: 28px; display: flex; flex-direction: column; gap: 8px; justify-content: center"><strong class="mont" style="color: #f2b632; font-size: 18px">✓ Đã gửi tới bộ phận {{ topicName }}</strong><span class="p">Mã phiếu LH-2026-0915. Chúng tôi phản hồi qua email.</span></div></sc-if>
+</div>
+</section>
+</main>

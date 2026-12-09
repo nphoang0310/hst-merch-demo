@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HST IP Hub – Về chúng tôi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0d0e10;color:#ececee;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:#f2c45a}
+:focus-visible{outline:2px solid #f2b632;outline-offset:2px}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mont{font-family:Montserrat,sans-serif}
+.eyebrow{font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0b04a}
+.h1{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:44px;line-height:1.15}
+.h2{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:24px;line-height:1.3;text-transform:uppercase;letter-spacing:.02em}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head a{font-size:14px;font-weight:600;color:#e0b04a}
+.p{margin:0;font-size:15px;line-height:1.7;color:#b8bac1}
+.muted{color:#9a9ca3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border:1px solid #f2b632;background:#f2b632;color:#111;cursor:pointer;border-radius:4px}
+.btn:hover{background:#ffc94d;color:#111}
+.btn-ghost{background:transparent;color:#ececee;border-color:#3a3d44}.btn-ghost:hover{border-color:#f2b632;color:#f2c45a;background:transparent}
+.panel{background:#16171a;border:1px solid #24262b;border-radius:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#22242a;border:1px solid #30333a;padding:5px 10px;border-radius:999px;font-size:12px;color:#d6d7db}
+.tab{background:#16171a;border:1px solid #2a2d33;color:#cfd0d4;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab:hover{border-color:#4a4d55}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:#111;font-weight:600}
+.inp{width:100%;box-sizing:border-box;background:#111215;border:1px solid #2e3138;color:#ececee;padding:12px 14px;border-radius:6px;font-size:14px}
+.inp:focus{border-color:#f2b632;outline:none}.inp::placeholder{color:#6f727a}
+textarea.inp{min-height:100px;resize:vertical}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:#cfd0d4}
+.crumb{font-size:13px;color:#8d9097;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#8d9097}
+.grid-assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.acard{display:flex;flex-direction:column;background:#16171a;border:1px solid #24262b;border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
+.acard:hover{border-color:#e0b04a;transform:translateY(-2px);color:inherit}
+.acard-img{position:relative;display:block;aspect-ratio:4/3;background:#101113;overflow:hidden}
+.acard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.acard:hover .acard-img img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+.lic{position:absolute;top:10px;right:10px;font-size:11px;font-weight:600;color:#fff;padding:3px 8px;border-radius:4px;backdrop-filter:blur(4px)}
+.acard-body{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px}
+.acard-name{font-size:15px;font-weight:600;line-height:1.35;color:#f1f1f2;min-height:40px}
+.acard-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#8d9097}
+.acard-meta span{display:inline-flex;align-items:center;gap:4px}
+.acard-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24262b;padding-top:10px}
+.acard-price{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
+.acard-cart{width:34px;height:34px;border-radius:6px;border:1px solid #30333a;display:flex;align-items:center;justify-content:center;color:#cfd0d4}
+.acard:hover .acard-cart{background:#f2b632;border-color:#f2b632;color:#111}
+.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:220px;background:#16171a;border:1px solid #2a2d33;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:8px 0;z-index:30;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-weight:400}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px}.dd-menu a:hover{background:#1f2125}
+.prose h2{font-family:Montserrat,sans-serif;font-size:20px;margin:32px 0 10px;color:#f1f1f2}.prose p,.prose li{font-size:15px;line-height:1.8;color:#b8bac1;margin:0 0 12px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #26282e;padding:12px 14px;text-align:left;vertical-align:top}.tbl th{color:#9a9ca3;font-weight:500;font-size:13px}
+@media (prefers-reduced-motion:reduce){.acard,.acard-img img{transition:none}}
+@media (max-width:760px){.hide-sm{display:none !important}.h1{font-size:32px}}</style>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div style="min-width: 320px">
+<header style="background: #0d0e10; border-bottom: 1px solid #202227; position: relative; z-index: 20">
+<div class="wrap" style="display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; padding-top: 14px">
+<a href="../index.html" style="justify-self: start; font-size: 12px; color: #9a9ca3; display: flex; align-items: center; gap: 6px">← HST Store</a>
+<a href="index.html" aria-label="HST IP Hub – về trang chủ" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff">
+<span style="display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: .04em"><span>HST</span><span style="width: 2px; height: 24px; background: #f2b632"></span><span style="font-weight: 600; font-size: 20px; letter-spacing: .12em">IP HUB</span></span>
+<span style="font-size: 9px; letter-spacing: .22em; color: #9a9ca3; text-transform: uppercase">Kho dữ liệu IP di sản văn hóa</span></a>
+<div style="justify-self: end; display: flex; align-items: center; gap: 4px">
+<a href="dong-gop.html" class="hide-sm" style="font-size: 13px; font-weight: 600; color: #f2c45a; border: 1px solid #5a4a24; padding: 7px 12px; border-radius: 4px; margin-right: 8px">Đóng góp dữ liệu</a>
+<a href="kho-du-lieu.html" aria-label="Tìm kiếm" style="padding: 10px; display: flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ececee" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></a>
+<a href="tai-khoan.html" aria-label="Tài khoản" style="padding: 10px; display: flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ececee" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></a>
+<a href="gio-hang.html" aria-label="Giỏ hàng, 2 tài nguyên" style="padding: 10px; display: flex; position: relative"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ececee" stroke-width="1.7" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg><span style="position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; border-radius: 8px; background: #d0453d; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center">2</span></a>
+</div></div>
+<nav aria-label="Menu chính" style="display: flex; justify-content: center; gap: 4px 48px; flex-wrap: wrap; padding: 12px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em">
+<a href="index.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Trang chủ</a>
+<div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Kho dữ liệu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="kho-du-lieu.html?loai=3D">Mô hình 3D<span class="muted">GLB · STL · OBJ</span></a><a href="kho-du-lieu.html?loai=anh">Hình ảnh<span class="muted">TIFF · PSD · PNG</span></a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector<span class="muted">AI · EPS · SVG</span></a><a href="kho-du-lieu.html?loai=video">Video<span class="muted">MP4 · MOV</span></a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu<span class="muted">PDF · WAV</span></a><a href="bo-du-lieu.html" style="border-top:1px solid #2a2d33;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a></div></div>
+<div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#giay-phep">Giấy phép &amp; giá</a><a href="huong-dan.html#goi">Gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép</a></div></div>
+<a href="ve-chung-toi.html" style="padding: 8px 0 14px; border-bottom: 2px solid #f2b632; color: #fff; font-weight: 700">Về chúng tôi</a>
+</nav></header>
+<main style="padding-bottom: 96px">
+<section style="position: relative; overflow: hidden; background: radial-gradient(circle at 80% 40%, #3a2a10, #0d0e10 60%)">
+<div class="wrap" style="padding: 56px 0 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Về chúng tôi</span></nav><span class="eyebrow">Về HST IP Hub</span><h1 class="h1" style="font-size: 42px">Số hóa di sản,<br><span style="color: #f2b632">trả giá trị về cho di sản</span></h1><p class="p" style="margin: 0">IP Hub là kho dữ liệu IP di sản văn hóa của HST. Chúng tôi số hóa hiện vật cùng bảo tàng, cấp phép minh bạch cho người sáng tạo và doanh nghiệp, và chia doanh thu lại cho đơn vị giữ di sản.</p></div>
+<img src="img/a-trong-dong-3d.jpg" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% center; border-radius: 12px; border: 1px solid #2a2d33">
+</div>
+</section>
+<section class="wrap" style="padding-top: 56px">
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3"><div class="panel" style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="color: #f2b632; font-size: 24px">{{ p.ic }}</span><strong class="mont" style="font-size: 17px">{{ p.t }}</strong><span class="p" style="margin: 0; font-size: 14px">{{ p.d }}</span></div></sc-for>
+</div>
+</section>
+<section class="wrap" style="padding-top: 72px">
+<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Hệ sinh thái</span><h2 class="h2">Dòng chảy giá trị</h2></div></div>
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch">
+<sc-for list="{{ flow }}" as="f" hint-placeholder-count="5"><div style="display: flex; align-items: center"><div class="panel" style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 6px; height: 100%"><span style="width: 36px; height: 36px; border-radius: 18px; background: #f2b632; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ f.ic }}</span><strong style="font-size: 15px">{{ f.t }}</strong><span class="muted" style="font-size: 12px">{{ f.d }}</span></div><span style="color: #f2b632; padding: 0 6px; visibility: {{ f.arrow }}">→</span></div></sc-for>
+</div>
+</section>
+<section id="doi-tac" class="wrap" style="padding-top: 72px">
+<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Đối tác</span><h2 class="h2">Đơn vị cung cấp dữ liệu</h2></div>
+<div style="display: flex; gap: 8px"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button class="tab" aria-pressed="{{ k.on }}" onClick="{{ k.select }}">{{ k.name }}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px">
+<sc-for list="{{ partners }}" as="p" hint-placeholder-count="5"><div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #5a4a24; color: #e0b04a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{ p.ini }}</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">{{ p.name }}</strong><span class="muted" style="font-size: 12px">{{ p.kind }}</span></span></div>
+<span class="p" style="margin: 0; font-size: 13px">{{ p.role }}</span>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9ca3; border-top: 1px solid #24262b; padding-top: 10px"><span>{{ p.n }} tài nguyên</span><span>Hợp tác từ {{ p.since }}</span></div>
+</div></sc-for>
+</div>
+<div class="panel" style="margin-top: 18px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: linear-gradient(90deg, #1f1a0f, #16171a)"><span style="display: flex; flex-direction: column; gap: 4px"><strong>Bảo tàng, di tích hoặc làng nghề muốn số hóa và khai thác dữ liệu?</strong><span class="p" style="margin: 0; font-size: 13px">HST hỗ trợ số hóa, xác lập quyền và vận hành cấp phép, đơn vị giữ di sản nhận phần lớn doanh thu.</span></span><a href="#lien-he" class="btn">Trở thành đối tác</a></div>
+</section>
+<section id="lien-he" class="wrap" style="padding-top: 72px">
+<div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px"><span class="eyebrow">Liên hệ</span><h2 class="h2">Chúng tôi có thể giúp gì?</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #cfd0d4"><span>✉ iphub@[tên miền]</span><span>☎ [Số hotline]</span><span>⌖ [Địa chỉ văn phòng], Hà Nội</span></div>
+<p class="muted" style="font-size: 13px; margin: 0">Báo cáo vi phạm quyền được xử lý trong 3 ngày làm việc.</p></div>
+<sc-if value="{{ notSent }}"><form onSubmit="{{ send }}" class="panel" style="padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div role="group" aria-label="Chủ đề" style="grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ topics }}" as="t" hint-placeholder-count="4"><button type="button" class="tab" aria-pressed="{{ t.on }}" onClick="{{ t.select }}">{{ t.name }}</button></sc-for></div>
+<label class="lbl">Họ tên<input class="inp" required></label>
+<label class="lbl">Email<input class="inp" type="email" required></label>
+<label class="lbl" style="grid-column: 1 / -1">{{ msgLbl }}<textarea class="inp" rows="4" placeholder="{{ msgPh }}"></textarea></label>
+<button class="btn" type="submit" style="justify-self: start">Gửi</button></form></sc-if>
+<sc-if value="{{ sent }}"><div class="panel" style="padding: 28px; display: flex; flex-direction: column; gap: 8px; justify-content: center"><strong class="mont" style="color: #f2b632; font-size: 18px">✓ Đã gửi tới bộ phận {{ topicName }}</strong><span class="p">Mã phiếu LH-2026-0915. Chúng tôi phản hồi qua email.</span></div></sc-if>
+</div>
+</section>
+</main>
+
+<footer style="background: #0a0a0c; border-top: 1px solid #202227">
+<div class="wrap" style="padding-top: 56px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px; color: #fff"><span>HST</span><span style="width: 2px; height: 22px; background: #f2b632"></span><span style="font-weight: 600; font-size: 18px; letter-spacing: .12em">IP HUB</span></span>
+<p class="p" style="font-size: 14px; max-width: 320px">Kho dữ liệu IP di sản văn hóa Việt Nam cho designer, nhà sản xuất và doanh nghiệp.</p>
+<a href="../index.html" style="font-size: 13px; color: #e0b04a">Xem sản phẩm merch tại HST Store ↗</a>
+</div>
+<nav aria-label="Kho dữ liệu" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Kho dữ liệu</strong><a href="kho-du-lieu.html?loai=3D">Mô hình 3D</a><a href="kho-du-lieu.html?loai=anh">Hình ảnh</a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector</a><a href="kho-du-lieu.html?loai=video">Video</a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu</a></nav>
+<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Hỗ trợ</strong><a href="huong-dan.html">Hướng dẫn sử dụng</a><a href="huong-dan.html#giay-phep">So sánh giấy phép</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép chuẩn</a><a href="huong-dan.html#hoi-dap">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#lien-he">Liên hệ</a></nav>
+<nav aria-label="HST" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">HST</strong><a href="ve-chung-toi.html">Về chúng tôi</a><a href="ve-chung-toi.html#doi-tac">Đối tác</a><a href="dong-gop.html">Đóng góp dữ liệu</a><a href="tai-khoan.html">Tài khoản</a></nav>
+<div style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px"><strong style="color: #fff; font-size: 14px">Kết nối với chúng tôi</strong><div style="display: flex; gap: 14px; color: #b8bac1; font-size: 13px"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="Behance">Bē</a><a href="#" aria-label="YouTube">Yt</a></div></div>
+</div>
+<div style="border-top: 1px solid #202227; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
+<span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Điều khoản cấp phép chuẩn phiên bản 1.2 (01/12/2026)</span>
+</div></div></footer>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+const IMG = 'img/';
+const fmtVnd = n => n.toLocaleString('vi-VN') + ' đ';
+const fmtK = n => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + 'k' : String(n);
+const TYPE_BG = { '3D': '#e0b04a', 'Hình ảnh': '#4f8cc9', 'Vector': '#5fae7a', 'Video': '#d0574f', 'Tư liệu': '#9b7fd1' };
+const LICENSES = [
+  { id: 'personal', name: 'Cá nhân', sub: 'Phi thương mại', mult: 1, scope: 'Học tập, nghiên cứu, dự án cá nhân, portfolio', qty: 'Không dùng để bán', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: false },
+  { id: 'standard', name: 'Thương mại tiêu chuẩn', sub: 'In ấn, quảng cáo, số', mult: 3, scope: 'In ấn, quảng cáo, nội dung số, bao bì', qty: 'Tối đa 5.000 bản', territory: 'Việt Nam', term: '24 tháng', kyc: false },
+  { id: 'extended', name: 'Thương mại mở rộng', sub: 'Merch, sản xuất số lượng lớn', mult: 9, scope: 'Sản phẩm hàng hóa (merch), phim/game, in số lượng lớn', qty: 'Tối đa 100.000 bản', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: true },
+  { id: 'exclusive', name: 'Độc quyền', sub: 'Theo thỏa thuận', mult: 0, scope: 'Theo hợp đồng riêng', qty: 'Theo hợp đồng', territory: 'Theo hợp đồng', term: 'Theo hợp đồng', kyc: true }
+];
+const COLLS = [
+  { id: 'gom', name: 'Gốm Việt Nam', img: IMG + 'c-gom-viet-nam.svg', era: 'Lý – Trần – Lê', region: 'Bát Tràng, Chu Đậu', desc: 'Họa tiết gốm men lam, men ngọc và gốm hoa nâu qua các triều đại.' },
+  { id: 'thanglong', name: 'Thăng Long', img: IMG + 'a-khue-van-cac.jpg', era: 'Lý – Nguyễn', region: 'Hà Nội', desc: 'Kiến trúc, hoa sen và biểu tượng của kinh thành Thăng Long – Hà Nội.' },
+  { id: 'dongson', name: 'Di sản Đông Sơn', img: IMG + 'a-mat-trong.jpg', era: 'Đông Sơn, khoảng 2.500–2.000 năm trước', region: 'Lưu vực sông Hồng, sông Mã, sông Cả', desc: 'Trống đồng, hoa văn mặt trời, chim Lạc và đời sống cư dân Đông Sơn, số hóa từ hiện vật gốc.' },
+  { id: 'dangian', name: 'Dân gian Việt Nam', img: IMG + 'a-tranh-dan-gian.jpg', era: 'Lê – Nguyễn', region: 'Đồng bằng Bắc Bộ', desc: 'Tranh dân gian, trang phục và sinh hoạt làng quê qua nét khắc gỗ.' },
+  { id: 'daiviet', name: 'Đại Việt', img: IMG + 'c-dai-viet.svg', era: 'Lý – Trần – Lê', region: 'Bắc Bộ', desc: 'Hoa văn cung đình, mây cuộn, rồng và lá đề thời Đại Việt.' }
+];
+// [mã, tên, loại, ảnh, vị trí ảnh, định dạng, MB, giá cá nhân (0 = miễn phí), giấy phép miễn phí, lượt tải, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, ngày thêm, chỉnh sửa được]
+const ASSETS = [
+  ['IPH-3D-000123','Trống Đồng Ngọc Lũ','3D','a-trong-dong-3d.jpg','62% center',['GLB','STL','OBJ'],248,500000,'',27000,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-02',true],
+  ['IPH-3D-000131','Trống đồng thu nhỏ – bản in 3D','3D','a-trong-mini-3d.jpg','center',['STL','OBJ'],36,200000,'',12400,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','HST','2026-11-20',true],
+  ['IPH-3D-000140','Vành hoa văn mặt trống – mô hình nổi','3D','a-vanh-hoa-van.jpg','center',['GLB','FBX'],120,350000,'',6100,'dongson','Họa tiết/hoa văn','Đông Sơn','Thanh Hóa','Đồng','HST','2026-11-28',true],
+  ['IPH-IMG-000210','Mặt trống Đông Sơn – ảnh 8K','Hình ảnh','a-mat-trong.jpg','center',['TIFF','PNG'],180,300000,'',18200,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-09-14',false],
+  ['IPH-IMG-000214','Chim, thú trên mặt trống – ảnh cận','Hình ảnh','a-chim-muong.jpg','center',['TIFF','JPG'],95,0,'CC BY',31000,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-09-14',true],
+  ['IPH-IMG-000220','Người hóa trang lông chim – ảnh cận','Hình ảnh','a-nguoi-long-chim.jpg','center',['TIFF','JPG'],88,250000,'',9400,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-20',false],
+  ['IPH-IMG-000305','Khuê Văn Các và hoa sen – minh họa số','Hình ảnh','a-khue-van-cac.jpg','60% center',['PSD','PNG'],140,400000,'',7300,'thanglong','Kiến trúc','Nguyễn','Hà Nội','Gỗ','[Tên studio]','2026-11-15',true],
+  ['IPH-IMG-000410','Thiếu nữ áo tứ thân – tranh dân gian','Hình ảnh','a-tranh-dan-gian.jpg','70% 30%',['PSD','PNG'],120,350000,'',8800,'dangian','Tranh dân gian','Nguyễn','Bắc Ninh','Giấy','Nghệ nhân làng tranh','2026-10-28',true],
+  ['IPH-IMG-000501','Không gian trưng bày chuyên đề – ảnh tư liệu','Hình ảnh','a-trung-bay.jpg','center',['JPG'],24,150000,'',2100,'thanglong','Di sản phi vật thể','Cận đại','Hà Nội','Giấy','Bảo tàng Lịch sử Quốc gia','2026-11-23',false],
+  ['IPH-VEC-000601','Hoa văn mặt trời 14 cánh','Vector','v-mat-troi.svg','center',['AI','EPS','SVG'],8,200000,'',22100,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','HST','2026-08-30',true],
+  ['IPH-VEC-000602','Chim Lạc – dải hoa văn','Vector','v-chim-lac.svg','center',['AI','SVG'],5,200000,'',15800,'dongson','Họa tiết/hoa văn','Đông Sơn','Hà Nam','Đồng','HST','2026-09-05',true],
+  ['IPH-VEC-000610','Mây cuộn – họa tiết lặp liền','Vector','v-may-cuon.svg','center',['AI','EPS','SVG','PDF'],6,250000,'',11300,'daiviet','Họa tiết/hoa văn','Lý','Bắc Ninh','Đá','HST','2026-10-10',true],
+  ['IPH-VEC-000615','Hoa sen nét mảnh','Vector','v-hoa-sen.svg','center',['SVG','PDF'],2,0,'CC0',26400,'thanglong','Họa tiết/hoa văn','Lý','Hà Nội','Đá','HST','2026-07-21',true],
+  ['IPH-VEC-000620','Gốm hoa lam – họa tiết cúc dây','Vector','c-gom-viet-nam.svg','center',['AI','SVG'],4,250000,'',5400,'gom','Họa tiết/hoa văn','Lê','Hải Dương','Gốm sứ','HST','2026-11-30',true],
+  ['IPH-VID-000701','Quy trình đúc đồng làng Đại Bái','Video','a-trong-can-canh.jpg','center',['MP4','MOV'],2100,1200000,'',3200,'dongson','Di sản phi vật thể','Cận đại','Bắc Ninh','Đồng','Xưởng đúc đồng Đại Bái','2026-11-05',false],
+  ['IPH-VID-000705','Xoay 360° trống đồng Ngọc Lũ','Video','a-trong-dong-3d.jpg','40% center',['MP4','ProRes'],860,600000,'',4700,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-02',false],
+  ['IPH-DOC-000801','Bản đo vẽ mặt trống Ngọc Lũ','Tư liệu','t-ban-do-ve.svg','center',['PDF'],12,0,'CC BY',9800,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-09-01',false],
+  ['IPH-DOC-000805','Tiếng trống đồng – bản ghi âm','Tư liệu','t-tieng-trong.svg','center',['WAV','MP3'],64,300000,'',2600,'dongson','Di sản phi vật thể','Cận đại','Hà Nội','Đồng','HST','2026-11-12',false]
+].map(([code,name,type,img,pos,fmt,mb,price,free,dl,coll,htype,era,region,material,provider,added,editable], k) => ({
+  k, code, name, type, img: IMG + img, pos, fmt, mb, price, free, isFree: price === 0, dl, coll, collName: COLLS.find(c => c.id === coll).name,
+  htype, era, region, material, provider, added, editable,
+  lic: price === 0 ? free : 'Thương mại', licBg: price === 0 ? '#1f6b34' : 'rgba(0,0,0,.6)',
+  priceTxt: price === 0 ? 'Miễn phí' : fmtVnd(price), fmtTxt: fmt.join(' · '), dlTxt: fmtK(dl), badgeBg: TYPE_BG[type], badgeFg: type === '3D' ? '#111' : '#fff'
+}));
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { kind: 'Tất cả', topic: 0, sent: false }; }
+  renderVals(){
+    const S = this.state;
+    const P = [
+      ['BT','Bảo tàng Lịch sử Quốc gia','Bảo tàng','Cung cấp hiện vật gốc, thẩm định chuyên môn bộ Di sản Đông Sơn.','2025'],
+      ['VM','Văn Miếu – Quốc Tử Giám','Di tích','Cung cấp tư liệu kiến trúc bộ Thăng Long.','2026'],
+      ['ĐB','Xưởng đúc đồng Đại Bái','Làng nghề','Quay tư liệu quy trình đúc, sản xuất merch đồng.','2026'],
+      ['ĐH','Nghệ nhân làng tranh','Làng nghề','Bản khắc và tranh dân gian số hóa.','2026'],
+      ['ST','[Tên studio]','Studio sáng tạo','Số hóa 3D, minh họa số và vector hoa văn.','2025'],
+      ['HST','HST','Đơn vị vận hành','Vận hành nền tảng, xác lập quyền, phân phối và chi trả.','2025']
+    ];
+    const count = n => ASSETS.filter(a => a.provider === n).length;
+    const topics = [['Hỗ trợ khách hàng','Nội dung','Câu hỏi về giấy phép, đơn hàng, tải file…'],['Doanh nghiệp / API','Nhu cầu','Số lượng tài nguyên, số người dùng, nhu cầu API…'],['Hợp tác số hóa','Đơn vị và hiện vật','Đơn vị, số lượng hiện vật, loại dữ liệu mong muốn…'],['Báo cáo vi phạm','Mô tả vi phạm','Đường dẫn sản phẩm vi phạm, mã tài nguyên liên quan…']];
+    return {
+      pillars: [['◈','Xác thực','Mỗi tài nguyên liên kết hiện vật gốc, được hội đồng chuyên môn thẩm định trước khi xuất bản.'],['§','Minh bạch quyền','Giấy phép ghi rõ phạm vi, số lượng, lãnh thổ, thời hạn và có mã tra cứu công khai.'],['↻','Chia sẻ giá trị','Phần lớn doanh thu cấp phép quay về bảo tàng, nghệ nhân và người số hóa.']].map(([ic,t,d]) => ({ ic, t, d })),
+      flow: [['BT','Bảo tàng','Giữ hiện vật, thẩm định'],['ST','Số hóa','Quét 3D, chụp, vẽ vector'],['IP','IP Hub','Cấp phép, phân phối'],['TM','Thương mại','Doanh nghiệp, nhà sáng tạo'],['SX','Sản xuất','Làng nghề, xưởng in, đúc']].map(([ic,t,d],k) => ({ ic, t, d, arrow: k < 4 ? 'visible' : 'hidden' })),
+      kinds: ['Tất cả','Bảo tàng','Làng nghề','Studio sáng tạo'].map(name => ({ name, on: S.kind === name, select: () => this.setState({ kind: name }) })),
+      partners: P.filter(p => S.kind === 'Tất cả' || p[2] === S.kind).map(([ini,name,kind,role,since]) => ({ ini, name, kind, role, since, n: name === 'Nghệ nhân làng tranh' ? 1 : count(name) })),
+      topics: topics.map(([name],k) => ({ name, on: S.topic === k, select: () => this.setState({ topic: k }) })),
+      msgLbl: topics[S.topic][1], msgPh: topics[S.topic][2], topicName: topics[S.topic][0],
+      notSent: !S.sent, sent: S.sent, send: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>
