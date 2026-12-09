@@ -7,7 +7,7 @@ Xem online: https://nphoang0310.github.io/hst-merch-demo/ip-hub/
 | Trang | File | Mục đặc tả | Nội dung chính |
 |---|---|---|---|
 | Trang chủ | [`index.html`](index.html) | 1.1, 1.2 | Hero 5 slide có ô tìm kiếm, số liệu kho, Dữ liệu bán chạy (tab theo loại), Bộ dữ liệu theo chủ đề (coverflow), Showcase sản phẩm, Hệ sinh thái HST, đối tác, Hướng dẫn 4 bước |
-| Kho dữ liệu | [`kho-du-lieu.html`](kho-du-lieu.html) | 1.5 | Tìm theo tên/mã IPH, tab loại tài nguyên, bộ lọc (giá mua lẻ, định dạng, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, cách sở hữu, đơn vị cung cấp, quyền chỉnh sửa) có đếm số, chip bộ lọc, sắp xếp, lưới/danh sách |
+| Kho dữ liệu | [`kho-du-lieu.html`](kho-du-lieu.html) | 1.5 | Tìm theo tên/mã IPH, tab loại tài nguyên, bộ lọc (giá mua lẻ, định dạng, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, quyền chỉnh sửa) có đếm số, chip bộ lọc, sắp xếp, lưới/danh sách |
 | Chi tiết tài nguyên | [`chi-tiet.html`](chi-tiet.html) | 1.3, 2.1 | Trống Đồng Ngọc Lũ 3D: xem trước có watermark, xoay/phóng, chọn mua lẻ hoặc tải bằng gói (trừ lượt), tóm tắt quyền sử dụng chuẩn, credit line, thông số, quyền và chia doanh thu, hiện vật gốc, lịch sử phiên bản, sản phẩm merch đã ra đời |
 | Bộ dữ liệu | [`bo-du-lieu.html`](bo-du-lieu.html) | 1.4 | 5 bộ chủ đề, thời kỳ, vùng, số tài nguyên, so sánh mua lẻ cả bộ với gói thuê bao, liên kết bộ sưu tập merch |
 | Hướng dẫn sử dụng | [`huong-dan.html`](huong-dan.html) | 1.2, 1.6 | Quy trình 4 bước, so sánh mua lẻ và thuê bao, ô tính thử chi phí, 3 gói thuê bao tháng/năm, Quyền sử dụng chuẩn v2.0, hỏi đáp |
