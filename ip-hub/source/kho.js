@@ -7,7 +7,7 @@ const GROUPS = [
   ['era', 'Thời kỳ', a => [a.era]],
   ['region', 'Vùng miền', a => [a.region]],
   ['material', 'Chất liệu', a => [a.material]],
-  ['lic', 'Giấy phép', a => a.isFree ? [a.free] : ['Thương mại (cấp theo gói)']],
+  ['lic', 'Cách sở hữu', a => a.isFree ? ['Miễn phí (' + a.free + ')'] : a.plan === 'Pro' ? ['Mua lẻ hoặc gói Pro'] : ['Mua lẻ hoặc gói Cơ bản, Pro']],
   ['provider', 'Đơn vị cung cấp', a => [a.provider]],
   ['edit', 'Quyền chỉnh sửa', a => [a.editable ? 'Được chỉnh sửa/phái sinh' : 'Giữ nguyên bản']]
 ];

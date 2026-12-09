@@ -1,7 +1,7 @@
 <main class="wrap" style="padding-top: 28px; padding-bottom: 96px">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Kho dữ liệu</span></nav>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 14px 0 22px; flex-wrap: wrap">
-<div style="display: flex; flex-direction: column; gap: 8px"><h1 class="h1" style="font-size: 34px">Khám phá kho dữ liệu IP</h1><p class="p" style="margin: 0">Dữ liệu số hóa từ hiện vật gốc, có giấy phép rõ ràng cho từng mục đích sử dụng.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 class="h1" style="font-size: 34px">Khám phá kho dữ liệu IP</h1><p class="p" style="margin: 0">Dữ liệu số hóa từ hiện vật gốc. Mua lẻ từng file hoặc tải bằng gói thuê bao.</p></div>
 <form onSubmit="{{ noop }}" role="search" style="display: flex; flex: 0 1 520px; background: #16171a; border: 1px solid #2f3238; border-radius: 6px; overflow: hidden">
 <input id="q" class="inp" aria-label="Tìm trong kho" value="{{ q }}" onInput="{{ setQ }}" placeholder="Tên, mã IPH, từ khóa…" style="flex: 1; border: 0; background: transparent">
 <button class="btn" type="submit" style="border-radius: 0">Tìm</button>
@@ -13,7 +13,7 @@
 <div style="display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start">
 <aside aria-label="Bộ lọc" class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 16px">
 <div style="display: flex; justify-content: space-between; align-items: center"><strong class="mont" style="font-size: 15px">Bộ lọc</strong><button onClick="{{ reset }}" style="background: none; border: 0; color: #e0b04a; font-size: 13px; cursor: pointer">Xóa tất cả ({{ active }})</button></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Giá (bản cá nhân)</span>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Giá mua lẻ</span>
 <sc-for list="{{ prices }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.toggle }}" aria-pressed="{{ o.on }}" style="display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: #cfd0d4; font-size: 13px; cursor: pointer; text-align: left"><span style="width: 16px; height: 16px; border-radius: 8px; border: 1px solid {{ o.bd }}; background: {{ o.bg }}; flex: none"></span>{{ o.name }}</button></sc-for>
 </div>
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
@@ -44,8 +44,8 @@
 </a></sc-for></div></sc-if>
 <sc-if value="{{ empty }}"><div class="panel" style="padding: 48px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><strong class="mont" style="font-size: 18px">Không tìm thấy tài nguyên phù hợp</strong><span class="p">Thử bỏ bớt bộ lọc, hoặc gửi yêu cầu số hóa để HST bổ sung vào kho.</span><button class="btn" onClick="{{ reset }}">Xóa bộ lọc</button></div></sc-if>
 <div class="panel" style="margin-top: 32px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: linear-gradient(90deg, #1d1810, #16171a)">
-<span style="display: flex; flex-direction: column; gap: 4px"><strong>Chưa thấy dữ liệu bạn cần?</strong><span class="p" style="margin: 0; font-size: 13px">Gửi yêu cầu số hóa hoặc giấy phép riêng. Đội ngũ HST phản hồi trong 2 ngày làm việc.</span></span>
-<a href="chi-tiet.html#yeu-cau" class="btn btn-ghost">Gửi yêu cầu</a>
+<span style="display: flex; flex-direction: column; gap: 4px"><strong>Chưa thấy dữ liệu bạn cần?</strong><span class="p" style="margin: 0; font-size: 13px">Gửi yêu cầu số hóa. Đội ngũ HST phản hồi trong 2 ngày làm việc.</span></span>
+<a href="ve-chung-toi.html#lien-he" class="btn btn-ghost">Gửi yêu cầu</a>
 </div>
 </section>
 </div>

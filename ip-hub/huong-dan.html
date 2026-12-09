@@ -79,14 +79,14 @@ textarea.inp{min-height:100px;resize:vertical}
 <nav aria-label="Menu chính" style="display: flex; justify-content: center; gap: 4px 48px; flex-wrap: wrap; padding: 12px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em">
 <a href="index.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Trang chủ</a>
 <div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Kho dữ liệu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="kho-du-lieu.html?loai=3D">Mô hình 3D<span class="muted">GLB · STL · OBJ</span></a><a href="kho-du-lieu.html?loai=anh">Hình ảnh<span class="muted">TIFF · PSD · PNG</span></a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector<span class="muted">AI · EPS · SVG</span></a><a href="kho-du-lieu.html?loai=video">Video<span class="muted">MP4 · MOV</span></a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu<span class="muted">PDF · WAV</span></a><a href="bo-du-lieu.html" style="border-top:1px solid #3b3d44;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a></div></div>
-<div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid #f2b632; color: #fff; font-weight: 700; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#giay-phep">Giấy phép &amp; giá</a><a href="huong-dan.html#goi">Gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép</a></div></div>
+<div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid #f2b632; color: #fff; font-weight: 700; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#cach-mua">Mua lẻ hoặc thuê bao</a><a href="huong-dan.html#goi">Bảng giá gói</a><a href="huong-dan.html#dieu-khoan">Quyền sử dụng</a></div></div>
 <a href="ve-chung-toi.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Về chúng tôi</a>
 </nav></header>
 <main style="padding-bottom: 96px">
 <section class="wrap" style="padding-top: 28px">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Hướng dẫn sử dụng</span></nav>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 18px">
-<div style="display: flex; flex-direction: column; gap: 14px"><span class="eyebrow">Hướng dẫn sử dụng</span><h1 class="h1" style="font-size: 40px">Từ tìm kiếm đến<br><span style="color: #f2b632">sản phẩm hoàn chỉnh</span></h1><p class="p" style="margin: 0">Mỗi tài nguyên trong IP Hub đi kèm giấy phép ghi rõ bạn được làm gì, bao nhiêu bản, ở đâu và trong bao lâu. Trang này giúp bạn chọn đúng giấy phép, gói thuê bao và hiểu điều khoản.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><span class="eyebrow">Hướng dẫn sử dụng</span><h1 class="h1" style="font-size: 40px">Từ tìm kiếm đến<br><span style="color: #f2b632">sản phẩm hoàn chỉnh</span></h1><p class="p" style="margin: 0">Mỗi file trong IP Hub đều đi kèm cùng một quyền sử dụng. Bạn mua lẻ từng file khi cần ít, hoặc đăng ký gói thuê bao khi dùng thường xuyên. Trang này giải thích cả hai cách và điều khoản đi kèm.</p></div>
 <nav aria-label="Mục lục" class="panel" style="padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
 <sc-for list="{{ toc }}" as="t" hint-placeholder-count="5"><a href="{{ t.href }}" style="display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 6px; background: #1b1c20; font-size: 14px"><span style="color: #f2b632; font-weight: 700">{{ t.no }}</span>{{ t.name }}</a></sc-for>
 </nav>
@@ -100,26 +100,35 @@ textarea.inp{min-height:100px;resize:vertical}
 </ol>
 </section>
 
-<section id="giay-phep" class="wrap" style="padding-top: 72px">
-<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Giấy phép</span><h2 class="h2">So sánh các loại giấy phép</h2></div>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 13px; color: #b8bac1">Giá ví dụ cho tài nguyên
-<select class="inp" onChange="{{ setBase }}" style="width: auto; padding: 8px 10px"><sc-for list="{{ bases }}" as="b" hint-placeholder-count="3"><option value="{{ b.v }}" selected="{{ b.on }}">{{ b.name }}</option></sc-for></select></label></div>
-<div style="overflow-x: auto"><div role="table" aria-label="So sánh giấy phép" style="min-width: 900px; display: grid; grid-template-columns: 18% repeat(4, 1fr); font-size: 13px; border: 1px solid #35373e; border-radius: 8px; overflow: hidden">
-<div role="columnheader" style="padding: 16px; border-bottom: 1px solid #35373e"></div>
-<sc-for list="{{ lics }}" as="l" hint-placeholder-count="4"><div role="columnheader" style="padding: 16px; border-bottom: 1px solid #35373e; background: {{ l.hd }}; display: flex; flex-direction: column; gap: 4px"><strong style="color: #fff; font-size: 15px">{{ l.name }}</strong><span class="muted">{{ l.sub }}</span><strong style="color: #f2b632; font-size: 18px; margin-top: 6px">{{ l.price }}</strong></div></sc-for>
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><div role="rowheader" style="padding: 12px 16px; border-bottom: 1px solid #35373e; color: #9a9ca3; font-weight: 600">{{ r.k }}</div><sc-for list="{{ r.v }}" as="v" hint-placeholder-count="4"><div role="cell" style="padding: 12px 16px; border-bottom: 1px solid #35373e; color: #e8e8ea">{{ v }}</div></sc-for></sc-for>
-</div></div>
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px">
-<div class="panel" style="padding: 18px; display: flex; gap: 14px"><span class="chip" style="color: #5fae7a; border-color: #2f5a3c; align-self: flex-start">CC BY / CC0</span><span class="p" style="margin: 0; font-size: 13px">Tài nguyên mở: tải miễn phí. CC BY cần ghi nguồn đúng dòng credit; CC0 không bắt buộc ghi nguồn nhưng khuyến khích.</span></div>
-<div class="panel" style="padding: 18px; display: flex; gap: 14px"><span class="chip" style="align-self: flex-start">Không được phép</span><span class="p" style="margin: 0; font-size: 13px">Bán lại file gốc, đăng ký nhãn hiệu với hình ảnh hiện vật, dùng để huấn luyện AI (trừ khi có thỏa thuận riêng), dùng trong ngữ cảnh xuyên tạc lịch sử.</span></div>
+<section id="cach-mua" class="wrap" style="padding-top: 72px">
+<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Cách mua</span><h2 class="h2">Mua lẻ hoặc thuê bao</h2></div></div>
+<p class="p" style="margin: 0 0 22px; max-width: 760px">Mọi file trả phí đều đi kèm cùng một <a href="#dieu-khoan" style="color: #e0b04a">quyền sử dụng chuẩn</a>. Bạn chỉ cần chọn cách trả tiền phù hợp với số file mình dùng.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<sc-for list="{{ ways }}" as="w" hint-placeholder-count="2"><div class="panel" style="padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<strong class="mont" style="font-size: 20px">{{ w.t }}</strong><span class="p" style="margin: 0; font-size: 14px">{{ w.d }}</span>
+<ul style="margin: 0; padding-left: 18px; color: #cfd0d4; font-size: 14px; line-height: 1.9"><sc-for list="{{ w.items }}" as="i" hint-placeholder-count="4"><li>{{ i }}</li></sc-for></ul>
+<span style="font-size: 13px; color: #f2c45a; margin-top: auto">{{ w.fit }}</span>
+</div></sc-for>
 </div>
+<div class="panel" style="margin-top: 16px; padding: 24px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<strong style="font-size: 16px">Tính thử chi phí mỗi tháng</strong>
+<label for="nfile" class="lbl">Số file trả phí bạn cần: <strong style="color: #fff; font-size: 15px">{{ n }} file/tháng</strong></label>
+<input id="nfile" type="range" min="1" max="60" value="{{ n }}" onInput="{{ setN }}" style="accent-color: #f2b632">
+<div role="group" aria-label="Loại file" style="display: flex; gap: 8px"><button class="tab" aria-pressed="{{ kindImg }}" onClick="{{ setImg }}">Ảnh, vector, tư liệu</button><button class="tab" aria-pressed="{{ kind3d }}" onClick="{{ set3d }}">Có cả 3D, video</button></div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<sc-for list="{{ calc }}" as="c" hint-placeholder-count="2"><div style="padding: 18px; border-radius: 8px; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; display: flex; flex-direction: column; gap: 6px"><span class="muted" style="font-size: 13px">{{ c.t }}</span><strong class="mont" style="font-size: 24px">{{ c.v }}</strong><span style="font-size: 12px; color: #9a9ca3">{{ c.note }}</span><sc-if value="{{ c.best }}"><span style="font-size: 12px; color: #f2b632; font-weight: 700">Tiết kiệm hơn</span></sc-if></div></sc-for>
+</div>
+</div>
+<p class="muted" style="font-size: 13px; margin: 14px 0 0">Ngoài ra, các file gắn nhãn CC BY hoặc CC0 được tải miễn phí cho mọi tài khoản.</p>
 </section>
 
 <section id="goi" class="wrap" style="padding-top: 72px">
-<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Gói thuê bao</span><h2 class="h2">Tải nhiều hơn với chi phí thấp hơn</h2></div>
-<div role="group" aria-label="Chu kỳ thanh toán" style="display: flex; gap: 6px"><button class="tab" aria-pressed="{{ monthly }}" onClick="{{ setM }}">Theo tháng</button><button class="tab" aria-pressed="{{ yearly }}" onClick="{{ setY }}">Theo năm −20%</button></div></div>
-<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px">
-<sc-for list="{{ plans }}" as="p" hint-placeholder-count="4"><div class="panel" style="padding: 24px; display: flex; flex-direction: column; gap: 12px; border-color: {{ p.bd }}; position: relative">
+<div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Gói thuê bao</span><h2 class="h2">Chọn gói theo số file bạn dùng</h2></div>
+<div role="group" aria-label="Chu kỳ thanh toán" style="display: flex; gap: 6px"><button class="tab" aria-pressed="{{ monthly }}" onClick="{{ setM }}">Theo tháng</button><button class="tab" aria-pressed="{{ yearly }}" onClick="{{ setY }}">Theo năm, giảm 20%</button></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<sc-for list="{{ plans }}" as="p" hint-placeholder-count="3"><div class="panel" style="padding: 24px; display: flex; flex-direction: column; gap: 12px; border-color: {{ p.bd }}; position: relative">
 <sc-if value="{{ p.hot }}"><span class="badge" style="position: absolute; top: -10px; left: 24px; background: #f2b632; color: #111">Phổ biến</span></sc-if>
 <strong class="mont" style="font-size: 18px">{{ p.name }}</strong><span class="muted" style="font-size: 13px">{{ p.who }}</span>
 <span><strong class="mont" style="font-size: 28px; color: #fff">{{ p.price }}</strong><span class="muted" style="font-size: 13px"> {{ p.per }}</span></span>
@@ -131,7 +140,7 @@ textarea.inp{min-height:100px;resize:vertical}
 
 <section id="dieu-khoan" class="wrap" style="padding-top: 72px">
 <div style="display: grid; grid-template-columns: 260px 1fr; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">Điều khoản</span><h2 class="h2" style="font-size: 24px">Điều khoản cấp phép chuẩn</h2><span class="chip" style="align-self: flex-start">Phiên bản 1.2 · hiệu lực 01/12/2026</span><span class="muted" style="font-size: 13px">Mỗi chứng nhận giấy phép ghi phiên bản điều khoản tại thời điểm mua. Thay đổi về sau không áp dụng ngược.</span><a href="#" class="btn btn-ghost" style="align-self: flex-start; margin-top: 6px">Tải PDF</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">Điều khoản</span><h2 class="h2" style="font-size: 24px">Quyền sử dụng chuẩn</h2><span class="chip" style="align-self: flex-start">Phiên bản 2.0, hiệu lực 09/12/2026</span><span class="muted" style="font-size: 13px">Áp dụng như nhau cho file mua lẻ và file tải bằng gói. Chứng nhận ghi phiên bản tại thời điểm tải; thay đổi về sau không áp dụng ngược.</span><a href="#" class="btn btn-ghost" style="align-self: flex-start; margin-top: 6px">Tải PDF</a></div>
 <div class="prose" style="display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{ terms }}" as="t" hint-placeholder-count="6"><div class="panel" style="padding: 0"><button onClick="{{ t.toggle }}" aria-expanded="{{ t.open }}" style="width: 100%; display: flex; justify-content: space-between; padding: 16px 18px; background: none; border: 0; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; text-align: left">{{ t.t }}<span style="color: #f2b632">{{ t.arrow }}</span></button><sc-if value="{{ t.open }}"><p class="p" style="margin: 0; padding: 0 18px 16px; font-size: 14px">{{ t.d }}</p></sc-if></div></sc-for>
 </div>
@@ -155,12 +164,12 @@ textarea.inp{min-height:100px;resize:vertical}
 <a href="../index.html" style="font-size: 13px; color: #e0b04a">Xem sản phẩm merch tại HST Store ↗</a>
 </div>
 <nav aria-label="Kho dữ liệu" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Kho dữ liệu</strong><a href="kho-du-lieu.html?loai=3D">Mô hình 3D</a><a href="kho-du-lieu.html?loai=anh">Hình ảnh</a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector</a><a href="kho-du-lieu.html?loai=video">Video</a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu</a></nav>
-<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Hỗ trợ</strong><a href="huong-dan.html">Hướng dẫn sử dụng</a><a href="huong-dan.html#giay-phep">So sánh giấy phép</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép chuẩn</a><a href="huong-dan.html#hoi-dap">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#lien-he">Liên hệ</a></nav>
+<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Hỗ trợ</strong><a href="huong-dan.html">Hướng dẫn sử dụng</a><a href="huong-dan.html#goi">Bảng giá gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Quyền sử dụng chuẩn</a><a href="huong-dan.html#hoi-dap">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#lien-he">Liên hệ</a></nav>
 <nav aria-label="HST" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">HST</strong><a href="ve-chung-toi.html">Về chúng tôi</a><a href="ve-chung-toi.html#doi-tac">Đối tác</a><a href="dong-gop.html">Đóng góp dữ liệu</a><a href="tai-khoan.html">Tài khoản</a></nav>
 <div style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px"><strong style="color: #fff; font-size: 14px">Kết nối với chúng tôi</strong><div style="display: flex; gap: 14px; color: #b8bac1; font-size: 13px"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="Behance">Bē</a><a href="#" aria-label="YouTube">Yt</a></div></div>
 </div>
 <div style="border-top: 1px solid #2c2d33; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
-<span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Điều khoản cấp phép chuẩn phiên bản 1.2 (01/12/2026)</span>
+<span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Quyền sử dụng chuẩn phiên bản 2.0 (09/12/2026)</span>
 </div></div></footer>
 </div>
 </template>
@@ -169,12 +178,19 @@ const IMG = 'img/';
 const fmtVnd = n => n.toLocaleString('vi-VN') + ' đ';
 const fmtK = n => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + 'k' : String(n);
 const TYPE_BG = { '3D': '#e0b04a', 'Hình ảnh': '#4f8cc9', 'Vector': '#5fae7a', 'Video': '#d0574f', 'Tư liệu': '#9b7fd1' };
-const LICENSES = [
-  { id: 'personal', name: 'Cá nhân', sub: 'Phi thương mại', mult: 1, scope: 'Học tập, nghiên cứu, dự án cá nhân, portfolio', qty: 'Không dùng để bán', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: false },
-  { id: 'standard', name: 'Thương mại tiêu chuẩn', sub: 'In ấn, quảng cáo, số', mult: 3, scope: 'In ấn, quảng cáo, nội dung số, bao bì', qty: 'Tối đa 5.000 bản', territory: 'Việt Nam', term: '24 tháng', kyc: false },
-  { id: 'extended', name: 'Thương mại mở rộng', sub: 'Merch, sản xuất số lượng lớn', mult: 9, scope: 'Sản phẩm hàng hóa (merch), phim/game, in số lượng lớn', qty: 'Tối đa 100.000 bản', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: true },
-  { id: 'exclusive', name: 'Độc quyền', sub: 'Theo thỏa thuận', mult: 0, scope: 'Theo hợp đồng riêng', qty: 'Theo hợp đồng', territory: 'Theo hợp đồng', term: 'Theo hợp đồng', kyc: true }
+// Một bộ quyền sử dụng chung cho mọi file trả phí, dù mua lẻ hay tải bằng gói thuê bao.
+const TERMS = {
+  name: 'Quyền sử dụng chuẩn', ver: '2.0', date: '09/12/2026',
+  allow: ['Dùng cho dự án cá nhân và thương mại: in ấn, quảng cáo, mạng xã hội, bao bì, xuất bản', 'Làm sản phẩm hàng hóa để bán, tối đa 50.000 bản cho mỗi sản phẩm', 'Chỉnh sửa, phối với thiết kế khác (với file đánh dấu “Được chỉnh sửa”)', 'Dùng trên toàn cầu, không giới hạn thời gian'],
+  deny: ['Bán lại, chia sẻ hoặc đăng tải file gốc', 'Đăng ký nhãn hiệu, kiểu dáng với hình hiện vật', 'Dùng huấn luyện AI', 'Dùng trong ngữ cảnh phản cảm, xuyên tạc lịch sử'],
+  qty: 'Tối đa 50.000 bản / sản phẩm', territory: 'Toàn cầu', term: 'Vĩnh viễn'
+};
+const PLANS = [
+  { id: 'basic', name: 'Cơ bản', who: 'Freelancer, nhà sáng tạo', m: 199000, y: 1910000, quota: 10, users: 1, types: ['Hình ảnh','Vector','Tư liệu'] },
+  { id: 'pro', name: 'Pro', who: 'Studio, agency, thương hiệu', m: 499000, y: 4790000, quota: 40, users: 3, types: ['Hình ảnh','Vector','Tư liệu','3D','Video'] },
+  { id: 'biz', name: 'Doanh nghiệp', who: 'Nhà sản xuất, tổ chức lớn', m: 0, y: 0, quota: 0, users: 0, types: ['Hình ảnh','Vector','Tư liệu','3D','Video'] }
 ];
+const planFor = type => ['3D','Video'].includes(type) ? 'Pro' : 'Cơ bản';
 const COLLS = [
   { id: 'gom', name: 'Gốm Việt Nam', img: IMG + 'c-gom-viet-nam.svg', era: 'Lý – Trần – Lê', region: 'Bát Tràng, Chu Đậu', desc: 'Họa tiết gốm men lam, men ngọc và gốm hoa nâu qua các triều đại.' },
   { id: 'thanglong', name: 'Thăng Long', img: IMG + 'a-khue-van-cac.jpg', era: 'Lý – Nguyễn', region: 'Hà Nội', desc: 'Kiến trúc, hoa sen và biểu tượng của kinh thành Thăng Long – Hà Nội.' },
@@ -182,7 +198,7 @@ const COLLS = [
   { id: 'dangian', name: 'Dân gian Việt Nam', img: IMG + 'a-tranh-dan-gian.jpg', era: 'Lê – Nguyễn', region: 'Đồng bằng Bắc Bộ', desc: 'Tranh dân gian, trang phục và sinh hoạt làng quê qua nét khắc gỗ.' },
   { id: 'daiviet', name: 'Đại Việt', img: IMG + 'c-dai-viet.svg', era: 'Lý – Trần – Lê', region: 'Bắc Bộ', desc: 'Hoa văn cung đình, mây cuộn, rồng và lá đề thời Đại Việt.' }
 ];
-// [mã, tên, loại, ảnh, vị trí ảnh, định dạng, MB, giá cá nhân (0 = miễn phí), giấy phép miễn phí, lượt tải, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, ngày thêm, chỉnh sửa được]
+// [mã, tên, loại, ảnh, vị trí ảnh, định dạng, MB, giá mua lẻ (0 = miễn phí), giấy phép miễn phí, lượt tải, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, ngày thêm, chỉnh sửa được]
 const ASSETS = [
   ['IPH-3D-000123','Trống Đồng Ngọc Lũ','3D','a-trong-dong-3d.jpg','62% center',['GLB','STL','OBJ'],248,500000,'',27000,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-02',true],
   ['IPH-3D-000131','Trống đồng thu nhỏ – bản in 3D','3D','a-trong-mini-3d.jpg','center',['STL','OBJ'],36,200000,'',12400,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','HST','2026-11-20',true],
@@ -205,56 +221,62 @@ const ASSETS = [
 ].map(([code,name,type,img,pos,fmt,mb,price,free,dl,coll,htype,era,region,material,provider,added,editable], k) => ({
   k, code, name, type, img: IMG + img, pos, fmt, mb, price, free, isFree: price === 0, dl, coll, collName: COLLS.find(c => c.id === coll).name,
   htype, era, region, material, provider, added, editable,
-  lic: price === 0 ? free : 'Thương mại', licBg: price === 0 ? '#1f6b34' : 'rgba(0,0,0,.6)',
+  plan: price === 0 ? '' : planFor(type), lic: price === 0 ? free : 'Gói ' + planFor(type), licBg: price === 0 ? '#1f6b34' : 'rgba(0,0,0,.6)',
   priceTxt: price === 0 ? 'Miễn phí' : fmtVnd(price), fmtTxt: fmt.join(' · '), dlTxt: fmtK(dl), badgeBg: TYPE_BG[type], badgeFg: type === '3D' ? '#111' : '#fff'
 }));
 
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { base: 500000, yearly: false, open: 0 }; }
+  constructor(p){ super(p); this.state = { yearly: false, open: 0, n: 8, k3d: false }; }
   renderVals(){
     const S = this.state, y = S.yearly;
-    const show = LICENSES;
+    const avg = S.k3d ? 450000 : 250000, plan = (S.k3d ? PLANS.slice(1, 2) : PLANS.slice(0, 2)).find(x => S.n <= x.quota) || PLANS[1];
+    const buy = S.n * avg, subOk = S.n <= plan.quota, sub = subOk ? plan.m : null;
     const terms = [
-      ['1. Định nghĩa','“Tài nguyên” là dữ liệu số trong IP Hub; “Bên được cấp phép” là cá nhân/tổ chức đứng tên trên chứng nhận; “Sản phẩm cuối” là sản phẩm có sử dụng tài nguyên.'],
-      ['2. Phạm vi cấp phép','Quyền sử dụng không độc quyền (trừ giấy phép Độc quyền), không chuyển nhượng, trong giới hạn số lượng, lãnh thổ và thời hạn ghi trên chứng nhận.'],
-      ['3. Ghi nguồn','Sản phẩm cuối phải ghi dòng credit đi kèm tài nguyên ở vị trí hợp lý (bao bì, phần mô tả, credit phim…).'],
-      ['4. Chỉnh sửa và tác phẩm phái sinh','Được chỉnh sửa nếu tài nguyên đánh dấu “Được chỉnh sửa”. Không làm sai lệch tên gọi, niên đại, ý nghĩa của hiện vật.'],
-      ['5. Duyệt mẫu','Giấy phép Thương mại mở rộng và Độc quyền phải gửi mẫu duyệt trước khi phát hành; thời hạn phản hồi tối đa 5 ngày làm việc.'],
-      ['6. Hạn chế','Không bán lại hoặc phân phối file gốc; không đăng ký nhãn hiệu, kiểu dáng công nghiệp với hình ảnh hiện vật; không dùng huấn luyện AI nếu không có thỏa thuận riêng.'],
-      ['7. Chấm dứt và xử lý vi phạm','HST có quyền thu hồi giấy phép khi vi phạm; bên được cấp phép ngừng phát hành sản phẩm vi phạm trong 15 ngày.'],
-      ['8. Chia sẻ doanh thu','Doanh thu từ mỗi giấy phép được chia cho đơn vị giữ quyền, đơn vị số hóa và HST theo tỷ lệ công bố trên trang tài nguyên.']
+      ['1. Áp dụng cho ai','Cho tài khoản đã mua lẻ file hoặc tải file bằng lượt của gói thuê bao. Mỗi lần mua hoặc tải tạo ra một chứng nhận có mã tra cứu riêng.'],
+      ['2. Được làm gì'].concat([TERMS.allow.join('. ') + '.']),
+      ['3. Không được làm gì'].concat([TERMS.deny.join('. ') + '.']),
+      ['4. Ghi nguồn','Sản phẩm phải ghi dòng nguồn đi kèm file ở vị trí hợp lý: bao bì, phần mô tả, credit phim…'],
+      ['5. Khi hết thuê bao','File đã tải trong thời gian thuê bao vẫn dùng được vĩnh viễn theo quyền sử dụng này. Chỉ không tải thêm được file mới.'],
+      ['6. Vượt 50.000 bản','Mỗi sản phẩm tối đa 50.000 bản. Cần nhiều hơn thì mua lẻ thêm một lần cho cùng file, hạn mức được cộng dồn.'],
+      ['7. Xử lý vi phạm','HST có quyền thu hồi chứng nhận khi vi phạm; bên vi phạm ngừng phát hành sản phẩm trong 15 ngày.'],
+      ['8. Chia sẻ doanh thu','Tiền mua lẻ và tiền thuê bao (chia theo lượt tải) được chuyển cho đơn vị giữ quyền, đơn vị số hóa và HST theo tỷ lệ công bố trên trang tài nguyên.']
     ];
-    const plans = [
-      ['Miễn phí','Sinh viên, người tìm hiểu', '0 đ', '', ['Tải không giới hạn tài nguyên CC BY / CC0','Xem trước 3D và ảnh có watermark','Lưu bộ sưu tập yêu thích'], 'tai-khoan.html', 'Tạo tài khoản', false],
-      ['Cá nhân','Freelancer, nhà sáng tạo', y ? '1.910.000 đ' : '199.000 đ', y ? '/năm' : '/tháng', ['10 lượt tải / tháng','Giấy phép Cá nhân','Ảnh độ phân giải đầy đủ'], 'gio-hang.html', 'Chọn gói', false],
-      ['Pro','Studio, agency', y ? '4.790.000 đ' : '499.000 đ', y ? '/năm' : '/tháng', ['40 lượt tải / tháng','Giấy phép Thương mại tiêu chuẩn','Mô hình 3D, video 4K','Ưu tiên duyệt mẫu'], 'gio-hang.html', 'Chọn gói Pro', true],
-      ['Doanh nghiệp','Nhà sản xuất, thương hiệu', 'Liên hệ', '', ['Số lượt tải theo hợp đồng','Thương mại mở rộng, nhiều người dùng','Truy cập API và tải hàng loạt','Quản lý tài khoản riêng'], 've-chung-toi.html#lien-he', 'Liên hệ tư vấn', false]
-    ];
+    const plans = PLANS.map(p => {
+      const biz = p.id === 'biz';
+      return { name: p.name, who: p.who, hot: p.id === 'pro', bd: p.id === 'pro' ? '#f2b632' : '#35373e', cls: p.id === 'pro' ? 'btn' : 'btn btn-ghost',
+        price: biz ? 'Liên hệ' : fmtVnd(y ? p.y : p.m), per: biz ? '' : y ? '/năm' : '/tháng',
+        items: biz ? ['Số lượt tải và số người dùng theo hợp đồng','Tất cả loại file, gồm 3D và video','Truy cập API, tải hàng loạt','Hóa đơn tập trung, quản lý tài khoản riêng']
+          : [p.quota + ' lượt tải mỗi tháng', 'Loại file: ' + p.types.join(', ').replace('3D','mô hình 3D'), p.users + ' người dùng', 'Lượt chưa dùng không chuyển sang tháng sau'],
+        href: biz ? 've-chung-toi.html#lien-he' : 'gio-hang.html?goi=' + p.id, cta: biz ? 'Liên hệ tư vấn' : 'Đăng ký gói ' + p.name };
+    });
     return {
-      toc: [['#giay-phep','So sánh giấy phép'],['#goi','Gói thuê bao'],['#dieu-khoan','Điều khoản cấp phép'],['#hoi-dap','Câu hỏi thường gặp'],['dong-gop.html','Đóng góp dữ liệu']].map(([href,name],k) => ({ href, name, no: '0' + (k+1) })),
+      toc: [['#cach-mua','Mua lẻ hoặc thuê bao'],['#goi','Các gói thuê bao'],['#dieu-khoan','Quyền sử dụng chuẩn'],['#hoi-dap','Câu hỏi thường gặp'],['dong-gop.html','Đóng góp dữ liệu']].map(([href,name],k) => ({ href, name, no: '0' + (k+1) })),
       steps: [
-        ['Tìm kiếm & Khám phá',['Tìm theo từ khóa hoặc mã IPH','Lọc loại tài nguyên, thời kỳ, chất liệu, giấy phép','Xem trước 3D, ảnh có watermark']],
-        ['Lựa chọn & Mua',['Chọn giấy phép theo mục đích','Mua lẻ, mua trọn bộ hoặc dùng gói','Doanh nghiệp xác minh KYC cho giấy phép mở rộng']],
-        ['Tải về & Sử dụng',['Tải file gốc trong Tài khoản','Nhận chứng nhận giấy phép PDF có mã tra cứu','Ghi nguồn theo dòng credit']],
+        ['Tìm kiếm & Khám phá',['Tìm theo từ khóa hoặc mã IPH','Lọc loại tài nguyên, thời kỳ, chất liệu','Xem trước 3D, ảnh có watermark']],
+        ['Mua lẻ hoặc dùng gói',['Mua lẻ: thêm file vào giỏ và thanh toán','Có gói: bấm Tải, trừ 1 lượt','Cả hai cách cùng một quyền sử dụng']],
+        ['Tải về & Sử dụng',['Tải file gốc trong Tài khoản','Nhận chứng nhận PDF có mã tra cứu','Ghi nguồn theo dòng credit']],
         ['Đóng góp dữ liệu',['Đăng ký người đóng góp','Tải dữ liệu, khai báo quyền','Hội đồng thẩm định, nhận chia sẻ doanh thu']]
       ].map(([t,items],k) => ({ t, items, no: '0' + (k+1) })),
-      bases: [[200000,'Vector 200.000 đ'],[500000,'Mô hình 3D 500.000 đ'],[1200000,'Video 4K 1.200.000 đ']].map(([v,name]) => ({ v, name, on: S.base === v })),
-      setBase: e => this.setState({ base: +e.target.value }),
-      lics: show.map(l => ({ name: l.name, sub: l.sub, price: l.mult ? fmtVnd(S.base * l.mult) : 'Liên hệ', hd: l.id === 'extended' ? '#3a2f1b' : 'transparent' })),
-      rows: [
-        ['Mục đích', show.map(l => l.scope)], ['Số lượng', show.map(l => l.qty)], ['Lãnh thổ', show.map(l => l.territory)], ['Thời hạn', show.map(l => l.term)],
-        ['Dùng thương mại', ['Không','Có','Có','Có']], ['Merch / hàng hóa', ['Không','Không','Có','Có']], ['Duyệt mẫu', ['Không','Không','Bắt buộc','Bắt buộc']], ['Xác minh KYC', show.map(l => l.kyc ? 'Bắt buộc' : 'Không')], ['Độc quyền', ['Không','Không','Không','Có, theo ngành hàng/lãnh thổ']]
-      ].map(([k,v]) => ({ k, v })),
+      ways: [
+        ['Mua lẻ từng file','Trả tiền cho đúng file bạn cần, không cần đăng ký gì.',['Giá ghi trên từng file, từ 150.000 đ','Thanh toán một lần, dùng vĩnh viễn','Mua được mọi loại file, kể cả 3D và video','Có hóa đơn VAT cho từng đơn'],'Hợp với người cần vài file mỗi tháng.'],
+        ['Gói thuê bao','Trả cố định mỗi tháng hoặc năm, đổi lấy một số lượt tải.',['Mỗi lượt tải = 1 file, không cần thanh toán lại','Gói Cơ bản: ảnh, vector, tư liệu','Gói Pro: thêm mô hình 3D và video','Hủy bất cứ lúc nào, file đã tải vẫn dùng tiếp'],'Hợp với designer, studio dùng đều đặn.']
+      ].map(([t,d,items,fit]) => ({ t, d, items, fit })),
+      n: S.n, setN: e => this.setState({ n: +e.target.value }),
+      kindImg: !S.k3d, kind3d: S.k3d, setImg: () => this.setState({ k3d: false }), set3d: () => this.setState({ k3d: true }),
+      calc: [
+        { t: 'Mua lẻ', v: fmtVnd(buy), note: S.n + ' file × khoảng ' + fmtVnd(avg), best: subOk && buy < sub },
+        { t: 'Gói ' + plan.name, v: subOk ? fmtVnd(sub) : 'Vượt hạn mức', note: subOk ? 'Dùng ' + S.n + '/' + plan.quota + ' lượt' : 'Hơn 40 file: liên hệ gói Doanh nghiệp', best: subOk && sub <= buy }
+      ].map(c => Object.assign(c, { bd: c.best ? '#f2b632' : '#35373e', bg: c.best ? '#3a2f1b' : '#1b1c20' })),
       monthly: !y, yearly: y, setM: () => this.setState({ yearly: false }), setY: () => this.setState({ yearly: true }),
-      plans: plans.map(([name,who,price,per,items,href,cta,hot]) => ({ name, who, price, per, items, href, cta, hot, bd: hot ? '#f2b632' : '#35373e', cls: hot ? 'btn' : 'btn btn-ghost' })),
+      plans,
       terms: terms.map(([t,d],k) => ({ t, d, open: S.open === k, arrow: S.open === k ? '−' : '+', toggle: () => this.setState({ open: S.open === k ? -1 : k }) })),
       faq: [
-        ['Mua một lần dùng được bao lâu?','Theo thời hạn ghi trên giấy phép: Cá nhân và Mở rộng là vĩnh viễn, Tiêu chuẩn là 24 tháng kể từ ngày cấp.'],
-        ['Tôi có thể nâng cấp giấy phép?','Có. Vào Tài khoản → Giấy phép của tôi, chọn Nâng cấp và chỉ trả phần chênh lệch.'],
-        ['Làm sao chứng minh tôi có quyền dùng?','Mỗi giấy phép có mã tra cứu công khai. Đối tác có thể kiểm tra tính hợp lệ bằng mã này.'],
-        ['Hết hạn thuê bao thì sao?','Các file đã tải vẫn dùng được theo giấy phép đã cấp; chỉ không tải thêm được.'],
-        ['Có xuất hóa đơn VAT không?','Có. Nhập thông tin doanh nghiệp ở bước thanh toán, hóa đơn điện tử gửi qua email.'],
-        ['Tôi phát hiện dữ liệu bị dùng sai?','Gửi báo cáo vi phạm tại trang Về chúng tôi → Liên hệ. HST xử lý trong 3 ngày làm việc.']
+        ['Mua lẻ và tải bằng gói có khác quyền không?','Không. Cả hai cách đều nhận cùng Quyền sử dụng chuẩn, dùng cho cả mục đích thương mại.'],
+        ['Hết thuê bao thì file đã tải có dùng tiếp được không?','Được, vĩnh viễn. Bạn chỉ không tải thêm file mới.'],
+        ['Lượt tải chưa dùng có cộng dồn không?','Không. Lượt được làm mới vào ngày đầu mỗi chu kỳ.'],
+        ['Gói Cơ bản muốn tải mô hình 3D thì sao?','Mua lẻ riêng file 3D đó, hoặc nâng lên gói Pro.'],
+        ['Làm sao chứng minh tôi có quyền dùng?','Mỗi lần mua hoặc tải có mã chứng nhận tra cứu công khai.'],
+        ['Có xuất hóa đơn VAT không?','Có, cho cả đơn mua lẻ và phí thuê bao. Hóa đơn điện tử gửi qua email.']
       ].map(([q,a]) => ({ q, a }))
     };
   }

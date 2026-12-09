@@ -9,7 +9,7 @@ class Component extends DCLogic {
   renderVals(){
     const S = this.state;
     const SL = [
-      ['a-trong-dong-3d.jpg','62% center','Trống đồng mạ vàng','Kho dữ liệu IP di sản văn hóa','Khai thác di sản –','Kiến tạo giá trị mới','Mô hình 3D, vector, hình ảnh, video và tư liệu số hóa từ hiện vật gốc, có giấy phép thương mại rõ ràng.','Khám phá ngay'],
+      ['a-trong-dong-3d.jpg','62% center','Trống đồng mạ vàng','Kho dữ liệu IP di sản văn hóa','Khai thác di sản –','Kiến tạo giá trị mới','Mô hình 3D, vector, hình ảnh, video và tư liệu số hóa từ hiện vật gốc. Mua lẻ từng file hoặc dùng gói thuê bao.','Khám phá ngay'],
       ['v-mat-troi.svg','center','Hoa văn mặt trời 14 cánh','Đồ họa vector','Hoa văn Đông Sơn','sẵn sàng in ấn','Vector AI, EPS, SVG chỉnh màu được, có bản họa tiết lặp liền cho in vải và bao bì.','Tìm vector'],
       ['a-khue-van-cac.jpg','60% center','Khuê Văn Các và hoa sen','Bộ dữ liệu mới','Thăng Long','trên từng điểm ảnh','Minh họa số kiến trúc và biểu tượng kinh thành, bản PSD tách lớp cho designer.','Xem bộ dữ liệu'],
       ['a-trong-can-canh.jpg','center','Cận cảnh thân trống đồng','Video 4K','Làng nghề đúc đồng','qua ống kính','Tư liệu quy trình đúc đồng truyền thống, dùng cho phim tài liệu, triển lãm, quảng cáo.','Xem video'],
@@ -51,17 +51,17 @@ class Component extends DCLogic {
       wheel: e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 15) return; e.preventDefault(); const t = Date.now(); if (t - (this.wt || 0) < 450) return; this.wt = t; go(S.flow + (e.deltaX > 0 ? 1 : -1)); },
       key: e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(S.flow + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.flow - 1); } else if (e.key === 'Enter') location.href = 'bo-du-lieu.html?bo=' + COLLS[S.flow].id; },
       showcase: [
-        ['sp-moc-khoa.jpg','Móc khóa Trống Đồng','Trống đồng thu nhỏ – bản in 3D','HST Store · Thương mại mở rộng'],
-        ['sp-khuyen-tai.jpg','Khuyên tai Trống Đồng','Hoa văn mặt trời 14 cánh','HST Store · Thương mại mở rộng'],
-        ['sp-khan-lua.jpg','Khăn lụa hoa văn Lạc Việt','Chim Lạc – dải hoa văn','HST Store · Thương mại mở rộng'],
-        ['sp-tui-vai.jpg','Túi vải thời Đông Sơn','Chim Lạc – dải hoa văn','[Tên studio] · Thương mại tiêu chuẩn']
+        ['sp-moc-khoa.jpg','Móc khóa Trống Đồng','Trống đồng thu nhỏ – bản in 3D','HST Store, gói Pro'],
+        ['sp-khuyen-tai.jpg','Khuyên tai Trống Đồng','Hoa văn mặt trời 14 cánh','HST Store, gói Pro'],
+        ['sp-khan-lua.jpg','Khăn lụa hoa văn Lạc Việt','Chim Lạc – dải hoa văn','HST Store, gói Pro'],
+        ['sp-tui-vai.jpg','Túi vải thời Đông Sơn','Chim Lạc – dải hoa văn','[Tên studio], mua lẻ']
       ].map(([img,name,asset,maker]) => ({ img: B + img, name, asset, maker })),
       eco: [['BT','Bảo tàng','Cung cấp hiện vật, thẩm định'],['ST','Cộng đồng sáng tạo','Số hóa, thiết kế, đóng góp'],['TM','Thương mại','Doanh nghiệp mua license'],['SX','Sản xuất','Làng nghề, xưởng in, đúc']].map(([ic,t,d]) => ({ ic, t, d })),
       partners: [['BT','Bảo tàng Lịch sử Quốc gia'],['VM','Văn Miếu – Quốc Tử Giám'],['ĐB','Xưởng đúc đồng Đại Bái'],['ĐH','Làng tranh Đông Hồ'],['ST','[Tên studio]']].map(([ini,name]) => ({ ini, name })),
       steps: [
-        ['⌕','Tìm kiếm & Khám phá','Lọc theo loại tài nguyên, thời kỳ, chất liệu, giấy phép. Xem trước 3D và ảnh có watermark.','kho-du-lieu.html','Vào kho'],
-        ['◈','Lựa chọn & Mua','Chọn loại giấy phép phù hợp mục đích, mua lẻ hoặc dùng gói thuê bao.','huong-dan.html#giay-phep','So sánh giấy phép'],
-        ['⇩','Tải về & Sử dụng','Tải file gốc kèm chứng nhận giấy phép PDF. Ghi nguồn theo hướng dẫn.','tai-khoan.html','Thư viện của tôi'],
+        ['⌕','Tìm kiếm & Khám phá','Lọc theo loại tài nguyên, thời kỳ, chất liệu, giá. Xem trước 3D và ảnh có watermark.','kho-du-lieu.html','Vào kho'],
+        ['◈','Mua lẻ hoặc dùng gói','Mua từng file khi cần ít, hoặc đăng ký gói thuê bao để tải nhiều file mỗi tháng.','huong-dan.html#cach-mua','So sánh hai cách'],
+        ['⇩','Tải về & Sử dụng','Tải file gốc kèm chứng nhận quyền sử dụng PDF. Ghi nguồn theo hướng dẫn.','tai-khoan.html','Thư viện của tôi'],
         ['⇪','Đóng góp dữ liệu','Tải dữ liệu đã sáng tạo lên kho, chờ thẩm định và thương mại hóa.','dong-gop.html','Trở thành người đóng góp']
       ].map(([ic,t,d,href,link],k) => ({ ic, t, d, href, link, no: '0' + (k+1) }))
     };

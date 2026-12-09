@@ -79,14 +79,14 @@ textarea.inp{min-height:100px;resize:vertical}
 <nav aria-label="Menu chính" style="display: flex; justify-content: center; gap: 4px 48px; flex-wrap: wrap; padding: 12px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em">
 <a href="index.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Trang chủ</a>
 <div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Kho dữ liệu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="kho-du-lieu.html?loai=3D">Mô hình 3D<span class="muted">GLB · STL · OBJ</span></a><a href="kho-du-lieu.html?loai=anh">Hình ảnh<span class="muted">TIFF · PSD · PNG</span></a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector<span class="muted">AI · EPS · SVG</span></a><a href="kho-du-lieu.html?loai=video">Video<span class="muted">MP4 · MOV</span></a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu<span class="muted">PDF · WAV</span></a><a href="bo-du-lieu.html" style="border-top:1px solid #3b3d44;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a></div></div>
-<div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#giay-phep">Giấy phép &amp; giá</a><a href="huong-dan.html#goi">Gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép</a></div></div>
+<div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#cach-mua">Mua lẻ hoặc thuê bao</a><a href="huong-dan.html#goi">Bảng giá gói</a><a href="huong-dan.html#dieu-khoan">Quyền sử dụng</a></div></div>
 <a href="ve-chung-toi.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Về chúng tôi</a>
 </nav></header>
 <main class="wrap" style="padding-top: 28px; padding-bottom: 96px">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><span>Tài khoản</span></nav>
 <div style="display: grid; grid-template-columns: 250px 1fr; gap: 28px; margin-top: 18px; align-items: start">
 <aside class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; gap: 12px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #35373e; margin-bottom: 8px"><span style="width: 44px; height: 44px; border-radius: 22px; background: #f2b632; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 800">NS</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">[Tên doanh nghiệp]</strong><span style="font-size: 12px; color: #5fae7a">✓ Đã xác minh KYC</span></span></div>
+<div style="display: flex; gap: 12px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #35373e; margin-bottom: 8px"><span style="width: 44px; height: 44px; border-radius: 22px; background: #f2b632; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 800">NS</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">[Tên doanh nghiệp]</strong><span style="font-size: 12px; color: #f2c45a">Gói Pro</span></span></div>
 <sc-for list="{{ menu }}" as="m" hint-placeholder-count="7"><button onClick="{{ m.select }}" aria-current="{{ m.on }}" style="display: flex; justify-content: space-between; text-align: left; padding: 10px 12px; border-radius: 6px; border: 0; background: {{ m.bg }}; color: {{ m.color }}; font-size: 14px; cursor: pointer">{{ m.name }}<span class="muted" style="font-size: 12px">{{ m.n }}</span></button></sc-for>
 </aside>
 <section>
@@ -94,49 +94,60 @@ textarea.inp{min-height:100px;resize:vertical}
 <h1 class="h1" style="font-size: 28px">Tổng quan</h1>
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px"><sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 4px"><span class="muted" style="font-size: 12px">{{ k.l }}</span><strong class="mont" style="font-size: 24px">{{ k.n }}</strong><span style="font-size: 12px; color: #e0b04a">{{ k.s }}</span></div></sc-for></div>
 <div class="panel" style="padding: 20px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(90deg, #3a2f1b, #25262b)"><span style="display: flex; flex-direction: column; gap: 4px"><strong>Gói Pro · còn 28/40 lượt tải tháng này</strong><span class="muted" style="font-size: 13px">Gia hạn tự động 01/01/2027 · 499.000 đ/tháng</span></span><span style="flex: 0 1 260px; height: 8px; border-radius: 4px; background: #3b3d44; overflow: hidden"><span style="display: block; height: 100%; width: 30%; background: #f2b632"></span></span><a href="huong-dan.html#goi" class="btn btn-ghost">Đổi gói</a></div>
-<div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 10px"><strong>Cần làm</strong><span style="font-size: 13px; color: #f2c45a">● Gửi mẫu duyệt “Móc khóa Trống Đồng” cho giấy phép LIC-2026-00731 trước 20/12/2026</span><span style="font-size: 13px; color: #cfd0d4">● Giấy phép LIC-2025-00102 (Thương mại tiêu chuẩn) hết hạn sau 24 ngày</span></div>
+<div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 10px"><strong>Cần làm</strong><span style="font-size: 13px; color: #f2c45a">● Còn 28 lượt tải chưa dùng, sẽ làm mới vào 01/01/2027 (lượt thừa không cộng dồn)</span><span style="font-size: 13px; color: #cfd0d4">● Mô hình 3D “Vành hoa văn mặt trống” trong mục Đã lưu có trong gói Pro, tải bằng 1 lượt</span></div>
 </div></sc-if>
 
-<sc-if value="{{ t.licenses }}"><div style="display: flex; flex-direction: column; gap: 14px">
-<h1 class="h1" style="font-size: 28px">Giấy phép của tôi</h1>
+<sc-if value="{{ t.owned }}"><div style="display: flex; flex-direction: column; gap: 14px">
+<h1 class="h1" style="font-size: 28px">File đã sở hữu</h1>
+<p class="p" style="margin: 0">Mọi file ở đây đều dùng được vĩnh viễn theo quyền sử dụng chuẩn, kể cả khi bạn hủy gói thuê bao.</p>
 <sc-for list="{{ lics }}" as="l" hint-placeholder-count="3"><div class="panel" style="padding: 14px; display: grid; grid-template-columns: 72px 1fr auto; gap: 16px; align-items: center">
 <img src="{{ l.img }}" alt="" style="width: 72px; height: 54px; object-fit: cover; border-radius: 4px; background: #1b1c20">
-<span style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px">{{ l.name }}</strong><span class="muted" style="font-size: 12px">{{ l.id }} · {{ l.type }} · cấp {{ l.date }} · {{ l.term }}</span></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px">{{ l.name }}</strong><span class="muted" style="font-size: 12px">Chứng nhận {{ l.id }}, ngày {{ l.date }}</span><span class="chip" style="align-self: flex-start; margin-top: 4px; color: {{ l.color }}">{{ l.via }}</span></span>
 <span style="display: flex; gap: 8px"><button class="btn btn-ghost" onClick="{{ l.view }}" style="padding: 8px 12px">Chứng nhận</button><button class="btn" style="padding: 8px 12px">Tải file</button></span>
 </div></sc-for>
-<sc-if value="{{ cert }}"><div role="dialog" aria-label="Chứng nhận giấy phép" style="background: #f7f1e3; color: #1d1a14; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 14px; border: 6px double #b8892d">
-<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="display: flex; flex-direction: column; gap: 4px"><strong class="mont" style="font-size: 13px; letter-spacing: .2em; color: #8a6a1f">HST | IP HUB</strong><strong class="mont" style="font-size: 24px">CHỨNG NHẬN GIẤY PHÉP SỬ DỤNG</strong></span><button onClick="{{ closeCert }}" aria-label="Đóng" style="background: none; border: 0; font-size: 20px; cursor: pointer; color: #1d1a14">✕</button></div>
+<sc-if value="{{ cert }}"><div role="dialog" aria-label="Chứng nhận quyền sử dụng" style="background: #f7f1e3; color: #1d1a14; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 14px; border: 6px double #b8892d">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="display: flex; flex-direction: column; gap: 4px"><strong class="mont" style="font-size: 13px; letter-spacing: .2em; color: #8a6a1f">HST | IP HUB</strong><strong class="mont" style="font-size: 24px">CHỨNG NHẬN QUYỀN SỬ DỤNG</strong></span><button onClick="{{ closeCert }}" aria-label="Đóng" style="background: none; border: 0; font-size: 20px; cursor: pointer; color: #1d1a14">✕</button></div>
 <dl style="display: grid; grid-template-columns: 200px 1fr; gap: 8px 16px; margin: 0; font-size: 14px"><sc-for list="{{ cert.rows }}" as="r" hint-placeholder-count="10"><dt style="color: #6b5a33">{{ r.k }}</dt><dd style="margin: 0; font-weight: 600">{{ r.v }}</dd></sc-for></dl>
 <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d8c9a0; padding-top: 14px; font-size: 12px; color: #6b5a33"><span>Tra cứu tính hợp lệ: hst.vn/iphub/xac-thuc/{{ cert.id }}</span><span style="width: 64px; height: 64px; background: repeating-conic-gradient(#1d1a14 0 25%, #f7f1e3 0 50%) 0 0 / 16px 16px; border: 4px solid #1d1a14" aria-label="Mã QR"></span></div>
 </div></sc-if>
 </div></sc-if>
 
 <sc-if value="{{ t.downloads }}"><div style="display: flex; flex-direction: column; gap: 14px"><h1 class="h1" style="font-size: 28px">Lịch sử tải</h1>
-<div class="panel" style="padding: 4px 18px"><sc-for list="{{ dls }}" as="d" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 1fr 140px 160px 120px; gap: 14px; padding: 12px 0; border-bottom: 1px solid #35373e; font-size: 13px; align-items: center"><strong>{{ d.name }}</strong><span class="muted">{{ d.file }}</span><span class="muted">{{ d.date }}</span><span style="color: #e0b04a">{{ d.lic }}</span></div></sc-for></div></div></sc-if>
+<div class="panel" style="padding: 4px 18px"><sc-for list="{{ dls }}" as="d" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 1fr 120px 140px 220px; gap: 14px; padding: 12px 0; border-bottom: 1px solid #35373e; font-size: 13px; align-items: center"><strong>{{ d.name }}</strong><span class="muted">{{ d.file }}</span><span class="muted">{{ d.date }}</span><span style="color: #e0b04a">{{ d.lic }}</span></div></sc-for></div></div></sc-if>
 
 <sc-if value="{{ t.orders }}"><div style="display: flex; flex-direction: column; gap: 14px"><h1 class="h1" style="font-size: 28px">Đơn hàng</h1>
 <div class="panel" style="padding: 4px 18px"><sc-for list="{{ orders }}" as="o" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 160px 1fr 140px 130px auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid #35373e; font-size: 13px; align-items: center"><strong>{{ o.id }}</strong><span>{{ o.items }}</span><span class="muted">{{ o.date }}</span><strong style="color: #f2b632">{{ o.total }}</strong><a href="#" style="color: #e0b04a">Hóa đơn VAT</a></div></sc-for></div></div></sc-if>
 
-<sc-if value="{{ t.report }}"><div id="bao-cao" style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Báo cáo sử dụng & Showcase</h1>
-<p class="p" style="margin: 0">Giấy phép Thương mại mở rộng yêu cầu báo cáo số lượng phát hành định kỳ. Sản phẩm đã duyệt có thể đăng lên Showcase trang chủ.</p>
-<sc-if value="{{ notReported }}"><form onSubmit="{{ report }}" class="panel" style="padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-<label class="lbl">Giấy phép<select class="inp"><option>LIC-2026-00731 · Trống Đồng Ngọc Lũ (Mở rộng)</option><option>LIC-2026-00688 · Hoa văn mặt trời (Tiêu chuẩn)</option></select></label>
-<label class="lbl">Sản phẩm<input class="inp" value="Móc khóa Trống Đồng"></label>
-<label class="lbl">Số lượng đã phát hành<input class="inp" value="1.200"></label>
-<label class="lbl">Kênh bán<input class="inp" value="HST Store, cửa hàng bảo tàng"></label>
-<label style="grid-column: 1 / -1; display: flex; gap: 10px; font-size: 13px; color: #cfd0d4"><input type="checkbox" checked style="accent-color: #f2b632">Đăng sản phẩm lên Showcase sau khi được duyệt</label>
-<button class="btn" type="submit" style="justify-self: start">Gửi báo cáo</button></form></sc-if>
-<sc-if value="{{ reported }}"><div class="panel" style="padding: 22px; color: #5fae7a">✓ Đã gửi báo cáo kỳ 12/2026. Hạn mức còn lại: 98.800 / 100.000 bản.</div></sc-if>
+<sc-if value="{{ t.plan }}"><div style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Gói thuê bao</h1>
+<div class="panel" style="padding: 22px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center">
+<span style="display: flex; flex-direction: column; gap: 6px"><strong class="mont" style="font-size: 20px">Gói {{ myPlan.name }} <span class="chip" style="color: {{ myPlan.color }}; font-family: Inter, sans-serif">{{ myPlan.status }}</span></strong><span class="p" style="margin: 0; font-size: 14px">{{ myPlan.desc }}</span></span>
+<strong class="mont" style="font-size: 22px; color: #f2b632">{{ myPlan.price }}</strong>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px"><span class="muted" style="font-size: 13px">Đã dùng {{ myPlan.used }}/{{ myPlan.quota }} lượt tháng này</span><span style="height: 8px; border-radius: 4px; background: #3b3d44; overflow: hidden"><span style="display: block; height: 100%; width: {{ myPlan.pct }}; background: #f2b632"></span></span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px"><sc-for list="{{ planOpts }}" as="p" hint-placeholder-count="3"><div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 8px; border-color: {{ p.bd }}"><strong>{{ p.name }}</strong><span class="muted" style="font-size: 12px">{{ p.desc }}</span><strong style="color: #f2b632">{{ p.price }}</strong><button class="btn btn-ghost" onClick="{{ p.pick }}" disabled="{{ p.cur }}" style="padding: 8px 12px">{{ p.cta }}</button></div></sc-for></div>
+<sc-if value="{{ active }}"><button onClick="{{ cancel }}" style="align-self: flex-start; background: none; border: 0; padding: 0; color: #9a9ca3; text-decoration: underline; cursor: pointer; font-size: 13px">Hủy gia hạn tự động</button></sc-if>
+<sc-if value="{{ cancelled }}"><p style="margin: 0; font-size: 13px; color: #f2c45a">Gói vẫn dùng đến 31/12/2026 rồi dừng. 12 file đã tải vẫn dùng được vĩnh viễn. <button onClick="{{ resume }}" style="background: none; border: 0; padding: 0; color: #e0b04a; cursor: pointer; font-size: 13px; text-decoration: underline">Tiếp tục gia hạn</button></p></sc-if>
 </div></sc-if>
 
-<sc-if value="{{ t.profile }}"><div style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Hồ sơ & xác minh</h1>
+<sc-if value="{{ t.showcase }}"><div id="bao-cao" style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Gửi sản phẩm lên Showcase</h1>
+<p class="p" style="margin: 0">Sản phẩm làm từ dữ liệu IP Hub có thể được giới thiệu trên trang chủ. Không bắt buộc.</p>
+<sc-if value="{{ notReported }}"><form onSubmit="{{ report }}" class="panel" style="padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<label class="lbl">File đã dùng<select class="inp"><option>Trống Đồng Ngọc Lũ (IPH-3D-000123)</option><option>Hoa văn mặt trời 14 cánh (IPH-VEC-000601)</option></select></label>
+<label class="lbl">Tên sản phẩm<input class="inp" value="Móc khóa Trống Đồng"></label>
+<label class="lbl">Link sản phẩm<input class="inp" placeholder="https://"></label>
+<label class="lbl">Ảnh sản phẩm<input class="inp" type="file"></label>
+<button class="btn" type="submit" style="justify-self: start">Gửi giới thiệu</button></form></sc-if>
+<sc-if value="{{ reported }}"><div class="panel" style="padding: 22px; color: #5fae7a">✓ Đã gửi. HST sẽ báo lại khi sản phẩm xuất hiện trên Showcase.</div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{ t.profile }}"><div style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Hồ sơ & hóa đơn</h1>
 <div class="panel" style="padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
 <label class="lbl">Loại tài khoản<select class="inp"><option>Doanh nghiệp</option><option>Cá nhân</option><option>Bảo tàng / đối tác</option></select></label>
 <label class="lbl">Tên pháp nhân<input class="inp" value="[Tên doanh nghiệp]"></label>
 <label class="lbl">Mã số thuế<input class="inp" value="[MST]"></label>
 <label class="lbl">Người đại diện<input class="inp" value="[Họ tên]"></label>
 </div>
-<div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 10px"><strong>Trạng thái KYC</strong><sc-for list="{{ kyc }}" as="k" hint-placeholder-count="3"><span style="font-size: 13px; color: {{ k.c }}">{{ k.t }}</span></sc-for></div>
+<p class="muted" style="font-size: 13px; margin: 0">Thông tin này in trên chứng nhận quyền sử dụng và hóa đơn VAT.</p>
 </div></sc-if>
 
 <sc-if value="{{ t.saved }}"><div style="display: flex; flex-direction: column; gap: 16px"><h1 class="h1" style="font-size: 28px">Bộ sưu tập đã lưu</h1>
@@ -159,12 +170,12 @@ textarea.inp{min-height:100px;resize:vertical}
 <a href="../index.html" style="font-size: 13px; color: #e0b04a">Xem sản phẩm merch tại HST Store ↗</a>
 </div>
 <nav aria-label="Kho dữ liệu" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Kho dữ liệu</strong><a href="kho-du-lieu.html?loai=3D">Mô hình 3D</a><a href="kho-du-lieu.html?loai=anh">Hình ảnh</a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector</a><a href="kho-du-lieu.html?loai=video">Video</a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu</a></nav>
-<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Hỗ trợ</strong><a href="huong-dan.html">Hướng dẫn sử dụng</a><a href="huong-dan.html#giay-phep">So sánh giấy phép</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép chuẩn</a><a href="huong-dan.html#hoi-dap">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#lien-he">Liên hệ</a></nav>
+<nav aria-label="Hỗ trợ" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">Hỗ trợ</strong><a href="huong-dan.html">Hướng dẫn sử dụng</a><a href="huong-dan.html#goi">Bảng giá gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Quyền sử dụng chuẩn</a><a href="huong-dan.html#hoi-dap">Câu hỏi thường gặp</a><a href="ve-chung-toi.html#lien-he">Liên hệ</a></nav>
 <nav aria-label="HST" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">HST</strong><a href="ve-chung-toi.html">Về chúng tôi</a><a href="ve-chung-toi.html#doi-tac">Đối tác</a><a href="dong-gop.html">Đóng góp dữ liệu</a><a href="tai-khoan.html">Tài khoản</a></nav>
 <div style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px"><strong style="color: #fff; font-size: 14px">Kết nối với chúng tôi</strong><div style="display: flex; gap: 14px; color: #b8bac1; font-size: 13px"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="Behance">Bē</a><a href="#" aria-label="YouTube">Yt</a></div></div>
 </div>
 <div style="border-top: 1px solid #2c2d33; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
-<span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Điều khoản cấp phép chuẩn phiên bản 1.2 (01/12/2026)</span>
+<span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Quyền sử dụng chuẩn phiên bản 2.0 (09/12/2026)</span>
 </div></div></footer>
 </div>
 </template>
@@ -173,12 +184,19 @@ const IMG = 'img/';
 const fmtVnd = n => n.toLocaleString('vi-VN') + ' đ';
 const fmtK = n => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + 'k' : String(n);
 const TYPE_BG = { '3D': '#e0b04a', 'Hình ảnh': '#4f8cc9', 'Vector': '#5fae7a', 'Video': '#d0574f', 'Tư liệu': '#9b7fd1' };
-const LICENSES = [
-  { id: 'personal', name: 'Cá nhân', sub: 'Phi thương mại', mult: 1, scope: 'Học tập, nghiên cứu, dự án cá nhân, portfolio', qty: 'Không dùng để bán', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: false },
-  { id: 'standard', name: 'Thương mại tiêu chuẩn', sub: 'In ấn, quảng cáo, số', mult: 3, scope: 'In ấn, quảng cáo, nội dung số, bao bì', qty: 'Tối đa 5.000 bản', territory: 'Việt Nam', term: '24 tháng', kyc: false },
-  { id: 'extended', name: 'Thương mại mở rộng', sub: 'Merch, sản xuất số lượng lớn', mult: 9, scope: 'Sản phẩm hàng hóa (merch), phim/game, in số lượng lớn', qty: 'Tối đa 100.000 bản', territory: 'Toàn cầu', term: 'Vĩnh viễn', kyc: true },
-  { id: 'exclusive', name: 'Độc quyền', sub: 'Theo thỏa thuận', mult: 0, scope: 'Theo hợp đồng riêng', qty: 'Theo hợp đồng', territory: 'Theo hợp đồng', term: 'Theo hợp đồng', kyc: true }
+// Một bộ quyền sử dụng chung cho mọi file trả phí, dù mua lẻ hay tải bằng gói thuê bao.
+const TERMS = {
+  name: 'Quyền sử dụng chuẩn', ver: '2.0', date: '09/12/2026',
+  allow: ['Dùng cho dự án cá nhân và thương mại: in ấn, quảng cáo, mạng xã hội, bao bì, xuất bản', 'Làm sản phẩm hàng hóa để bán, tối đa 50.000 bản cho mỗi sản phẩm', 'Chỉnh sửa, phối với thiết kế khác (với file đánh dấu “Được chỉnh sửa”)', 'Dùng trên toàn cầu, không giới hạn thời gian'],
+  deny: ['Bán lại, chia sẻ hoặc đăng tải file gốc', 'Đăng ký nhãn hiệu, kiểu dáng với hình hiện vật', 'Dùng huấn luyện AI', 'Dùng trong ngữ cảnh phản cảm, xuyên tạc lịch sử'],
+  qty: 'Tối đa 50.000 bản / sản phẩm', territory: 'Toàn cầu', term: 'Vĩnh viễn'
+};
+const PLANS = [
+  { id: 'basic', name: 'Cơ bản', who: 'Freelancer, nhà sáng tạo', m: 199000, y: 1910000, quota: 10, users: 1, types: ['Hình ảnh','Vector','Tư liệu'] },
+  { id: 'pro', name: 'Pro', who: 'Studio, agency, thương hiệu', m: 499000, y: 4790000, quota: 40, users: 3, types: ['Hình ảnh','Vector','Tư liệu','3D','Video'] },
+  { id: 'biz', name: 'Doanh nghiệp', who: 'Nhà sản xuất, tổ chức lớn', m: 0, y: 0, quota: 0, users: 0, types: ['Hình ảnh','Vector','Tư liệu','3D','Video'] }
 ];
+const planFor = type => ['3D','Video'].includes(type) ? 'Pro' : 'Cơ bản';
 const COLLS = [
   { id: 'gom', name: 'Gốm Việt Nam', img: IMG + 'c-gom-viet-nam.svg', era: 'Lý – Trần – Lê', region: 'Bát Tràng, Chu Đậu', desc: 'Họa tiết gốm men lam, men ngọc và gốm hoa nâu qua các triều đại.' },
   { id: 'thanglong', name: 'Thăng Long', img: IMG + 'a-khue-van-cac.jpg', era: 'Lý – Nguyễn', region: 'Hà Nội', desc: 'Kiến trúc, hoa sen và biểu tượng của kinh thành Thăng Long – Hà Nội.' },
@@ -186,7 +204,7 @@ const COLLS = [
   { id: 'dangian', name: 'Dân gian Việt Nam', img: IMG + 'a-tranh-dan-gian.jpg', era: 'Lê – Nguyễn', region: 'Đồng bằng Bắc Bộ', desc: 'Tranh dân gian, trang phục và sinh hoạt làng quê qua nét khắc gỗ.' },
   { id: 'daiviet', name: 'Đại Việt', img: IMG + 'c-dai-viet.svg', era: 'Lý – Trần – Lê', region: 'Bắc Bộ', desc: 'Hoa văn cung đình, mây cuộn, rồng và lá đề thời Đại Việt.' }
 ];
-// [mã, tên, loại, ảnh, vị trí ảnh, định dạng, MB, giá cá nhân (0 = miễn phí), giấy phép miễn phí, lượt tải, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, ngày thêm, chỉnh sửa được]
+// [mã, tên, loại, ảnh, vị trí ảnh, định dạng, MB, giá mua lẻ (0 = miễn phí), giấy phép miễn phí, lượt tải, bộ dữ liệu, loại di sản, thời kỳ, vùng, chất liệu, đơn vị cung cấp, ngày thêm, chỉnh sửa được]
 const ASSETS = [
   ['IPH-3D-000123','Trống Đồng Ngọc Lũ','3D','a-trong-dong-3d.jpg','62% center',['GLB','STL','OBJ'],248,500000,'',27000,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','Bảo tàng Lịch sử Quốc gia','2026-10-02',true],
   ['IPH-3D-000131','Trống đồng thu nhỏ – bản in 3D','3D','a-trong-mini-3d.jpg','center',['STL','OBJ'],36,200000,'',12400,'dongson','Hiện vật','Đông Sơn','Hà Nam','Đồng','HST','2026-11-20',true],
@@ -209,34 +227,33 @@ const ASSETS = [
 ].map(([code,name,type,img,pos,fmt,mb,price,free,dl,coll,htype,era,region,material,provider,added,editable], k) => ({
   k, code, name, type, img: IMG + img, pos, fmt, mb, price, free, isFree: price === 0, dl, coll, collName: COLLS.find(c => c.id === coll).name,
   htype, era, region, material, provider, added, editable,
-  lic: price === 0 ? free : 'Thương mại', licBg: price === 0 ? '#1f6b34' : 'rgba(0,0,0,.6)',
+  plan: price === 0 ? '' : planFor(type), lic: price === 0 ? free : 'Gói ' + planFor(type), licBg: price === 0 ? '#1f6b34' : 'rgba(0,0,0,.6)',
   priceTxt: price === 0 ? 'Miễn phí' : fmtVnd(price), fmtTxt: fmt.join(' · '), dlTxt: fmtK(dl), badgeBg: TYPE_BG[type], badgeFg: type === '3D' ? '#111' : '#fff'
 }));
 
-const TABS = [['overview','Tổng quan',''],['licenses','Giấy phép của tôi','3'],['downloads','Lịch sử tải','5'],['orders','Đơn hàng','3'],['saved','Đã lưu','3'],['report','Báo cáo sử dụng',''],['profile','Hồ sơ & KYC','']];
+const TABS = [['overview','Tổng quan',''],['owned','File đã sở hữu','4'],['plan','Gói thuê bao',''],['downloads','Lịch sử tải','5'],['orders','Đơn hàng','3'],['saved','Đã lưu','3'],['showcase','Gửi Showcase',''],['profile','Hồ sơ & hóa đơn','']];
 class Component extends DCLogic {
-  constructor(p){ super(p); const h = location.hash.slice(1); this.state = { tab: h === 'bao-cao' ? 'report' : TABS.some(t => t[0] === h) ? h : 'overview', cert: null, reported: false }; }
+  constructor(p){ super(p); const h = location.hash.slice(1); this.state = { tab: h === 'bao-cao' ? 'showcase' : TABS.some(t => t[0] === h) ? h : 'overview', cert: null, reported: false, plan: 'pro', cancelled: false }; }
   renderVals(){
     const S = this.state;
-    const LICS = [
-      [0,'LIC-2026-00731','Thương mại mở rộng','02/12/2026','Vĩnh viễn · 100.000 bản · Toàn cầu'],
-      [9,'LIC-2026-00688','Thương mại tiêu chuẩn','15/11/2026','24 tháng · 5.000 bản · Việt Nam'],
-      [10,'LIC-2026-00512','Cá nhân','03/10/2026','Vĩnh viễn · phi thương mại']
-    ];
+    const OWN = [[0,'CN-2026-00731','05/12/2026','Tải bằng gói Pro'],[9,'CN-2026-00688','15/11/2026','Mua lẻ, ' + fmtVnd(ASSETS[9].price)],[10,'CN-2026-00512','03/10/2026','Tải bằng gói Pro'],[4,'CN-2026-00418','21/09/2026','Miễn phí, CC BY']];
     const t = {}; TABS.forEach(([id]) => t[id] = S.tab === id);
     let cert = null;
-    if (S.cert != null) { const [k,id,type,date,term] = LICS[S.cert], a = ASSETS[k];
-      cert = { id, rows: [['Mã giấy phép',id],['Tài nguyên',a.name + ' (' + a.code + ')'],['Bên được cấp phép','[Tên doanh nghiệp] · MST [MST]'],['Loại giấy phép',type],['Phạm vi',term],['Ngày cấp',date],['Chủ sở hữu quyền',a.provider],['Dòng ghi nguồn','© ' + a.provider + ' / HST IP Hub – ' + a.code],['Điều khoản áp dụng','Điều khoản cấp phép chuẩn phiên bản 1.2 (01/12/2026)'],['Đơn hàng','DH-IPH-2026-1207']].map(([k2,v]) => ({ k: k2, v })) }; }
+    if (S.cert != null) { const [k,id,date,via] = OWN[S.cert], a = ASSETS[k];
+      cert = { id, rows: [['Mã chứng nhận',id],['Tài nguyên',a.name + ' (' + a.code + ')'],['Người được sử dụng','[Tên doanh nghiệp], MST [MST]'],['Cách sở hữu',via],['Phạm vi',a.isFree ? 'Theo giấy phép ' + a.free : 'Cá nhân và thương mại, tối đa 50.000 bản mỗi sản phẩm'],['Lãnh thổ, thời hạn','Toàn cầu, vĩnh viễn'],['Ngày cấp',date],['Chủ sở hữu quyền',a.provider],['Dòng ghi nguồn','© ' + a.provider + ' / HST IP Hub – ' + a.code],['Điều khoản áp dụng','Quyền sử dụng chuẩn phiên bản 2.0']].map(([k2,v]) => ({ k: k2, v })) }; }
+    const P = PLANS.find(x => x.id === S.plan);
     return {
       menu: TABS.map(([id,name,n]) => ({ name, n, on: S.tab === id, bg: S.tab === id ? '#3a2f1b' : 'transparent', color: S.tab === id ? '#f2b632' : '#cfd0d4', select: () => this.setState({ tab: id, cert: null }) })), t,
-      kpis: [['Giấy phép đang hiệu lực','3','1 cần gửi mẫu duyệt'],['Lượt tải tháng này','12','28 lượt còn lại'],['Chi tiêu năm 2026',fmtVnd(9850000),'3 đơn hàng'],['Đã lưu','3','tài nguyên']].map(([l,n,s]) => ({ l, n, s })),
-      lics: LICS.map(([k,id,type,date,term],i) => ({ img: ASSETS[k].img, name: ASSETS[k].name, id, type, date, term, view: () => this.setState({ cert: i }) })),
+      kpis: [['File đã sở hữu','4','2 tải bằng gói, 1 mua lẻ'],['Lượt tải tháng này','12/40','28 lượt còn lại'],['Chi tiêu năm 2026',fmtVnd(2895000),'3 đơn hàng'],['Đã lưu','3','tài nguyên']].map(([l,n,s]) => ({ l, n, s })),
+      lics: OWN.map(([k,id,date,via],i) => ({ img: ASSETS[k].img, name: ASSETS[k].name, id, date, via, color: via.startsWith('Mua') ? '#e0b04a' : via.startsWith('Miễn') ? '#5fae7a' : '#cfd0d4', view: () => this.setState({ cert: i }) })),
       cert, closeCert: () => this.setState({ cert: null }),
-      dls: [[0,'GLB · 248 MB','05/12/2026 09:12'],[0,'STL · 96 MB','05/12/2026 09:14'],[9,'AI · 8 MB','16/11/2026 14:02'],[10,'SVG · 5 MB','03/10/2026 10:40'],[4,'TIFF · 95 MB','21/09/2026 16:30']].map(([k,file,date]) => ({ name: ASSETS[k].name, file, date, lic: ASSETS[k].isFree ? ASSETS[k].free : k === 0 ? 'Mở rộng' : k === 9 ? 'Tiêu chuẩn' : 'Cá nhân' })),
-      orders: [['DH-IPH-2026-1207','Trống Đồng Ngọc Lũ – Mở rộng','02/12/2026',4500000],['DH-IPH-2026-1102','Hoa văn mặt trời – Tiêu chuẩn; Gói Pro tháng 11','15/11/2026',1099000],['DH-IPH-2026-0930','Bộ “Di sản Đông Sơn” (trọn bộ)','30/09/2026',4251000]].map(([id,items,date,v]) => ({ id, items, date, total: fmtVnd(v) })),
-      saved: [ASSETS[12], ASSETS[11], ASSETS[6]],
-      notReported: !S.reported, reported: S.reported, report: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ reported: true }); },
-      kyc: [['✓ Giấy chứng nhận đăng ký doanh nghiệp – đã duyệt 28/11/2026','#5fae7a'],['✓ Giấy tờ người đại diện – đã duyệt','#5fae7a'],['✓ Đủ điều kiện mua giấy phép Thương mại mở rộng và Độc quyền','#5fae7a']].map(([t,c]) => ({ t, c }))
+      myPlan: { name: P.name, desc: P.quota + ' lượt tải/tháng, ' + P.types.join(', ').replace('3D','mô hình 3D') + ', ' + P.users + ' người dùng. Gia hạn ' + (S.cancelled ? 'đã tắt' : 'tự động ngày 01/01/2027'), price: fmtVnd(P.m) + '/tháng', used: 12, quota: P.quota, pct: Math.round(12 / P.quota * 100) + '%', status: S.cancelled ? 'Dừng sau 31/12/2026' : 'Đang hoạt động', color: S.cancelled ? '#f2c45a' : '#5fae7a' },
+      planOpts: PLANS.map(p => ({ name: p.name, desc: p.m ? p.quota + ' lượt/tháng' : 'Theo hợp đồng', price: p.m ? fmtVnd(p.m) + '/tháng' : 'Liên hệ', cur: p.id === S.plan, bd: p.id === S.plan ? '#f2b632' : '#35373e', cta: p.id === S.plan ? 'Gói hiện tại' : p.m ? (p.m > P.m ? 'Nâng cấp' : 'Hạ xuống gói này') : 'Liên hệ', pick: () => p.m ? this.setState({ plan: p.id }) : (location.href = 've-chung-toi.html#lien-he') })),
+      active: !S.cancelled, cancelled: S.cancelled, cancel: () => this.setState({ cancelled: true }), resume: () => this.setState({ cancelled: false }),
+      dls: [[0,'GLB, 248 MB','05/12/2026 09:12','Gói Pro'],[0,'STL, 96 MB','05/12/2026 09:14','Gói Pro (tải lại, không trừ lượt)'],[9,'AI, 8 MB','16/11/2026 14:02','Mua lẻ'],[10,'SVG, 5 MB','03/10/2026 10:40','Gói Pro'],[4,'TIFF, 95 MB','21/09/2026 16:30','Miễn phí']].map(([k,file,date,lic]) => ({ name: ASSETS[k].name, file, date, lic })),
+      orders: [['DH-IPH-2026-1201','Gói Pro tháng 12','01/12/2026',499000],['DH-IPH-2026-1115','Mua lẻ: Hoa văn mặt trời 14 cánh','15/11/2026',200000],['DH-IPH-2026-1101','Gói Pro tháng 11','01/11/2026',499000]].map(([id,items,date,v]) => ({ id, items, date, total: fmtVnd(v) })),
+      saved: [ASSETS[12], ASSETS[11], ASSETS[2]],
+      notReported: !S.reported, reported: S.reported, report: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ reported: true }); }
     };
   }
 }

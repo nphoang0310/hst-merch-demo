@@ -1,18 +1,17 @@
 /*@LIB*/
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { step: 0, role: 1, files: 0, lic: { personal: true, standard: true, extended: false, exclusive: false }, agree: false }; }
+  constructor(p){ super(p); this.state = { step: 0, role: 1, files: 0, agree: false }; }
   renderVals(){
     const S = this.state, STEPS = ['Người đóng góp','Tải file','Thông tin','Quyền & giá','Thẩm định'];
     const FILES = [['co-loa-mat-trong_8k.tif','412 MB'],['co-loa-mat-trong_preview.jpg','6 MB']];
     const blocked = (S.step === 1 && !S.files) || (S.step === 3 && !S.agree);
     return {
-      perks: [['60%','doanh thu mỗi lượt bán về người đóng góp'],['5–7 ngày','thời gian thẩm định trung bình'],['Hằng tháng','đối soát và chi trả'],['Bảo hộ','theo dõi và xử lý vi phạm quyền']].map(([n,t]) => ({ n, t })),
+      perks: [['60%','doanh thu mua lẻ và lượt tải gói về người đóng góp'],['5–7 ngày','thời gian thẩm định trung bình'],['Hằng tháng','đối soát và chi trả'],['Bảo hộ','theo dõi và xử lý vi phạm quyền']].map(([n,t]) => ({ n, t })),
       steps: STEPS.map((t,k) => ({ t, no: k + 1, bar: k <= S.step ? '#f2b632' : '#2a2d33', color: k === S.step ? '#fff' : '#7d8088' })),
       st: { s0: S.step === 0, s1: S.step === 1, s2: S.step === 2, s3: S.step === 3, s4: S.step === 4 },
       roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D'],['Bảo tàng / đơn vị giữ hiện vật','Cung cấp dữ liệu gốc, thẩm định']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#2a2d33', bg: S.role === k ? '#1f1a0f' : '#0d0e10', select: () => this.setState({ role: k }) })),
       addFile: () => this.setState({ files: Math.min(2, S.files + 1) }),
       files: FILES.slice(0, S.files).map(([name,size],k) => ({ name, size, pct: '100%', status: k === 0 ? '✓ Đạt chuẩn 8K' : '✓ Đã tải', color: '#5fae7a' })),
-      licOpts: LICENSES.map(l => ({ name: l.name, on: !!S.lic[l.id], tick: S.lic[l.id] ? '✓' : '+', toggle: () => this.setState({ lic: Object.assign({}, S.lic, { [l.id]: !S.lic[l.id] }) }) })),
       agree: S.agree, toggleAgree: e => this.setState({ agree: e.target.checked }),
       review: [['Đã gửi','Nhận hồ sơ','09/12/2026','#5fae7a'],['Đang xử lý','Kiểm tra kỹ thuật','Dự kiến 10/12','#f2b632'],['Chờ','Thẩm định chuyên môn','Hội đồng HST','#7d8088'],['Chờ','Xác minh quyền','Pháp chế','#7d8088'],['Chờ','Xuất bản','Gán mã IPH','#7d8088']].map(([s,t,d,color]) => ({ s, t, d, color, bd: color === '#f2b632' ? '#5a4a24' : '#24262b' })),
       back: () => this.setState({ step: Math.max(0, S.step - 1) }), noBack: S.step === 0 || S.step === 4,

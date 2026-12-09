@@ -13,34 +13,32 @@
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
 <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.select }}" aria-pressed="{{ t.on }}" aria-label="{{ t.tag }}" style="aspect-ratio: 4 / 3; padding: 0; border-radius: 6px; overflow: hidden; border: 2px solid {{ t.bd }}; background: #0d0e10; cursor: pointer; position: relative"><img src="{{ t.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ t.pos }}"><span style="position: absolute; left: 0; right: 0; bottom: 0; font-size: 11px; background: rgba(0,0,0,.65); color: #fff; padding: 3px">{{ t.tag }}</span></button></sc-for>
 </div>
-<p class="muted" style="font-size: 12px; margin: 0">Ảnh xem trước có watermark và độ phân giải thấp. File gốc tải về sau khi cấp phép, kèm chứng nhận giấy phép PDF.</p>
+<p class="muted" style="font-size: 12px; margin: 0">Ảnh xem trước có watermark và độ phân giải thấp. File gốc tải về sau khi mua hoặc dùng lượt tải của gói, kèm chứng nhận quyền sử dụng PDF.</p>
 </section>
 
-<!-- Thông tin & giấy phép -->
+<!-- Thông tin & cách mua -->
 <section aria-label="Cấp phép" style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="badge" style="position: static; background: #e0b04a; color: #111">3D</span><span class="chip">Đã thẩm định</span><span class="muted" style="font-size: 13px">Mã: <strong style="color: #fff">{{ a.code }}</strong></span></div>
 <h1 class="h1" style="font-size: 32px">{{ a.name }}</h1>
 <div style="display: flex; gap: 18px; font-size: 13px; color: #9a9ca3; flex-wrap: wrap"><span>⇩ {{ a.dlTxt }} lượt tải</span><span>◉ 84,2k lượt xem</span><button onClick="{{ like }}" aria-pressed="{{ liked }}" style="background: none; border: 0; padding: 0; cursor: pointer; color: {{ likeColor }}; font-size: 13px">♥ {{ likes }} yêu thích</button><span>Phiên bản 2.1</span></div>
 <p class="p" style="margin: 0">Mô hình 3D quét laser độ phân giải cao của trống đồng Ngọc Lũ, Bảo vật quốc gia, giữ đủ hoa văn mặt trời 14 cánh, chim Lạc và cảnh sinh hoạt cư dân Đông Sơn trên mặt và tang trống.</p>
-<div class="panel" style="padding: 6px">
-<sc-for list="{{ lics }}" as="l" hint-placeholder-count="4">
-<button onClick="{{ l.select }}" aria-pressed="{{ l.on }}" style="width: 100%; display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: center; padding: 12px; border-radius: 6px; border: 1px solid {{ l.bd }}; background: {{ l.bg }}; color: #fff; cursor: pointer; text-align: left; margin-bottom: 4px">
-<span style="width: 16px; height: 16px; border-radius: 8px; border: 1px solid {{ l.dot }}; background: {{ l.fill }}"></span>
-<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{ l.name }}</strong><span class="muted" style="font-size: 12px">{{ l.sub }}</span></span>
-<strong style="color: #f2b632; font-size: 15px">{{ l.priceTxt }}</strong>
+<div role="radiogroup" aria-label="Cách sở hữu" class="panel" style="padding: 6px">
+<sc-for list="{{ ways }}" as="w" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{ w.on }}" onClick="{{ w.select }}" style="width: 100%; display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: center; padding: 14px 12px; border-radius: 6px; border: 1px solid {{ w.bd }}; background: {{ w.bg }}; color: #fff; cursor: pointer; text-align: left; margin-bottom: 4px">
+<span style="width: 16px; height: 16px; border-radius: 8px; border: 1px solid {{ w.dot }}; background: {{ w.fill }}"></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 15px">{{ w.name }}</strong><span class="muted" style="font-size: 12px">{{ w.sub }}</span></span>
+<strong style="color: #f2b632; font-size: 16px; text-align: right">{{ w.price }}</strong>
 </button>
 </sc-for>
 </div>
-<dl style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; font-size: 13px">
-<div><dt class="muted">Phạm vi sử dụng</dt><dd style="margin: 2px 0 0">{{ L.scope }}</dd></div>
-<div><dt class="muted">Giới hạn số lượng</dt><dd style="margin: 2px 0 0">{{ L.qty }}</dd></div>
-<div><dt class="muted">Lãnh thổ</dt><dd style="margin: 2px 0 0">{{ L.territory }}</dd></div>
-<div><dt class="muted">Thời hạn</dt><dd style="margin: 2px 0 0">{{ L.term }}</dd></div>
-</dl>
-<sc-if value="{{ L.kyc }}"><p style="margin: 0; font-size: 13px; color: #f2c45a; background: #241d0e; border: 1px solid #5a4a24; padding: 10px 12px; border-radius: 6px">Giấy phép này cần xác minh doanh nghiệp (KYC) trước khi tải file gốc.</p></sc-if>
-<sc-if value="{{ notExclusive }}"><div style="display: flex; gap: 10px"><button class="btn" onClick="{{ add }}" style="flex: 1">{{ addTxt }}</button><a href="gio-hang.html" class="btn btn-ghost" style="flex: 1; justify-content: center">Mua ngay</a></div></sc-if>
-<sc-if value="{{ isExclusive }}"><a href="#yeu-cau" class="btn" style="justify-content: center">Gửi yêu cầu giấy phép độc quyền</a></sc-if>
-<p class="muted" style="margin: 0; font-size: 12px">Hoặc tải bằng gói thuê bao <a href="huong-dan.html#goi" style="color: #e0b04a">Pro</a> (gồm giấy phép Thương mại tiêu chuẩn). <a href="huong-dan.html#giay-phep" style="color: #e0b04a">So sánh các loại giấy phép →</a></p>
+<sc-if value="{{ isBuy }}"><div style="display: flex; gap: 10px"><button class="btn" onClick="{{ add }}" style="flex: 1">{{ addTxt }}</button><a href="gio-hang.html" class="btn btn-ghost" style="flex: 1; justify-content: center">Mua ngay</a></div></sc-if>
+<sc-if value="{{ isSub }}"><div style="display: flex; flex-direction: column; gap: 8px"><button class="btn" onClick="{{ dl }}" disabled="{{ dlDone }}" style="justify-content: center">{{ dlTxt }}</button><span class="muted" style="font-size: 12px">Gói Pro của bạn còn <strong style="color: #fff">{{ quotaLeft }}/40</strong> lượt tải tháng này, làm mới ngày 01/01/2027. <a href="huong-dan.html#goi" style="color: #e0b04a">Xem các gói</a></span></div></sc-if>
+<div class="panel" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><strong style="font-size: 14px">Bạn được dùng file này để</strong><a href="huong-dan.html#dieu-khoan" style="font-size: 12px; color: #e0b04a">Quyền sử dụng chuẩn v2.0</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #d8d9dd"><sc-for list="{{ allow }}" as="t" hint-placeholder-count="4"><li style="display: flex; gap: 8px"><span style="color: #5fae7a">✓</span>{{ t }}</li></sc-for></ul>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #9a9ca3"><sc-for list="{{ deny }}" as="t" hint-placeholder-count="4"><li style="display: flex; gap: 8px"><span style="color: #e05a4f">✕</span>{{ t }}</li></sc-for></ul>
+<span class="muted" style="font-size: 12px">Mua lẻ hay tải bằng gói đều nhận cùng quyền sử dụng này.</span>
+</div>
 <div class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
 <span class="lbl">Dòng ghi nguồn bắt buộc (credit line)</span>
 <code style="font-size: 12px; color: #e8e8ea; background: #0d0e10; padding: 10px; border-radius: 4px; display: block">{{ credit }}</code>
@@ -58,7 +56,7 @@
 <sc-if value="{{ tab.specs }}"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px">
 <dl style="display: grid; grid-template-columns: 42% 1fr; margin: 0; font-size: 14px; border-top: 1px solid #24262b"><sc-for list="{{ specs }}" as="r" hint-placeholder-count="8"><dt style="padding: 11px 12px 11px 0; border-bottom: 1px solid #24262b; color: #9a9ca3">{{ r.k }}</dt><dd style="margin: 0; padding: 11px 0; border-bottom: 1px solid #24262b">{{ r.v }}</dd></sc-for></dl>
 <div style="display: flex; flex-direction: column; gap: 14px"><span class="lbl">Từ khóa</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ keywords }}" as="k" hint-placeholder-count="6"><a href="kho-du-lieu.html" class="chip">{{ k }}</a></sc-for></div>
-<span class="lbl" style="margin-top: 8px">Lưu ý văn hóa</span><p class="p" style="margin: 0; font-size: 13px">Trống đồng là Bảo vật quốc gia. Không dùng hình ảnh trong ngữ cảnh xúc phạm, phản cảm hoặc xuyên tạc lịch sử. Sản phẩm phái sinh dùng tên “Trống đồng Ngọc Lũ” cần gửi mẫu duyệt trước khi phát hành (tối đa 5 ngày làm việc).</p></div>
+<span class="lbl" style="margin-top: 8px">Lưu ý văn hóa</span><p class="p" style="margin: 0; font-size: 13px">Trống đồng là Bảo vật quốc gia. Không dùng hình ảnh trong ngữ cảnh xúc phạm, phản cảm hoặc xuyên tạc lịch sử. Khi dùng tên “Trống đồng Ngọc Lũ” trên sản phẩm, ghi đúng tên gọi và niên đại của hiện vật.</p></div>
 </div></sc-if>
 <sc-if value="{{ tab.rights }}"><dl style="display: grid; grid-template-columns: 30% 1fr; margin: 0; font-size: 14px; border-top: 1px solid #24262b"><sc-for list="{{ rights }}" as="r" hint-placeholder-count="8"><dt style="padding: 11px 12px 11px 0; border-bottom: 1px solid #24262b; color: #9a9ca3">{{ r.k }}</dt><dd style="margin: 0; padding: 11px 0; border-bottom: 1px solid #24262b">{{ r.v }}</dd></sc-for></dl></sc-if>
 <sc-if value="{{ tab.artifact }}"><div style="display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: start"><img src="img/a-mat-trong.jpg" alt="Mặt trống Ngọc Lũ" style="width: 100%; border-radius: 8px"><dl style="display: grid; grid-template-columns: 30% 1fr; margin: 0; font-size: 14px; border-top: 1px solid #24262b"><sc-for list="{{ artifact }}" as="r" hint-placeholder-count="8"><dt style="padding: 11px 12px 11px 0; border-bottom: 1px solid #24262b; color: #9a9ca3">{{ r.k }}</dt><dd style="margin: 0; padding: 11px 0; border-bottom: 1px solid #24262b">{{ r.v }}</dd></sc-for></dl></div></sc-if>
@@ -69,7 +67,7 @@
 <!-- Sản phẩm đã ra đời -->
 <section class="panel" style="margin-top: 48px; padding: 22px; display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center">
 <img src="../assets/img/sp-moc-khoa.jpg" alt="" style="width: 96px; height: 96px; object-fit: cover; border-radius: 6px; background: #f3f3f3">
-<span style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">Đã được thương mại hóa</span><strong style="font-size: 16px">Móc khóa và khuyên tai Trống Đồng tại HST Store</strong><span class="p" style="margin: 0; font-size: 13px">Sản phẩm làm từ dữ liệu này theo giấy phép Thương mại mở rộng.</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">Đã được thương mại hóa</span><strong style="font-size: 16px">Móc khóa và khuyên tai Trống Đồng tại HST Store</strong><span class="p" style="margin: 0; font-size: 13px">Sản phẩm được làm từ chính dữ liệu này, tải bằng gói Pro.</span></span>
 <a href="../chi-tiet-san-pham.html" class="btn btn-ghost">Xem sản phẩm ↗</a>
 </section>
 
@@ -79,18 +77,5 @@
 <div class="grid-assets" style="grid-template-columns: repeat(4, 1fr)"><sc-for list="{{ related }}" as="a2" hint-placeholder-count="4"><!--@CARD a2--></sc-for></div>
 </section>
 
-<!-- Yêu cầu giấy phép riêng -->
-<section id="yeu-cau" class="panel" style="margin-top: 64px; padding: 32px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px"><span class="eyebrow">Giấy phép tùy chỉnh</span><h2 class="h2" style="font-size: 24px">Cần phạm vi khác hoặc quyền độc quyền?</h2><p class="p" style="margin: 0">Điền nhu cầu sử dụng, HST và đơn vị giữ quyền sẽ báo giá trong 2 ngày làm việc. Phù hợp với phim, game, sản xuất trên 100.000 bản hoặc độc quyền theo ngành hàng.</p></div>
-<sc-if value="{{ notSent }}"><form onSubmit="{{ send }}" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-<label class="lbl">Tổ chức<input class="inp" required placeholder="Tên doanh nghiệp"></label>
-<label class="lbl">Email liên hệ<input class="inp" type="email" required placeholder="ten@congty.vn"></label>
-<label class="lbl">Mục đích<select class="inp"><option>Sản xuất hàng hóa</option><option>Phim / game</option><option>Quảng cáo</option><option>Xuất bản</option><option>Độc quyền ngành hàng</option></select></label>
-<label class="lbl">Số lượng dự kiến<input class="inp" placeholder="VD: 200.000 bản"></label>
-<label class="lbl" style="grid-column: 1 / -1">Mô tả<textarea class="inp" rows="3" placeholder="Lãnh thổ, thời hạn, sản phẩm…"></textarea></label>
-<button class="btn" type="submit" style="grid-column: 1 / -1; justify-self: start">Gửi yêu cầu</button>
-</form></sc-if>
-<sc-if value="{{ sent }}"><div style="display: flex; flex-direction: column; gap: 8px; justify-content: center"><strong class="mont" style="font-size: 18px; color: #f2b632">Đã nhận yêu cầu #YC-2026-0412</strong><span class="p">Chúng tôi sẽ phản hồi qua email trong 2 ngày làm việc.</span></div></sc-if>
-</section>
-<sc-if value="{{ toast }}"><div role="status" style="position: fixed; right: 24px; bottom: 24px; background: #f2b632; color: #111; padding: 14px 18px; border-radius: 8px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.5)">Đã thêm giấy phép “{{ L.name }}” vào giỏ · <a href="gio-hang.html" style="text-decoration: underline">Xem giỏ</a></div></sc-if>
+<sc-if value="{{ toast }}"><div role="status" style="position: fixed; right: 24px; bottom: 24px; background: #f2b632; color: #111; padding: 14px 18px; border-radius: 8px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.5)">{{ toastTxt }}</div></sc-if>
 </main>

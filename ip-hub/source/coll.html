@@ -15,19 +15,20 @@
 <sc-for list="{{ colls }}" as="x" hint-placeholder-count="5"><button class="tab" role="tab" aria-selected="{{ x.on }}" onClick="{{ x.select }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 14px 6px 6px"><img src="{{ x.img }}" alt="" style="width: 32px; height: 32px; object-fit: cover; border-radius: 4px">{{ x.name }}</button></sc-for>
 </div>
 <div style="display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: start">
-<section aria-label="Tài nguyên trong bộ">
+<section id="bo-items" aria-label="Tài nguyên trong bộ">
 <div style="display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap"><sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><button class="tab" aria-pressed="{{ t.on }}" onClick="{{ t.select }}">{{ t.name }} <span class="muted" style="font-size: 12px">{{ t.n }}</span></button></sc-for></div>
 <div class="grid-assets" style="grid-template-columns: repeat(3, 1fr)"><sc-for list="{{ items }}" as="a" hint-placeholder-count="6"><!--@CARD a--></sc-for></div>
 <sc-if value="{{ few }}"><div class="panel" style="padding: 22px; margin-top: 18px; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap"><span class="p" style="margin: 0">Bộ này đang tiếp tục được số hóa. Đăng ký nhận thông báo khi có dữ liệu mới.</span><button class="btn btn-ghost" onClick="{{ follow }}">{{ followTxt }}</button></div></sc-if>
 </section>
 <aside class="panel" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 16px">
-<span class="eyebrow">Mua trọn bộ</span>
-<strong class="mont" style="font-size: 18px">Gói “{{ c.name }}”</strong>
-<div style="display: flex; align-items: baseline; gap: 10px"><strong class="mont" style="font-size: 28px; color: #f2b632">{{ bundle }}</strong><s class="muted">{{ full }}</s></div>
-<span class="chip" style="align-self: flex-start; color: #5fae7a; border-color: #2f5a3c">Tiết kiệm 30%</span>
-<ul style="margin: 0; padding-left: 18px; color: #cfd0d4; font-size: 13px; line-height: 1.8"><li>{{ paid }} tài nguyên trả phí + {{ freeN }} miễn phí</li><li>Giấy phép Thương mại tiêu chuẩn cho cả bộ</li><li>Tự động nhận dữ liệu mới thêm vào bộ trong 12 tháng</li><li>Một chứng nhận giấy phép cho toàn bộ</li></ul>
-<a href="gio-hang.html" class="btn" style="justify-content: center">Mua trọn bộ</a>
-<a href="huong-dan.html#goi" class="btn btn-ghost" style="justify-content: center">Hoặc dùng gói thuê bao</a>
+<strong class="mont" style="font-size: 18px">Lấy cả bộ “{{ c.name }}”</strong>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 10px"><span class="muted">Mua lẻ {{ paid }} file trả phí</span><strong>{{ full }}</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px"><span class="muted">Tải bằng gói {{ planName }}</span><strong style="color: #f2b632">{{ planPrice }}</strong></div>
+<span class="muted" style="font-size: 12px">Gói {{ planName }} có {{ planQuota }} lượt/tháng, đủ cho {{ paid }} file của bộ này. {{ freeTxt }}</span>
+</div>
+<a href="{{ planHref }}" class="btn" style="justify-content: center">Đăng ký gói {{ planName }}</a>
+<a href="#bo-items" class="btn btn-ghost" style="justify-content: center">Hoặc mua lẻ từng file</a>
 <sc-if value="{{ merch }}"><a href="../bo-suu-tap.html" style="border-top: 1px solid #24262b; padding-top: 14px; display: flex; gap: 12px; align-items: center"><img src="../assets/img/sp-khuyen-tai.jpg" alt="" style="width: 52px; height: 52px; object-fit: cover; border-radius: 4px; background: #f3f3f3"><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span class="muted">Bộ sưu tập merch liên quan</span><strong style="color: #e0b04a">Trống Đồng tại HST Store ↗</strong></span></a></sc-if>
 </aside>
 </div>
