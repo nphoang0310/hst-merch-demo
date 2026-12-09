@@ -2,7 +2,7 @@ import os,sys,json,re
 G=os.path.dirname(os.path.abspath(__file__)); OUT=sys.argv[1]
 LIB=open(os.path.join(G,'lib.js'),encoding='utf-8').read()
 CARD=open(os.path.join(G,'card.html'),encoding='utf-8').read()
-CSS='''body{margin:0;background:#0d0e10;color:#ececee;font-family:Inter,system-ui,sans-serif}
+CSS=''':root{--e1:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.65);--e2:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.3),0 24px 44px -18px rgba(0,0,0,.8)}\nbody{margin:0;background:#0d0e10;color:#ececee;font-family:Inter,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}a:hover{color:#f2c45a}
 :focus-visible{outline:2px solid #f2b632;outline-offset:2px}
 button,input,select,textarea{font-family:inherit}
@@ -18,9 +18,9 @@ button,input,select,textarea{font-family:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border:1px solid #f2b632;background:#f2b632;color:#111;cursor:pointer;border-radius:4px}
 .btn:hover{background:#ffc94d;color:#111}
 .btn-ghost{background:transparent;color:#ececee;border-color:#3a3d44}.btn-ghost:hover{border-color:#f2b632;color:#f2c45a;background:transparent}
-.panel{background:#16171a;border:1px solid #24262b;border-radius:8px}
+.panel{background:linear-gradient(180deg,#2a2b31,#16171a 140px);border:1px solid #24262b;border-radius:8px;box-shadow:var(--e1)}
 .chip{display:inline-flex;align-items:center;gap:6px;background:#22242a;border:1px solid #30333a;padding:5px 10px;border-radius:999px;font-size:12px;color:#d6d7db}
-.tab{background:#16171a;border:1px solid #2a2d33;color:#cfd0d4;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab{background:#16171a;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.3);border:1px solid #2a2d33;color:#cfd0d4;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .tab:hover{border-color:#4a4d55}
 .tab[aria-selected=true],.tab[aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:#111;font-weight:600}
 .inp{width:100%;box-sizing:border-box;background:#111215;border:1px solid #2e3138;color:#ececee;padding:12px 14px;border-radius:6px;font-size:14px}
@@ -29,8 +29,9 @@ textarea.inp{min-height:100px;resize:vertical}
 .lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:#cfd0d4}
 .crumb{font-size:13px;color:#8d9097;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#8d9097}
 .grid-assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.acard{display:flex;flex-direction:column;background:#16171a;border:1px solid #24262b;border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
-.acard:hover{border-color:#e0b04a;transform:translateY(-2px);color:inherit}
+.acard{display:flex;flex-direction:column;background:#16171a;border:1px solid #24262b;border-radius:8px;overflow:hidden;box-shadow:var(--e1);transition:border-color .2s,transform .25s,box-shadow .25s}
+.acard:hover{border-color:#8a6a2a;transform:translateY(-4px);box-shadow:var(--e2);color:inherit}
+@media (prefers-reduced-motion:reduce){.acard,.acard:hover,.acard-img img{transition:none;transform:none}}
 .acard-img{position:relative;display:block;aspect-ratio:4/3;background:#101113;overflow:hidden}
 .acard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .acard:hover .acard-img img{transform:scale(1.04)}
@@ -47,6 +48,8 @@ textarea.inp{min-height:100px;resize:vertical}
 .dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:220px;background:#16171a;border:1px solid #2a2d33;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:8px 0;z-index:30;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-weight:400}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px}.dd-menu a:hover{background:#1f2125}
 .prose h2{font-family:Montserrat,sans-serif;font-size:20px;margin:32px 0 10px;color:#f1f1f2}.prose p,.prose li{font-size:15px;line-height:1.8;color:#b8bac1;margin:0 0 12px}
+.flow.dragging{cursor:grabbing}.flow.dragging>button{transition:none!important}.flow:focus-visible{outline:2px solid #f2b632;outline-offset:-2px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.flow>button{transition:none!important}}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #26282e;padding:12px 14px;text-align:left;vertical-align:top}.tbl th{color:#9a9ca3;font-weight:500;font-size:13px}
 @media (prefers-reduced-motion:reduce){.acard,.acard-img img{transition:none}}'''
 def header(active):
@@ -88,6 +91,14 @@ FOOTER='''<footer style="background: #0a0a0c; border-top: 1px solid #202227">
 <div style="border-top: 1px solid #202227; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
 <span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Điều khoản cấp phép chuẩn phiên bản 1.2 (01/12/2026)</span>
 </div></div></footer>'''
+
+TONE={'#0d0e10':'#1b1c20','#16171a':'#25262b','#121315':'#222327','#111215':'#1c1d21','#101113':'#1c1d21',
+ '#24262b':'#35373e','#2a2d33':'#3b3d44','#22242a':'#2f3137','#30333a':'#43454d','#202227':'#2c2d33','#1f2125':'#31333a',
+ '#26282e':'#35373e','#2e3138':'#3d3f47','#2f3238':'#3d3f47','#1f1a0f':'#3a2f1b','#241d0e':'#3a2f17','#2a2418':'#3a3122',
+ 'rgba(13,14,16':'rgba(27,28,32','#4a4d55':'#5a5d66','#3a3d44':'#4b4e56'}
+def tone(h):
+    for a,b in TONE.items(): h=h.replace(a,b).replace(a.upper(),b)
+    return h
 def page(name, out, title, active):
     body=open(os.path.join(G,'pages',name+'.html'),encoding='utf-8').read()
     js=open(os.path.join(G,'pages',name+'.js'),encoding='utf-8').read()
@@ -120,7 +131,7 @@ def page(name, out, title, active):
 </body>
 </html>
 '''
-    open(os.path.join(OUT,out),'w',encoding='utf-8').write(html)
+    open(os.path.join(OUT,out),'w',encoding='utf-8').write(tone(html))
 for name,(out,title,active) in json.load(open(os.path.join(G,'pages','pages.json'),encoding='utf-8')).items():
     page(name,out,title,active)
 print('ok')

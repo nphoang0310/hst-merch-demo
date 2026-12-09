@@ -2,7 +2,7 @@
 <!-- 1.2 Hero carousel 5 slide + tìm kiếm -->
 <section aria-roledescription="carousel" aria-label="Banner" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="position: relative; height: 600px; overflow: hidden; background: #0d0e10">
 <sc-for list="{{ slide }}" as="s" hint-placeholder-count="1">
-<img src="{{ s.img }}" alt="{{ s.alt }}" style="position: absolute; top: 0; right: 0; width: 66%; height: 100%; object-fit: cover; object-position: {{ s.pos }}">
+<img src="{{ s.img }}" alt="{{ s.alt }}" style="position: absolute; top: 0; right: 0; width: 66%; height: 100%; object-fit: cover; object-position: {{ s.pos }}; -webkit-mask-image: radial-gradient(ellipse 75% 85% at 62% 48%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 75% 85% at 62% 48%, #000 55%, transparent 100%)">
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, #0d0e10 34%, rgba(13,14,16,.85) 48%, rgba(13,14,16,0) 75%), linear-gradient(0deg, #0d0e10, rgba(13,14,16,0) 25%)"></div>
 <div class="wrap" style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px">
 <span class="eyebrow">{{ s.eyebrow }}</span>
@@ -42,20 +42,21 @@
 <!-- Bộ dữ liệu theo chủ đề: coverflow -->
 <section style="padding-top: 88px; overflow: hidden">
 <div class="wrap"><div class="sec-head"><h2 class="h2">Bộ dữ liệu theo chủ đề <span style="color: #f2b632">›</span></h2><a href="bo-du-lieu.html">Tất cả bộ dữ liệu →</a></div></div>
-<div style="position: relative; height: 440px; display: flex; justify-content: center; align-items: center">
+<div class="flow" role="region" aria-roledescription="carousel" aria-label="Bộ dữ liệu theo chủ đề. Dùng phím mũi tên trái, phải để lật" tabindex="0" onPointerDown="{{ dStart }}" onPointerMove="{{ dMove }}" onPointerUp="{{ dEnd }}" onPointerLeave="{{ dEnd }}" onPointerCancel="{{ dEnd }}" onWheel="{{ wheel }}" onKeyDown="{{ key }}" style="position: relative; height: 460px; display: flex; justify-content: center; align-items: center; touch-action: pan-y; user-select: none; cursor: grab; perspective: 1400px">
 <sc-for list="{{ flow }}" as="c" hint-placeholder-count="5">
-<button onClick="{{ c.select }}" aria-label="{{ c.name }}" style="position: absolute; left: 50%; width: 300px; height: 400px; margin-left: -150px; transform: translateX({{ c.x }}px) scale({{ c.scale }}) perspective(900px) rotateY({{ c.rot }}deg); z-index: {{ c.z }}; opacity: {{ c.op }}; transition: transform .45s, opacity .45s; border: 1px solid #2a2d33; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: #16171a; text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,.6)">
-<img src="{{ c.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<span style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 55%)"></span>
-<span style="position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; color: #fff"><strong class="mont" style="font-size: 20px">{{ c.name }}</strong><span style="font-size: 13px; color: #cfd0d4">{{ c.count }} tài nguyên · {{ c.era }}</span></span>
+<button onClick="{{ c.select }}" aria-label="{{ c.label }}" aria-current="{{ c.on }}" tabindex="-1" style="position: absolute; left: 50%; width: 300px; height: 400px; margin-left: -150px; transform: translateX(calc({{ c.x }}px + var(--d, 0) * 1px)) translateZ({{ c.tz }}px) rotateY(calc({{ c.rot }}deg - var(--d, 0) * 0.08deg)); z-index: {{ c.z }}; opacity: {{ c.op }}; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .5s; border: 1px solid {{ c.bd }}; border-radius: 10px; overflow: hidden; padding: 0; cursor: inherit; background: #16171a; text-align: left; box-shadow: {{ c.sh }}">
+<img src="{{ c.img }}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none">
+<span style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 55%), linear-gradient({{ c.sheenDir }}, rgba(0,0,0,{{ c.shade }}), rgba(0,0,0,0) 70%)"></span>
+<span style="position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; color: #fff"><strong class="mont" style="font-size: 20px">{{ c.name }}</strong><span style="font-size: 13px; color: #cfd0d4">{{ c.count }} tài nguyên, {{ c.era }}</span><sc-if value="{{ c.on }}"><span style="font-size: 13px; color: #f2c45a; margin-top: 6px">Mở bộ dữ liệu ›</span></sc-if></span>
 </button>
 </sc-for>
 </div>
-<div class="wrap" style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px">
+<div class="wrap" style="display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 6px">
 <button onClick="{{ flowPrev }}" aria-label="Bộ trước" class="tab">‹</button>
-<a href="bo-du-lieu.html" class="btn btn-ghost">Xem bộ “{{ flowName }}”</a>
+<div style="display: flex; gap: 8px; align-items: center"><sc-for list="{{ flowDots }}" as="d" hint-placeholder-count="5"><button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.on }}" style="width: {{ d.w }}; height: 6px; border-radius: 3px; border: 0; padding: 0; background: {{ d.bg }}; cursor: pointer; transition: width .3s"></button></sc-for></div>
 <button onClick="{{ flowNext }}" aria-label="Bộ sau" class="tab">›</button>
 </div>
+<p class="muted" style="text-align: center; font-size: 13px; margin: 12px 0 0">Vuốt hoặc kéo sang trái, phải để lật qua các bộ. Bấm bộ ở giữa để xem chi tiết.</p>
 </section>
 
 <!-- Showcase (đề xuất: Rijksstudio inspiration) -->

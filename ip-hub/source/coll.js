@@ -1,6 +1,6 @@
 /*@LIB*/
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { c: 2, t: 'Tất cả', follow: false }; }
+  constructor(p){ super(p); const m = /bo=([^&]+)/.exec(location.search), ci = m ? COLLS.findIndex(x => x.id === m[1]) : -1; this.state = { c: ci >= 0 ? ci : 2, t: 'Tất cả', follow: false }; }
   renderVals(){
     const S = this.state, c = COLLS[S.c];
     const all = ASSETS.filter(a => a.coll === c.id);

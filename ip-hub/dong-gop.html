@@ -6,7 +6,8 @@
 <title>HST IP Hub – Đóng góp dữ liệu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<style>body{margin:0;background:#0d0e10;color:#ececee;font-family:Inter,system-ui,sans-serif}
+<style>:root{--e1:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.65);--e2:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.3),0 24px 44px -18px rgba(0,0,0,.8)}
+body{margin:0;background:#1b1c20;color:#ececee;font-family:Inter,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}a:hover{color:#f2c45a}
 :focus-visible{outline:2px solid #f2b632;outline-offset:2px}
 button,input,select,textarea{font-family:inherit}
@@ -21,21 +22,22 @@ button,input,select,textarea{font-family:inherit}
 .muted{color:#9a9ca3}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border:1px solid #f2b632;background:#f2b632;color:#111;cursor:pointer;border-radius:4px}
 .btn:hover{background:#ffc94d;color:#111}
-.btn-ghost{background:transparent;color:#ececee;border-color:#3a3d44}.btn-ghost:hover{border-color:#f2b632;color:#f2c45a;background:transparent}
-.panel{background:#16171a;border:1px solid #24262b;border-radius:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#22242a;border:1px solid #30333a;padding:5px 10px;border-radius:999px;font-size:12px;color:#d6d7db}
-.tab{background:#16171a;border:1px solid #2a2d33;color:#cfd0d4;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.tab:hover{border-color:#4a4d55}
+.btn-ghost{background:transparent;color:#ececee;border-color:#4b4e56}.btn-ghost:hover{border-color:#f2b632;color:#f2c45a;background:transparent}
+.panel{background:linear-gradient(180deg,#2a2b31,#25262b 140px);border:1px solid #35373e;border-radius:8px;box-shadow:var(--e1)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#2f3137;border:1px solid #43454d;padding:5px 10px;border-radius:999px;font-size:12px;color:#d6d7db}
+.tab{background:#25262b;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.3);border:1px solid #3b3d44;color:#cfd0d4;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab:hover{border-color:#5a5d66}
 .tab[aria-selected=true],.tab[aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:#111;font-weight:600}
-.inp{width:100%;box-sizing:border-box;background:#111215;border:1px solid #2e3138;color:#ececee;padding:12px 14px;border-radius:6px;font-size:14px}
+.inp{width:100%;box-sizing:border-box;background:#1c1d21;border:1px solid #3d3f47;color:#ececee;padding:12px 14px;border-radius:6px;font-size:14px}
 .inp:focus{border-color:#f2b632;outline:none}.inp::placeholder{color:#6f727a}
 textarea.inp{min-height:100px;resize:vertical}
 .lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:#cfd0d4}
 .crumb{font-size:13px;color:#8d9097;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#8d9097}
 .grid-assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.acard{display:flex;flex-direction:column;background:#16171a;border:1px solid #24262b;border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
-.acard:hover{border-color:#e0b04a;transform:translateY(-2px);color:inherit}
-.acard-img{position:relative;display:block;aspect-ratio:4/3;background:#101113;overflow:hidden}
+.acard{display:flex;flex-direction:column;background:#25262b;border:1px solid #35373e;border-radius:8px;overflow:hidden;box-shadow:var(--e1);transition:border-color .2s,transform .25s,box-shadow .25s}
+.acard:hover{border-color:#8a6a2a;transform:translateY(-4px);box-shadow:var(--e2);color:inherit}
+@media (prefers-reduced-motion:reduce){.acard,.acard:hover,.acard-img img{transition:none;transform:none}}
+.acard-img{position:relative;display:block;aspect-ratio:4/3;background:#1c1d21;overflow:hidden}
 .acard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .acard:hover .acard-img img{transform:scale(1.04)}
 .badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
@@ -44,14 +46,16 @@ textarea.inp{min-height:100px;resize:vertical}
 .acard-name{font-size:15px;font-weight:600;line-height:1.35;color:#f1f1f2;min-height:40px}
 .acard-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#8d9097}
 .acard-meta span{display:inline-flex;align-items:center;gap:4px}
-.acard-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24262b;padding-top:10px}
+.acard-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #35373e;padding-top:10px}
 .acard-price{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
-.acard-cart{width:34px;height:34px;border-radius:6px;border:1px solid #30333a;display:flex;align-items:center;justify-content:center;color:#cfd0d4}
+.acard-cart{width:34px;height:34px;border-radius:6px;border:1px solid #43454d;display:flex;align-items:center;justify-content:center;color:#cfd0d4}
 .acard:hover .acard-cart{background:#f2b632;border-color:#f2b632;color:#111}
-.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:220px;background:#16171a;border:1px solid #2a2d33;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:8px 0;z-index:30;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-weight:400}
-.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px}.dd-menu a:hover{background:#1f2125}
+.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:220px;background:#25262b;border:1px solid #3b3d44;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:8px 0;z-index:30;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-weight:400}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px}.dd-menu a:hover{background:#31333a}
 .prose h2{font-family:Montserrat,sans-serif;font-size:20px;margin:32px 0 10px;color:#f1f1f2}.prose p,.prose li{font-size:15px;line-height:1.8;color:#b8bac1;margin:0 0 12px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #26282e;padding:12px 14px;text-align:left;vertical-align:top}.tbl th{color:#9a9ca3;font-weight:500;font-size:13px}
+.flow.dragging{cursor:grabbing}.flow.dragging>button{transition:none!important}.flow:focus-visible{outline:2px solid #f2b632;outline-offset:-2px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.flow>button{transition:none!important}}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #35373e;padding:12px 14px;text-align:left;vertical-align:top}.tbl th{color:#9a9ca3;font-weight:500;font-size:13px}
 @media (prefers-reduced-motion:reduce){.acard,.acard-img img{transition:none}}
 @media (max-width:760px){.hide-sm{display:none !important}.h1{font-size:32px}}</style>
 <script src="assets/dc-lite.js" defer></script>
@@ -60,7 +64,7 @@ textarea.inp{min-height:100px;resize:vertical}
 <div id="dc-root"></div>
 <template id="dc-template">
 <div style="min-width: 320px">
-<header style="background: #0d0e10; border-bottom: 1px solid #202227; position: relative; z-index: 20">
+<header style="background: #1b1c20; border-bottom: 1px solid #2c2d33; position: relative; z-index: 20">
 <div class="wrap" style="display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; padding-top: 14px">
 <a href="../index.html" style="justify-self: start; font-size: 12px; color: #9a9ca3; display: flex; align-items: center; gap: 6px">← HST Store</a>
 <a href="index.html" aria-label="HST IP Hub – về trang chủ" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff">
@@ -74,7 +78,7 @@ textarea.inp{min-height:100px;resize:vertical}
 </div></div>
 <nav aria-label="Menu chính" style="display: flex; justify-content: center; gap: 4px 48px; flex-wrap: wrap; padding: 12px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em">
 <a href="index.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Trang chủ</a>
-<div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Kho dữ liệu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="kho-du-lieu.html?loai=3D">Mô hình 3D<span class="muted">GLB · STL · OBJ</span></a><a href="kho-du-lieu.html?loai=anh">Hình ảnh<span class="muted">TIFF · PSD · PNG</span></a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector<span class="muted">AI · EPS · SVG</span></a><a href="kho-du-lieu.html?loai=video">Video<span class="muted">MP4 · MOV</span></a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu<span class="muted">PDF · WAV</span></a><a href="bo-du-lieu.html" style="border-top:1px solid #2a2d33;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a></div></div>
+<div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Kho dữ liệu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="kho-du-lieu.html?loai=3D">Mô hình 3D<span class="muted">GLB · STL · OBJ</span></a><a href="kho-du-lieu.html?loai=anh">Hình ảnh<span class="muted">TIFF · PSD · PNG</span></a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector<span class="muted">AI · EPS · SVG</span></a><a href="kho-du-lieu.html?loai=video">Video<span class="muted">MP4 · MOV</span></a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu<span class="muted">PDF · WAV</span></a><a href="bo-du-lieu.html" style="border-top:1px solid #3b3d44;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a></div></div>
 <div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#giay-phep">Giấy phép &amp; giá</a><a href="huong-dan.html#goi">Gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép</a></div></div>
 <a href="ve-chung-toi.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Về chúng tôi</a>
 </nav></header>
@@ -100,8 +104,8 @@ textarea.inp{min-height:100px;resize:vertical}
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.select }}" aria-pressed="{{ r.on }}" style="text-align: left; padding: 18px; border-radius: 8px; border: 1px solid {{ r.bd }}; background: {{ r.bg }}; color: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><strong>{{ r.t }}</strong><span class="muted" style="font-size: 12px">{{ r.d }}</span></button></sc-for></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><label class="lbl">Họ tên / Tên tổ chức<input class="inp" value="[Tên người đóng góp]"></label><label class="lbl">Số CCCD / Mã số thuế<input class="inp" placeholder="Dùng để chi trả doanh thu"></label></div></div></sc-if>
 <sc-if value="{{ st.s1 }}"><div style="display: flex; flex-direction: column; gap: 16px"><strong class="mont" style="font-size: 18px">Tải file lên</strong>
-<button onClick="{{ addFile }}" style="border: 2px dashed #3a3d44; border-radius: 10px; padding: 36px; background: #0d0e10; color: #cfd0d4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="font-size: 28px; color: #f2b632">⇪</span><strong>Kéo thả file hoặc bấm để chọn</strong><span class="muted" style="font-size: 12px">GLB, OBJ, STL, FBX · TIFF, PSD, PNG · AI, EPS, SVG · MP4, MOV · PDF, WAV — tối đa 5 GB/file</span></button>
-<sc-for list="{{ files }}" as="f" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 1fr 140px auto; gap: 14px; align-items: center; font-size: 13px; padding: 10px 12px; background: #0d0e10; border-radius: 6px"><span>{{ f.name }} <span class="muted">· {{ f.size }}</span></span><span style="height: 6px; border-radius: 3px; background: #2a2d33; overflow: hidden"><span style="display: block; height: 100%; width: {{ f.pct }}; background: #5fae7a"></span></span><span style="color: {{ f.color }}">{{ f.status }}</span></div></sc-for></div></sc-if>
+<button onClick="{{ addFile }}" style="border: 2px dashed #4b4e56; border-radius: 10px; padding: 36px; background: #1b1c20; color: #cfd0d4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="font-size: 28px; color: #f2b632">⇪</span><strong>Kéo thả file hoặc bấm để chọn</strong><span class="muted" style="font-size: 12px">GLB, OBJ, STL, FBX · TIFF, PSD, PNG · AI, EPS, SVG · MP4, MOV · PDF, WAV — tối đa 5 GB/file</span></button>
+<sc-for list="{{ files }}" as="f" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 1fr 140px auto; gap: 14px; align-items: center; font-size: 13px; padding: 10px 12px; background: #1b1c20; border-radius: 6px"><span>{{ f.name }} <span class="muted">· {{ f.size }}</span></span><span style="height: 6px; border-radius: 3px; background: #3b3d44; overflow: hidden"><span style="display: block; height: 100%; width: {{ f.pct }}; background: #5fae7a"></span></span><span style="color: {{ f.color }}">{{ f.status }}</span></div></sc-for></div></sc-if>
 <sc-if value="{{ st.s2 }}"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><strong class="mont" style="font-size: 18px; grid-column: 1 / -1">Thông tin tài nguyên</strong>
 <label class="lbl">Tên tài nguyên<input class="inp" value="Hoa văn trống đồng Cổ Loa – ảnh 8K"></label>
 <label class="lbl">Loại tài nguyên<select class="inp"><option>Hình ảnh</option><option>Mô hình 3D</option><option>Đồ họa Vector</option><option>Video</option><option>Tư liệu</option></select></label>
@@ -118,7 +122,7 @@ textarea.inp{min-height:100px;resize:vertical}
 <label style="display: flex; gap: 10px; font-size: 13px; color: #cfd0d4; align-items: flex-start"><input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}" style="accent-color: #f2b632; margin-top: 3px">Tôi cam kết thông tin quyền là đúng và đồng ý Thỏa thuận người đóng góp phiên bản 1.0, chia doanh thu 60% cho người đóng góp.</label></div></sc-if>
 <sc-if value="{{ st.s4 }}"><div style="display: flex; flex-direction: column; gap: 18px"><strong class="mont" style="font-size: 18px; color: #f2b632">✓ Đã gửi hồ sơ IPH-SUB-2026-0388</strong><span class="p" style="margin: 0">Theo dõi tiến độ thẩm định tại đây và trong email. Thời gian xử lý trung bình 5–7 ngày làm việc.</span>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px"><sc-for list="{{ review }}" as="r" hint-placeholder-count="5"><li class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 4px; border-color: {{ r.bd }}"><span style="font-size: 12px; color: {{ r.color }}">{{ r.s }}</span><strong style="font-size: 13px">{{ r.t }}</strong><span class="muted" style="font-size: 12px">{{ r.d }}</span></li></sc-for></ol></div></sc-if>
-<div style="display: flex; justify-content: space-between; margin-top: 24px; border-top: 1px solid #24262b; padding-top: 20px">
+<div style="display: flex; justify-content: space-between; margin-top: 24px; border-top: 1px solid #35373e; padding-top: 20px">
 <button class="btn btn-ghost" onClick="{{ back }}" disabled="{{ noBack }}">← Quay lại</button>
 <sc-if value="{{ notDone }}"><button class="btn" onClick="{{ next }}" disabled="{{ blocked }}">{{ nextTxt }}</button></sc-if>
 <sc-if value="{{ done }}"><button class="btn" onClick="{{ restart }}">Gửi thêm dữ liệu</button></sc-if>
@@ -130,11 +134,11 @@ textarea.inp{min-height:100px;resize:vertical}
 <div class="sec-head"><div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">Bảng điều khiển</span><h2 class="h2">Dữ liệu và doanh thu của tôi</h2></div><span class="muted" style="font-size: 13px">Kỳ đối soát: tháng 11/2026</span></div>
 <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px">
 <div class="panel" style="padding: 8px 18px">
-<sc-for list="{{ mine }}" as="m" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 56px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #24262b"><img src="{{ m.img }}" alt="" style="width: 56px; height: 42px; object-fit: cover; border-radius: 4px; background: #0d0e10"><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{ m.name }}</strong><span class="muted" style="font-size: 12px">{{ m.code }} · {{ m.sold }} lượt bán</span></span><span class="chip" style="color: {{ m.color }}; border-color: {{ m.color }}">{{ m.status }}</span><strong style="font-size: 14px; width: 110px; text-align: right">{{ m.rev }}</strong></div></sc-for>
+<sc-for list="{{ mine }}" as="m" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 56px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #35373e"><img src="{{ m.img }}" alt="" style="width: 56px; height: 42px; object-fit: cover; border-radius: 4px; background: #1b1c20"><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{ m.name }}</strong><span class="muted" style="font-size: 12px">{{ m.code }} · {{ m.sold }} lượt bán</span></span><span class="chip" style="color: {{ m.color }}; border-color: {{ m.color }}">{{ m.status }}</span><strong style="font-size: 14px; width: 110px; text-align: right">{{ m.rev }}</strong></div></sc-for>
 </div>
 <div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <span class="muted" style="font-size: 13px">Doanh thu được chia (6 tháng)</span><strong class="mont" style="font-size: 30px; color: #f2b632">{{ total }}</strong>
-<div style="display: flex; align-items: flex-end; gap: 10px; height: 150px; border-bottom: 1px solid #2a2d33"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%"><span class="muted" style="font-size: 11px">{{ b.v }}</span><span title="{{ b.full }}" style="width: 100%; height: {{ b.h }}; background: {{ b.bg }}; border-radius: 3px 3px 0 0"></span></div></sc-for></div>
+<div style="display: flex; align-items: flex-end; gap: 10px; height: 150px; border-bottom: 1px solid #3b3d44"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%"><span class="muted" style="font-size: 11px">{{ b.v }}</span><span title="{{ b.full }}" style="width: 100%; height: {{ b.h }}; background: {{ b.bg }}; border-radius: 3px 3px 0 0"></span></div></sc-for></div>
 <div style="display: flex; gap: 10px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><span class="muted" style="flex: 1; text-align: center; font-size: 11px">{{ b.m }}</span></sc-for></div>
 <a href="#" class="btn btn-ghost" style="justify-content: center">Xuất báo cáo đối soát</a>
 </div>
@@ -149,7 +153,7 @@ textarea.inp{min-height:100px;resize:vertical}
 </section>
 </main>
 
-<footer style="background: #0a0a0c; border-top: 1px solid #202227">
+<footer style="background: #0a0a0c; border-top: 1px solid #2c2d33">
 <div class="wrap" style="padding-top: 56px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
@@ -162,7 +166,7 @@ textarea.inp{min-height:100px;resize:vertical}
 <nav aria-label="HST" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">HST</strong><a href="ve-chung-toi.html">Về chúng tôi</a><a href="ve-chung-toi.html#doi-tac">Đối tác</a><a href="dong-gop.html">Đóng góp dữ liệu</a><a href="tai-khoan.html">Tài khoản</a></nav>
 <div style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px"><strong style="color: #fff; font-size: 14px">Kết nối với chúng tôi</strong><div style="display: flex; gap: 14px; color: #b8bac1; font-size: 13px"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="Behance">Bē</a><a href="#" aria-label="YouTube">Yt</a></div></div>
 </div>
-<div style="border-top: 1px solid #202227; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
+<div style="border-top: 1px solid #2c2d33; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
 <span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Điều khoản cấp phép chuẩn phiên bản 1.2 (01/12/2026)</span>
 </div></div></footer>
 </div>
@@ -220,14 +224,14 @@ class Component extends DCLogic {
     const blocked = (S.step === 1 && !S.files) || (S.step === 3 && !S.agree);
     return {
       perks: [['60%','doanh thu mỗi lượt bán về người đóng góp'],['5–7 ngày','thời gian thẩm định trung bình'],['Hằng tháng','đối soát và chi trả'],['Bảo hộ','theo dõi và xử lý vi phạm quyền']].map(([n,t]) => ({ n, t })),
-      steps: STEPS.map((t,k) => ({ t, no: k + 1, bar: k <= S.step ? '#f2b632' : '#2a2d33', color: k === S.step ? '#fff' : '#7d8088' })),
+      steps: STEPS.map((t,k) => ({ t, no: k + 1, bar: k <= S.step ? '#f2b632' : '#3b3d44', color: k === S.step ? '#fff' : '#7d8088' })),
       st: { s0: S.step === 0, s1: S.step === 1, s2: S.step === 2, s3: S.step === 3, s4: S.step === 4 },
-      roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D'],['Bảo tàng / đơn vị giữ hiện vật','Cung cấp dữ liệu gốc, thẩm định']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#2a2d33', bg: S.role === k ? '#1f1a0f' : '#0d0e10', select: () => this.setState({ role: k }) })),
+      roles: [['Cá nhân sáng tạo','Nhiếp ảnh gia, họa sĩ, nhà nghiên cứu'],['Studio / doanh nghiệp','Đơn vị số hóa, studio 3D'],['Bảo tàng / đơn vị giữ hiện vật','Cung cấp dữ liệu gốc, thẩm định']].map(([t,d],k) => ({ t, d, on: S.role === k, bd: S.role === k ? '#f2b632' : '#3b3d44', bg: S.role === k ? '#3a2f1b' : '#1b1c20', select: () => this.setState({ role: k }) })),
       addFile: () => this.setState({ files: Math.min(2, S.files + 1) }),
       files: FILES.slice(0, S.files).map(([name,size],k) => ({ name, size, pct: '100%', status: k === 0 ? '✓ Đạt chuẩn 8K' : '✓ Đã tải', color: '#5fae7a' })),
       licOpts: LICENSES.map(l => ({ name: l.name, on: !!S.lic[l.id], tick: S.lic[l.id] ? '✓' : '+', toggle: () => this.setState({ lic: Object.assign({}, S.lic, { [l.id]: !S.lic[l.id] }) }) })),
       agree: S.agree, toggleAgree: e => this.setState({ agree: e.target.checked }),
-      review: [['Đã gửi','Nhận hồ sơ','09/12/2026','#5fae7a'],['Đang xử lý','Kiểm tra kỹ thuật','Dự kiến 10/12','#f2b632'],['Chờ','Thẩm định chuyên môn','Hội đồng HST','#7d8088'],['Chờ','Xác minh quyền','Pháp chế','#7d8088'],['Chờ','Xuất bản','Gán mã IPH','#7d8088']].map(([s,t,d,color]) => ({ s, t, d, color, bd: color === '#f2b632' ? '#5a4a24' : '#24262b' })),
+      review: [['Đã gửi','Nhận hồ sơ','09/12/2026','#5fae7a'],['Đang xử lý','Kiểm tra kỹ thuật','Dự kiến 10/12','#f2b632'],['Chờ','Thẩm định chuyên môn','Hội đồng HST','#7d8088'],['Chờ','Xác minh quyền','Pháp chế','#7d8088'],['Chờ','Xuất bản','Gán mã IPH','#7d8088']].map(([s,t,d,color]) => ({ s, t, d, color, bd: color === '#f2b632' ? '#5a4a24' : '#35373e' })),
       back: () => this.setState({ step: Math.max(0, S.step - 1) }), noBack: S.step === 0 || S.step === 4,
       next: () => this.setState({ step: S.step + 1 }), nextTxt: S.step === 3 ? 'Gửi thẩm định' : 'Tiếp tục →', blocked,
       notDone: S.step < 4, done: S.step === 4, restart: () => this.setState({ step: 0, files: 0, agree: false }),

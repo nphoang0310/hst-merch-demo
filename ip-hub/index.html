@@ -6,7 +6,8 @@
 <title>HST IP Hub – Trang chủ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<style>body{margin:0;background:#0d0e10;color:#ececee;font-family:Inter,system-ui,sans-serif}
+<style>:root{--e1:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.65);--e2:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.3),0 24px 44px -18px rgba(0,0,0,.8)}
+body{margin:0;background:#1b1c20;color:#ececee;font-family:Inter,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}a:hover{color:#f2c45a}
 :focus-visible{outline:2px solid #f2b632;outline-offset:2px}
 button,input,select,textarea{font-family:inherit}
@@ -21,21 +22,22 @@ button,input,select,textarea{font-family:inherit}
 .muted{color:#9a9ca3}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border:1px solid #f2b632;background:#f2b632;color:#111;cursor:pointer;border-radius:4px}
 .btn:hover{background:#ffc94d;color:#111}
-.btn-ghost{background:transparent;color:#ececee;border-color:#3a3d44}.btn-ghost:hover{border-color:#f2b632;color:#f2c45a;background:transparent}
-.panel{background:#16171a;border:1px solid #24262b;border-radius:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#22242a;border:1px solid #30333a;padding:5px 10px;border-radius:999px;font-size:12px;color:#d6d7db}
-.tab{background:#16171a;border:1px solid #2a2d33;color:#cfd0d4;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.tab:hover{border-color:#4a4d55}
+.btn-ghost{background:transparent;color:#ececee;border-color:#4b4e56}.btn-ghost:hover{border-color:#f2b632;color:#f2c45a;background:transparent}
+.panel{background:linear-gradient(180deg,#2a2b31,#25262b 140px);border:1px solid #35373e;border-radius:8px;box-shadow:var(--e1)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#2f3137;border:1px solid #43454d;padding:5px 10px;border-radius:999px;font-size:12px;color:#d6d7db}
+.tab{background:#25262b;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.3);border:1px solid #3b3d44;color:#cfd0d4;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab:hover{border-color:#5a5d66}
 .tab[aria-selected=true],.tab[aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:#111;font-weight:600}
-.inp{width:100%;box-sizing:border-box;background:#111215;border:1px solid #2e3138;color:#ececee;padding:12px 14px;border-radius:6px;font-size:14px}
+.inp{width:100%;box-sizing:border-box;background:#1c1d21;border:1px solid #3d3f47;color:#ececee;padding:12px 14px;border-radius:6px;font-size:14px}
 .inp:focus{border-color:#f2b632;outline:none}.inp::placeholder{color:#6f727a}
 textarea.inp{min-height:100px;resize:vertical}
 .lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:#cfd0d4}
 .crumb{font-size:13px;color:#8d9097;display:flex;gap:8px;flex-wrap:wrap}.crumb a{color:#8d9097}
 .grid-assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.acard{display:flex;flex-direction:column;background:#16171a;border:1px solid #24262b;border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
-.acard:hover{border-color:#e0b04a;transform:translateY(-2px);color:inherit}
-.acard-img{position:relative;display:block;aspect-ratio:4/3;background:#101113;overflow:hidden}
+.acard{display:flex;flex-direction:column;background:#25262b;border:1px solid #35373e;border-radius:8px;overflow:hidden;box-shadow:var(--e1);transition:border-color .2s,transform .25s,box-shadow .25s}
+.acard:hover{border-color:#8a6a2a;transform:translateY(-4px);box-shadow:var(--e2);color:inherit}
+@media (prefers-reduced-motion:reduce){.acard,.acard:hover,.acard-img img{transition:none;transform:none}}
+.acard-img{position:relative;display:block;aspect-ratio:4/3;background:#1c1d21;overflow:hidden}
 .acard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .acard:hover .acard-img img{transform:scale(1.04)}
 .badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
@@ -44,14 +46,16 @@ textarea.inp{min-height:100px;resize:vertical}
 .acard-name{font-size:15px;font-weight:600;line-height:1.35;color:#f1f1f2;min-height:40px}
 .acard-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#8d9097}
 .acard-meta span{display:inline-flex;align-items:center;gap:4px}
-.acard-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24262b;padding-top:10px}
+.acard-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #35373e;padding-top:10px}
 .acard-price{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
-.acard-cart{width:34px;height:34px;border-radius:6px;border:1px solid #30333a;display:flex;align-items:center;justify-content:center;color:#cfd0d4}
+.acard-cart{width:34px;height:34px;border-radius:6px;border:1px solid #43454d;display:flex;align-items:center;justify-content:center;color:#cfd0d4}
 .acard:hover .acard-cart{background:#f2b632;border-color:#f2b632;color:#111}
-.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:220px;background:#16171a;border:1px solid #2a2d33;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:8px 0;z-index:30;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-weight:400}
-.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px}.dd-menu a:hover{background:#1f2125}
+.dd{position:relative;display:flex}.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:220px;background:#25262b;border:1px solid #3b3d44;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:8px 0;z-index:30;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-weight:400}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex;flex-direction:column}.dd-menu a{padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px}.dd-menu a:hover{background:#31333a}
 .prose h2{font-family:Montserrat,sans-serif;font-size:20px;margin:32px 0 10px;color:#f1f1f2}.prose p,.prose li{font-size:15px;line-height:1.8;color:#b8bac1;margin:0 0 12px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #26282e;padding:12px 14px;text-align:left;vertical-align:top}.tbl th{color:#9a9ca3;font-weight:500;font-size:13px}
+.flow.dragging{cursor:grabbing}.flow.dragging>button{transition:none!important}.flow:focus-visible{outline:2px solid #f2b632;outline-offset:-2px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.flow>button{transition:none!important}}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #35373e;padding:12px 14px;text-align:left;vertical-align:top}.tbl th{color:#9a9ca3;font-weight:500;font-size:13px}
 @media (prefers-reduced-motion:reduce){.acard,.acard-img img{transition:none}}
 @media (max-width:760px){.hide-sm{display:none !important}.h1{font-size:32px}}</style>
 <script src="assets/dc-lite.js" defer></script>
@@ -60,7 +64,7 @@ textarea.inp{min-height:100px;resize:vertical}
 <div id="dc-root"></div>
 <template id="dc-template">
 <div style="min-width: 320px">
-<header style="background: #0d0e10; border-bottom: 1px solid #202227; position: relative; z-index: 20">
+<header style="background: #1b1c20; border-bottom: 1px solid #2c2d33; position: relative; z-index: 20">
 <div class="wrap" style="display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; padding-top: 14px">
 <a href="../index.html" style="justify-self: start; font-size: 12px; color: #9a9ca3; display: flex; align-items: center; gap: 6px">← HST Store</a>
 <a href="index.html" aria-label="HST IP Hub – về trang chủ" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff">
@@ -74,16 +78,16 @@ textarea.inp{min-height:100px;resize:vertical}
 </div></div>
 <nav aria-label="Menu chính" style="display: flex; justify-content: center; gap: 4px 48px; flex-wrap: wrap; padding: 12px 24px 0; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em">
 <a href="index.html" style="padding: 8px 0 14px; border-bottom: 2px solid #f2b632; color: #fff; font-weight: 700">Trang chủ</a>
-<div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Kho dữ liệu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="kho-du-lieu.html?loai=3D">Mô hình 3D<span class="muted">GLB · STL · OBJ</span></a><a href="kho-du-lieu.html?loai=anh">Hình ảnh<span class="muted">TIFF · PSD · PNG</span></a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector<span class="muted">AI · EPS · SVG</span></a><a href="kho-du-lieu.html?loai=video">Video<span class="muted">MP4 · MOV</span></a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu<span class="muted">PDF · WAV</span></a><a href="bo-du-lieu.html" style="border-top:1px solid #2a2d33;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a></div></div>
+<div class="dd"><a href="kho-du-lieu.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Kho dữ liệu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="kho-du-lieu.html?loai=3D">Mô hình 3D<span class="muted">GLB · STL · OBJ</span></a><a href="kho-du-lieu.html?loai=anh">Hình ảnh<span class="muted">TIFF · PSD · PNG</span></a><a href="kho-du-lieu.html?loai=vector">Đồ họa Vector<span class="muted">AI · EPS · SVG</span></a><a href="kho-du-lieu.html?loai=video">Video<span class="muted">MP4 · MOV</span></a><a href="kho-du-lieu.html?loai=tulieu">Tư liệu<span class="muted">PDF · WAV</span></a><a href="bo-du-lieu.html" style="border-top:1px solid #3b3d44;margin-top:6px;padding-top:12px;font-weight:600">Bộ dữ liệu theo chủ đề</a></div></div>
 <div class="dd"><a href="huong-dan.html" aria-haspopup="true" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0; display: flex; align-items: center; gap: 6px">Hướng dẫn sử dụng <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="dd-menu"><a href="huong-dan.html">Lộ trình 4 bước</a><a href="huong-dan.html#giay-phep">Giấy phép &amp; giá</a><a href="huong-dan.html#goi">Gói thuê bao</a><a href="huong-dan.html#dieu-khoan">Điều khoản cấp phép</a></div></div>
 <a href="ve-chung-toi.html" style="padding: 8px 0 14px; border-bottom: 2px solid transparent; color: #c9cad0">Về chúng tôi</a>
 </nav></header>
 <main>
 <!-- 1.2 Hero carousel 5 slide + tìm kiếm -->
-<section aria-roledescription="carousel" aria-label="Banner" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="position: relative; height: 600px; overflow: hidden; background: #0d0e10">
+<section aria-roledescription="carousel" aria-label="Banner" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="position: relative; height: 600px; overflow: hidden; background: #1b1c20">
 <sc-for list="{{ slide }}" as="s" hint-placeholder-count="1">
-<img src="{{ s.img }}" alt="{{ s.alt }}" style="position: absolute; top: 0; right: 0; width: 66%; height: 100%; object-fit: cover; object-position: {{ s.pos }}">
-<div style="position: absolute; inset: 0; background: linear-gradient(90deg, #0d0e10 34%, rgba(13,14,16,.85) 48%, rgba(13,14,16,0) 75%), linear-gradient(0deg, #0d0e10, rgba(13,14,16,0) 25%)"></div>
+<img src="{{ s.img }}" alt="{{ s.alt }}" style="position: absolute; top: 0; right: 0; width: 66%; height: 100%; object-fit: cover; object-position: {{ s.pos }}; -webkit-mask-image: radial-gradient(ellipse 75% 85% at 62% 48%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 75% 85% at 62% 48%, #000 55%, transparent 100%)">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, #1b1c20 34%, rgba(27,28,32,.85) 48%, rgba(27,28,32,0) 75%), linear-gradient(0deg, #1b1c20, rgba(27,28,32,0) 25%)"></div>
 <div class="wrap" style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px">
 <span class="eyebrow">{{ s.eyebrow }}</span>
 <h1 class="h1" style="font-size: 50px; max-width: 600px">{{ s.title }}<br><span style="color: #f2b632">{{ s.title2 }}</span></h1>
@@ -96,15 +100,15 @@ textarea.inp{min-height:100px;resize:vertical}
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px"><span class="muted">Phổ biến:</span><a href="kho-du-lieu.html" class="chip">trống đồng</a><a href="kho-du-lieu.html" class="chip">chim Lạc</a><a href="kho-du-lieu.html" class="chip">hoa sen</a><a href="kho-du-lieu.html" class="chip">seamless pattern</a><a href="kho-du-lieu.html" class="chip">miễn phí CC0</a></div>
 </div>
 </sc-for>
-<button onClick="{{ prev }}" aria-label="Slide trước" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 22px; border: 1px solid #3a3d44; background: rgba(13,14,16,.6); color: #fff; cursor: pointer; font-size: 18px">‹</button>
-<button onClick="{{ next }}" aria-label="Slide sau" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 22px; border: 1px solid #3a3d44; background: rgba(13,14,16,.6); color: #fff; cursor: pointer; font-size: 18px">›</button>
+<button onClick="{{ prev }}" aria-label="Slide trước" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 22px; border: 1px solid #4b4e56; background: rgba(27,28,32,.6); color: #fff; cursor: pointer; font-size: 18px">‹</button>
+<button onClick="{{ next }}" aria-label="Slide sau" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 22px; border: 1px solid #4b4e56; background: rgba(27,28,32,.6); color: #fff; cursor: pointer; font-size: 18px">›</button>
 <div style="position: absolute; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; gap: 8px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.on }}" style="width: {{ d.w }}; height: 6px; border-radius: 3px; border: 0; padding: 0; background: {{ d.bg }}; cursor: pointer"></button></sc-for></div>
 </section>
 
 <!-- Số liệu kho (đề xuất) -->
 <section class="wrap" style="margin-top: -1px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid #24262b; border-radius: 8px; background: #121315">
-<sc-for list="{{ stats }}" as="st" hint-placeholder-count="4"><div style="padding: 22px 24px; border-right: 1px solid #24262b; display: flex; flex-direction: column; gap: 4px"><strong class="mont" style="font-size: 28px; color: #fff">{{ st.n }}</strong><span class="muted" style="font-size: 13px">{{ st.l }}</span></div></sc-for>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid #35373e; border-radius: 8px; background: #222327">
+<sc-for list="{{ stats }}" as="st" hint-placeholder-count="4"><div style="padding: 22px 24px; border-right: 1px solid #35373e; display: flex; flex-direction: column; gap: 4px"><strong class="mont" style="font-size: 28px; color: #fff">{{ st.n }}</strong><span class="muted" style="font-size: 13px">{{ st.l }}</span></div></sc-for>
 </div>
 </section>
 
@@ -127,20 +131,21 @@ textarea.inp{min-height:100px;resize:vertical}
 <!-- Bộ dữ liệu theo chủ đề: coverflow -->
 <section style="padding-top: 88px; overflow: hidden">
 <div class="wrap"><div class="sec-head"><h2 class="h2">Bộ dữ liệu theo chủ đề <span style="color: #f2b632">›</span></h2><a href="bo-du-lieu.html">Tất cả bộ dữ liệu →</a></div></div>
-<div style="position: relative; height: 440px; display: flex; justify-content: center; align-items: center">
+<div class="flow" role="region" aria-roledescription="carousel" aria-label="Bộ dữ liệu theo chủ đề. Dùng phím mũi tên trái, phải để lật" tabindex="0" onPointerDown="{{ dStart }}" onPointerMove="{{ dMove }}" onPointerUp="{{ dEnd }}" onPointerLeave="{{ dEnd }}" onPointerCancel="{{ dEnd }}" onWheel="{{ wheel }}" onKeyDown="{{ key }}" style="position: relative; height: 460px; display: flex; justify-content: center; align-items: center; touch-action: pan-y; user-select: none; cursor: grab; perspective: 1400px">
 <sc-for list="{{ flow }}" as="c" hint-placeholder-count="5">
-<button onClick="{{ c.select }}" aria-label="{{ c.name }}" style="position: absolute; left: 50%; width: 300px; height: 400px; margin-left: -150px; transform: translateX({{ c.x }}px) scale({{ c.scale }}) perspective(900px) rotateY({{ c.rot }}deg); z-index: {{ c.z }}; opacity: {{ c.op }}; transition: transform .45s, opacity .45s; border: 1px solid #2a2d33; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: #16171a; text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,.6)">
-<img src="{{ c.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<span style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 55%)"></span>
-<span style="position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; color: #fff"><strong class="mont" style="font-size: 20px">{{ c.name }}</strong><span style="font-size: 13px; color: #cfd0d4">{{ c.count }} tài nguyên · {{ c.era }}</span></span>
+<button onClick="{{ c.select }}" aria-label="{{ c.label }}" aria-current="{{ c.on }}" tabindex="-1" style="position: absolute; left: 50%; width: 300px; height: 400px; margin-left: -150px; transform: translateX(calc({{ c.x }}px + var(--d, 0) * 1px)) translateZ({{ c.tz }}px) rotateY(calc({{ c.rot }}deg - var(--d, 0) * 0.08deg)); z-index: {{ c.z }}; opacity: {{ c.op }}; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .5s; border: 1px solid {{ c.bd }}; border-radius: 10px; overflow: hidden; padding: 0; cursor: inherit; background: #25262b; text-align: left; box-shadow: {{ c.sh }}">
+<img src="{{ c.img }}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none">
+<span style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 55%), linear-gradient({{ c.sheenDir }}, rgba(0,0,0,{{ c.shade }}), rgba(0,0,0,0) 70%)"></span>
+<span style="position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; color: #fff"><strong class="mont" style="font-size: 20px">{{ c.name }}</strong><span style="font-size: 13px; color: #cfd0d4">{{ c.count }} tài nguyên, {{ c.era }}</span><sc-if value="{{ c.on }}"><span style="font-size: 13px; color: #f2c45a; margin-top: 6px">Mở bộ dữ liệu ›</span></sc-if></span>
 </button>
 </sc-for>
 </div>
-<div class="wrap" style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px">
+<div class="wrap" style="display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 6px">
 <button onClick="{{ flowPrev }}" aria-label="Bộ trước" class="tab">‹</button>
-<a href="bo-du-lieu.html" class="btn btn-ghost">Xem bộ “{{ flowName }}”</a>
+<div style="display: flex; gap: 8px; align-items: center"><sc-for list="{{ flowDots }}" as="d" hint-placeholder-count="5"><button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.on }}" style="width: {{ d.w }}; height: 6px; border-radius: 3px; border: 0; padding: 0; background: {{ d.bg }}; cursor: pointer; transition: width .3s"></button></sc-for></div>
 <button onClick="{{ flowNext }}" aria-label="Bộ sau" class="tab">›</button>
 </div>
+<p class="muted" style="text-align: center; font-size: 13px; margin: 12px 0 0">Vuốt hoặc kéo sang trái, phải để lật qua các bộ. Bấm bộ ở giữa để xem chi tiết.</p>
 </section>
 
 <!-- Showcase (đề xuất: Rijksstudio inspiration) -->
@@ -176,7 +181,7 @@ textarea.inp{min-height:100px;resize:vertical}
 <section class="wrap" style="padding-top: 64px">
 <p class="muted" style="text-align: center; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 20px">Dữ liệu được cung cấp và bảo chứng bởi</p>
 <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 36px">
-<sc-for list="{{ partners }}" as="pt" hint-placeholder-count="5"><a href="ve-chung-toi.html#doi-tac" style="display: flex; align-items: center; gap: 10px; color: #b8bac1; font-size: 14px"><span style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #3a3d44; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #e0b04a">{{ pt.ini }}</span>{{ pt.name }}</a></sc-for>
+<sc-for list="{{ partners }}" as="pt" hint-placeholder-count="5"><a href="ve-chung-toi.html#doi-tac" style="display: flex; align-items: center; gap: 10px; color: #b8bac1; font-size: 14px"><span style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #4b4e56; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #e0b04a">{{ pt.ini }}</span>{{ pt.name }}</a></sc-for>
 </div>
 </section>
 
@@ -186,7 +191,7 @@ textarea.inp{min-height:100px;resize:vertical}
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px">
 <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
 <li class="panel" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative">
-<span style="display: flex; justify-content: space-between; align-items: center"><span style="width: 44px; height: 44px; border-radius: 10px; background: #221d10; border: 1px solid #5a4a24; display: flex; align-items: center; justify-content: center; color: #f2b632; font-size: 20px">{{ s.ic }}</span><span class="mont" style="font-size: 28px; font-weight: 800; color: #2a2d33">{{ s.no }}</span></span>
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="width: 44px; height: 44px; border-radius: 10px; background: #221d10; border: 1px solid #5a4a24; display: flex; align-items: center; justify-content: center; color: #f2b632; font-size: 20px">{{ s.ic }}</span><span class="mont" style="font-size: 28px; font-weight: 800; color: #3b3d44">{{ s.no }}</span></span>
 <strong style="font-size: 16px; color: #fff">{{ s.t }}</strong>
 <span class="p" style="font-size: 13px">{{ s.d }}</span>
 <a href="{{ s.href }}" style="font-size: 13px; color: #e0b04a; font-weight: 600; margin-top: auto">{{ s.link }} →</a>
@@ -196,7 +201,7 @@ textarea.inp{min-height:100px;resize:vertical}
 </section>
 </main>
 
-<footer style="background: #0a0a0c; border-top: 1px solid #202227">
+<footer style="background: #0a0a0c; border-top: 1px solid #2c2d33">
 <div class="wrap" style="padding-top: 56px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
@@ -209,7 +214,7 @@ textarea.inp{min-height:100px;resize:vertical}
 <nav aria-label="HST" style="flex: 0 1 170px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #b8bac1"><strong style="color: #fff; font-size: 14px">HST</strong><a href="ve-chung-toi.html">Về chúng tôi</a><a href="ve-chung-toi.html#doi-tac">Đối tác</a><a href="dong-gop.html">Đóng góp dữ liệu</a><a href="tai-khoan.html">Tài khoản</a></nav>
 <div style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 12px"><strong style="color: #fff; font-size: 14px">Kết nối với chúng tôi</strong><div style="display: flex; gap: 14px; color: #b8bac1; font-size: 13px"><a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="Behance">Bē</a><a href="#" aria-label="YouTube">Yt</a></div></div>
 </div>
-<div style="border-top: 1px solid #202227; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
+<div style="border-top: 1px solid #2c2d33; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #74777e">
 <span>©2026 HST IP Hub. All rights reserved.</span><span>Công ty [Tên pháp nhân] · MST [Mã số thuế] · Điều khoản cấp phép chuẩn phiên bản 1.2 (01/12/2026)</span>
 </div></div></footer>
 </div>
@@ -280,13 +285,20 @@ class Component extends DCLogic {
     const label = { '3D': 'Mô hình 3D', 'Vector': 'Đồ họa Vector' };
     const best = ASSETS.filter(a => S.tab === 'Tất cả' || a.type === S.tab).slice().sort((a,b) => b.dl - a.dl).slice(0, 6);
     const n = COLLS.length;
+    const go = k => this.setState({ flow: ((k % n) + n) % n });
     const flow = COLLS.map((c,k) => { let d = k - S.flow; if (d > n/2) d -= n; if (d < -n/2) d += n; const ad = Math.abs(d);
-      return { name: c.name, img: c.img, era: c.era.split(',')[0], count: ASSETS.filter(a => a.coll === c.id).length, x: d * 230, scale: ad === 0 ? 1.08 : ad === 1 ? .86 : .7, rot: d === 0 ? 0 : d < 0 ? 18 : -18, z: 10 - ad, op: ad > 2 ? 0 : 1 - ad * .12, select: () => this.setState({ flow: k }) }; });
+      return { name: c.name, img: c.img, era: c.era.split(',')[0], count: ASSETS.filter(a => a.coll === c.id).length, on: d === 0,
+        label: d === 0 ? 'Mở bộ ' + c.name : 'Lật tới bộ ' + c.name,
+        x: d * 250, tz: -ad * 120, rot: d === 0 ? 0 : d < 0 ? 38 : -38, z: 10 - ad, op: ad > 2 ? 0 : 1,
+        shade: ad === 0 ? 0 : .35 + ad * .12, sheenDir: d < 0 ? '270deg' : '90deg',
+        bd: d === 0 ? '#8a6a2a' : '#3b3d44',
+        sh: d === 0 ? '0 30px 60px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(242,182,50,.15)' : '0 20px 40px -20px rgba(0,0,0,.7)',
+        select: () => { if (this.moved) return; d === 0 ? (location.href = 'bo-du-lieu.html?bo=' + c.id) : go(k); } }; });
     const providers = new Set(ASSETS.map(a => a.provider));
     const B = '../assets/img/';
     return {
       slide: [{ img: IMG + s[0], pos: s[1], alt: s[2], eyebrow: s[3], title: s[4], title2: s[5], desc: s[6], cta: s[7] }],
-      dots: SL.map((x,k) => ({ label: 'Slide ' + (k+1), on: k === S.i, w: k === S.i ? '28px' : '8px', bg: k === S.i ? '#f2b632' : '#4a4d55', go: () => this.setState({ i: k }) })),
+      dots: SL.map((x,k) => ({ label: 'Slide ' + (k+1), on: k === S.i, w: k === S.i ? '28px' : '8px', bg: k === S.i ? '#f2b632' : '#5a5d66', go: () => this.setState({ i: k }) })),
       prev: () => this.setState({ i: (S.i + 4) % 5 }), next: () => this.setState({ i: (S.i + 1) % 5 }),
       pause: () => { if (!S.hover) this.setState({ hover: true }); }, resume: () => { if (S.hover) this.setState({ hover: false }); },
       go: e => { if (e && e.preventDefault) e.preventDefault(); location.href = 'kho-du-lieu.html'; },
@@ -294,7 +306,15 @@ class Component extends DCLogic {
       tabs: types.map(([id,icon]) => ({ name: label[id] || id, icon, on: S.tab === id, select: () => this.setState({ tab: id }) })),
       best,
       flow, flowName: COLLS[S.flow].name,
-      flowPrev: () => this.setState({ flow: (S.flow + n - 1) % n }), flowNext: () => this.setState({ flow: (S.flow + 1) % n }),
+      flowPrev: () => go(S.flow - 1), flowNext: () => go(S.flow + 1),
+      flowDots: COLLS.map((c,k) => ({ label: c.name, on: k === S.flow, w: k === S.flow ? '28px' : '8px', bg: k === S.flow ? '#f2b632' : '#5a5d66', go: () => go(k) })),
+      dStart: e => { if (e.button > 0) return; this.x0 = e.clientX; this.moved = false; this.fl = e.currentTarget; this.fl.classList.add('dragging'); },
+      dMove: e => { if (this.x0 == null) return; const dx = e.clientX - this.x0; if (Math.abs(dx) > 8) this.moved = true; this.fl.style.setProperty('--d', Math.max(-400, Math.min(400, dx))); },
+      dEnd: e => { if (this.x0 == null) return; const dx = e.clientX - this.x0; this.x0 = null; this.fl.classList.remove('dragging'); this.fl.style.setProperty('--d', 0);
+        const steps = Math.abs(dx) > 60 ? Math.max(1, Math.round(Math.abs(dx) / 250)) * (dx < 0 ? 1 : -1) : 0;
+        if (steps) go(S.flow + steps); setTimeout(() => { this.moved = false; }, 0); },
+      wheel: e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 15) return; e.preventDefault(); const t = Date.now(); if (t - (this.wt || 0) < 450) return; this.wt = t; go(S.flow + (e.deltaX > 0 ? 1 : -1)); },
+      key: e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(S.flow + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.flow - 1); } else if (e.key === 'Enter') location.href = 'bo-du-lieu.html?bo=' + COLLS[S.flow].id; },
       showcase: [
         ['sp-moc-khoa.jpg','Móc khóa Trống Đồng','Trống đồng thu nhỏ – bản in 3D','HST Store · Thương mại mở rộng'],
         ['sp-khuyen-tai.jpg','Khuyên tai Trống Đồng','Hoa văn mặt trời 14 cánh','HST Store · Thương mại mở rộng'],

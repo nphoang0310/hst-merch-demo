@@ -20,8 +20,15 @@ class Component extends DCLogic {
     const label = { '3D': 'Mô hình 3D', 'Vector': 'Đồ họa Vector' };
     const best = ASSETS.filter(a => S.tab === 'Tất cả' || a.type === S.tab).slice().sort((a,b) => b.dl - a.dl).slice(0, 6);
     const n = COLLS.length;
+    const go = k => this.setState({ flow: ((k % n) + n) % n });
     const flow = COLLS.map((c,k) => { let d = k - S.flow; if (d > n/2) d -= n; if (d < -n/2) d += n; const ad = Math.abs(d);
-      return { name: c.name, img: c.img, era: c.era.split(',')[0], count: ASSETS.filter(a => a.coll === c.id).length, x: d * 230, scale: ad === 0 ? 1.08 : ad === 1 ? .86 : .7, rot: d === 0 ? 0 : d < 0 ? 18 : -18, z: 10 - ad, op: ad > 2 ? 0 : 1 - ad * .12, select: () => this.setState({ flow: k }) }; });
+      return { name: c.name, img: c.img, era: c.era.split(',')[0], count: ASSETS.filter(a => a.coll === c.id).length, on: d === 0,
+        label: d === 0 ? 'Mở bộ ' + c.name : 'Lật tới bộ ' + c.name,
+        x: d * 250, tz: -ad * 120, rot: d === 0 ? 0 : d < 0 ? 38 : -38, z: 10 - ad, op: ad > 2 ? 0 : 1,
+        shade: ad === 0 ? 0 : .35 + ad * .12, sheenDir: d < 0 ? '270deg' : '90deg',
+        bd: d === 0 ? '#8a6a2a' : '#2a2d33',
+        sh: d === 0 ? '0 30px 60px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(242,182,50,.15)' : '0 20px 40px -20px rgba(0,0,0,.7)',
+        select: () => { if (this.moved) return; d === 0 ? (location.href = 'bo-du-lieu.html?bo=' + c.id) : go(k); } }; });
     const providers = new Set(ASSETS.map(a => a.provider));
     const B = '../assets/img/';
     return {
@@ -34,7 +41,15 @@ class Component extends DCLogic {
       tabs: types.map(([id,icon]) => ({ name: label[id] || id, icon, on: S.tab === id, select: () => this.setState({ tab: id }) })),
       best,
       flow, flowName: COLLS[S.flow].name,
-      flowPrev: () => this.setState({ flow: (S.flow + n - 1) % n }), flowNext: () => this.setState({ flow: (S.flow + 1) % n }),
+      flowPrev: () => go(S.flow - 1), flowNext: () => go(S.flow + 1),
+      flowDots: COLLS.map((c,k) => ({ label: c.name, on: k === S.flow, w: k === S.flow ? '28px' : '8px', bg: k === S.flow ? '#f2b632' : '#5a5d66', go: () => go(k) })),
+      dStart: e => { if (e.button > 0) return; this.x0 = e.clientX; this.moved = false; this.fl = e.currentTarget; this.fl.classList.add('dragging'); },
+      dMove: e => { if (this.x0 == null) return; const dx = e.clientX - this.x0; if (Math.abs(dx) > 8) this.moved = true; this.fl.style.setProperty('--d', Math.max(-400, Math.min(400, dx))); },
+      dEnd: e => { if (this.x0 == null) return; const dx = e.clientX - this.x0; this.x0 = null; this.fl.classList.remove('dragging'); this.fl.style.setProperty('--d', 0);
+        const steps = Math.abs(dx) > 60 ? Math.max(1, Math.round(Math.abs(dx) / 250)) * (dx < 0 ? 1 : -1) : 0;
+        if (steps) go(S.flow + steps); setTimeout(() => { this.moved = false; }, 0); },
+      wheel: e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 15) return; e.preventDefault(); const t = Date.now(); if (t - (this.wt || 0) < 450) return; this.wt = t; go(S.flow + (e.deltaX > 0 ? 1 : -1)); },
+      key: e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(S.flow + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.flow - 1); } else if (e.key === 'Enter') location.href = 'bo-du-lieu.html?bo=' + COLLS[S.flow].id; },
       showcase: [
         ['sp-moc-khoa.jpg','Móc khóa Trống Đồng','Trống đồng thu nhỏ – bản in 3D','HST Store · Thương mại mở rộng'],
         ['sp-khuyen-tai.jpg','Khuyên tai Trống Đồng','Hoa văn mặt trời 14 cánh','HST Store · Thương mại mở rộng'],
