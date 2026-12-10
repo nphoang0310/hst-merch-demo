@@ -1,6 +1,9 @@
 # Brochure HEXA
 
-Brochure 20 trang (bìa trước, 9 trang đôi, bìa sau) viết bằng HTML/CSS. Mở `index.html` trong trình duyệt là xem được.
+Hai phiên bản, viết bằng HTML/CSS, mở trong trình duyệt là xem được:
+
+- `trifold.html` → `HEXA_Brochure_TriFold.pdf`: tờ gấp 3, khổ A4 ngang, 2 mặt. Panel 97/100/100 mm (panel gập vào trong hẹp hơn 3mm). Đường gấp nét đứt chỉ hiện trên màn hình, không in ra.
+- `index.html` → `HEXA_Brochure_Spread.pdf`: bản 20 trang đầy đủ.
 
 ## Cấu trúc
 

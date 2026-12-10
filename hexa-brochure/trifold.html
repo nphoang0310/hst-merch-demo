@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEXA – Brochure gấp 3</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Khổ A4 ngang, gấp cuốn 3 panel: 97 / 100 / 100 mm (panel gập vào trong hẹp hơn 3mm) */
+:root{
+  --green:#173F3A; --green-deep:#0F2E2A; --gold:#A67C45; --gold-d:#7A5A2E; --gold-l:#D2AE78;
+  --ivory:#F5F0E6; --paper:#FBF8F2; --red:#8D352D; --indigo:#2F4B6E; --teal:#3E6B64;
+  --ink:#26332F; --soft:#56625D; --line:#DCCFB8;
+  --green-t:#DCE6E0; --gold-t:#EFE3CC; --red-t:#F2DDD6; --indigo-t:#DEE5EE;
+  --f:'Be Vietnam Pro',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:297mm 210mm;margin:0}
+html{background:#BDB6A8}
+body{font-family:var(--f);font-weight:400;font-size:9pt;line-height:1.5;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+b{font-weight:600}
+.sheet{width:297mm;height:210mm;margin:10mm auto;display:grid;overflow:hidden;position:relative;box-shadow:0 2mm 10mm rgba(0,0,0,.2);break-after:page}
+.sheet.out{grid-template-columns:97mm 100mm 100mm}
+.sheet.in{grid-template-columns:100mm 100mm 97mm}
+@media print{html{background:none}.sheet{margin:0;box-shadow:none}.fold{display:none}}
+.fold{position:absolute;top:0;bottom:0;border-left:.2mm dashed rgba(120,110,90,.45);z-index:9}
+.panel{position:relative;padding:11mm 9mm 9mm;height:210mm;overflow:hidden;background:var(--paper)}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Tiêu đề panel: nhãn nhỏ + tiêu đề + đường kẻ mảnh */
+.eyebrow{font-size:7.6pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.h{font-size:15pt;font-weight:600;line-height:1.2;color:var(--green);margin-top:1.5mm;text-wrap:balance}
+.rule{height:.5mm;background:var(--ac);width:16mm;margin:3mm 0 4mm}
+.sub{font-size:10pt;font-weight:600;color:var(--ink);margin:4.5mm 0 2mm;display:flex;align-items:center;gap:2mm}
+.sub::before{content:"";width:.8mm;height:3.6mm;background:var(--ac)}
+.lead{font-size:9.4pt;line-height:1.55}
+.note{font-size:7.4pt;color:var(--soft);line-height:1.4}
+
+/* ===== MẶT NGOÀI ===== */
+.cover{background:var(--green-deep);color:var(--ivory);padding:12mm 10mm}
+.cover .sun{position:absolute;width:150mm;height:150mm;left:-12mm;bottom:-72mm;border-radius:50%;overflow:hidden;
+  -webkit-mask-image:radial-gradient(circle,#000 54%,transparent 71%);mask-image:radial-gradient(circle,#000 54%,transparent 71%)}
+.cover .sun img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.9)}
+.cover .logo{width:34mm;display:block}
+.cover .eb{margin-top:12mm;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);font-weight:600}
+.cover h1{font-size:24pt;line-height:1.15;font-weight:600;color:#fff;margin-top:2.5mm}
+.cover h1 span{color:var(--gold-l)}
+.cover .tag{font-size:9.6pt;color:#E6DCC8;margin-top:4mm;max-width:76mm}
+.cover .dev{position:absolute;left:10mm;right:10mm;bottom:9mm;font-size:7.6pt;color:#E6DCC8;line-height:1.45;z-index:2;
+  background:rgba(15,46,42,.72);padding:2.5mm 3mm}
+.cover .dev b{color:#fff}
+
+.flap{--ac:var(--red)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:1mm}
+.fact{background:#fff;border-top:.8mm solid var(--red);padding:3mm 3mm 3.2mm}
+.fact .n{font-size:17pt;font-weight:700;color:var(--red);line-height:1}
+.fact p{font-size:7.8pt;line-height:1.4;margin-top:1.5mm}
+.gaps{list-style:none;display:grid;gap:2.2mm}
+.gaps li{display:grid;grid-template-columns:7mm 1fr;gap:2mm;align-items:start;font-size:8.6pt;line-height:1.4}
+.gaps .ic{width:7mm;height:7mm;border-radius:50%;background:var(--red-t);color:var(--red);display:grid;place-items:center;font-size:4mm}
+.flap .photo{position:absolute;left:0;right:0;bottom:0;height:40mm}
+.flap .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.flap .photo span{position:absolute;left:3mm;bottom:2.5mm;font-size:6.8pt;color:#fff;background:rgba(15,46,42,.75);padding:.8mm 2mm}
+
+.back{background:var(--green);color:var(--ivory);--ac:var(--gold-l)}
+.back .h{color:#fff}
+.back .lead{color:#E6DCC8}
+.who{list-style:none;display:grid;gap:3.2mm;margin-top:1mm}
+.who li{display:flex;gap:2.5mm;align-items:center;font-size:8.8pt;color:#F1EADD}
+.who .i{font-size:4.4mm;color:var(--gold-l)}
+.contact{position:absolute;left:9mm;right:9mm;bottom:9mm}
+.contact .row{display:grid;grid-template-columns:1fr 24mm;gap:4mm;align-items:end;border-top:.25mm solid rgba(210,174,120,.5);padding-top:4mm}
+.contact dl{display:grid;grid-template-columns:17mm 1fr;row-gap:1mm;font-size:8pt}
+.contact dt{color:var(--gold-l)}.contact dd{color:#F1EADD}
+.qr{width:24mm;height:24mm;border:.3mm dashed var(--gold-l);display:grid;place-items:center;text-align:center;font-size:7pt;color:#CFC5B1}
+.contact .lg{display:flex;align-items:center;gap:3mm;margin-bottom:4mm}
+.contact .lg img{width:15mm}
+.contact .lg p{font-size:7.6pt;color:#E6DCC8;line-height:1.4}
+.credit{font-size:6.6pt;color:#A9B5AE;line-height:1.4;margin-top:3mm}
+
+/* ===== MẶT TRONG ===== */
+.p2{--ac:var(--green)}
+.steps{position:relative;margin-top:1mm}
+.steps::before{content:"";position:absolute;left:4mm;top:3mm;bottom:3mm;border-left:.4mm dashed var(--line)}
+.phase{position:relative;display:grid;grid-template-columns:8mm 1fr;gap:3mm;margin-bottom:7mm}
+.phase .dot{width:8mm;height:7mm;background:var(--pc);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  color:#fff;font-size:7.6pt;font-weight:600;display:grid;place-items:center;margin-top:.3mm}
+.phase h4{font-size:9.6pt;font-weight:600;color:var(--pc)}
+.phase p{font-size:8.4pt;line-height:1.4;color:var(--ink)}
+.phase p span{color:var(--soft)}
+.ex{position:absolute;left:9mm;right:9mm;bottom:9mm;background:#fff;padding:3.5mm}
+.ex .t{font-size:8pt;font-weight:600;color:var(--gold-d);margin-bottom:2mm}
+.ex .row{display:grid;grid-template-columns:1fr 4mm 1fr 4mm 1fr;align-items:center;gap:1mm}
+.ex figure{text-align:center}
+.ex figure div{aspect-ratio:1;overflow:hidden;background:var(--ivory)}
+.ex img{width:100%;height:100%;object-fit:cover;display:block}
+.ex figcaption{font-size:7pt;line-height:1.3;margin-top:1.2mm;color:var(--soft)}
+.ex figcaption b{display:block;color:var(--ink);font-size:7.4pt}
+.ex .arr{color:var(--gold);font-size:4mm;text-align:center}
+
+.p3{--ac:var(--gold-d);background:#fff}
+.layers{list-style:none;margin-top:1mm}
+.layers li{display:grid;grid-template-columns:9mm 1fr;gap:3mm;padding:3mm 0;border-bottom:.25mm solid #EEE6D6}
+.layers li:first-child{border-top:.25mm solid #EEE6D6}
+.layers .no{font-size:13pt;font-weight:700;color:var(--lc);line-height:1}
+.layers b{display:block;font-size:9.4pt;color:var(--ink)}
+.layers span{font-size:8.2pt;color:var(--soft);line-height:1.4;display:block;margin-top:.6mm}
+.tag-card{margin-top:5mm;background:var(--green);color:var(--ivory);display:grid;grid-template-columns:26mm 1fr;gap:3.5mm;padding:3.5mm;align-items:center}
+.tag-card img.p{width:26mm;height:26mm;object-fit:cover;background:#fff;display:block}
+.tag-card b{font-size:10pt;color:#fff;display:block}
+.tag-card p{font-size:7.6pt;color:#E6DCC8;line-height:1.4;margin-top:1mm}
+.tag-card .q{display:flex;gap:2mm;align-items:center;margin-top:2mm;font-size:7.4pt;color:var(--gold-l)}
+.tag-card svg.qr{width:10mm;height:10mm;background:#fff;padding:.6mm}
+.p3 .note{margin-top:2mm}
+.arts{position:absolute;left:9mm;right:9mm;bottom:9mm}
+.arts .row{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}
+.arts figure{aspect-ratio:1;overflow:hidden;background:var(--gold-t)}
+.arts img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.arts p{font-size:7.2pt;color:var(--soft);margin-top:1.6mm;line-height:1.35}
+
+.p4{--ac:var(--indigo)}
+.shot{background:#1c1c1e;border-radius:1.4mm;padding:1.3mm 1.3mm 1.3mm;margin-bottom:1.6mm}
+.shot .bar{display:flex;gap:.9mm;padding:0 0 1.1mm .6mm}
+.shot .bar i{width:1.3mm;height:1.3mm;border-radius:50%;background:#555}
+.shot img{width:100%;display:block;border-radius:.4mm}
+.cap{font-size:8.2pt;line-height:1.4;margin-bottom:3.2mm}
+.cap b{color:var(--indigo)}
+.ben{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 3mm}
+.ben li{font-size:7.9pt;line-height:1.35;border-left:.8mm solid var(--bc);padding-left:2mm}
+.ben li b{display:block;color:var(--bc);font-size:8.4pt}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9 12 3l9 6M4 9h16M6 9v8M10 9v8M14 9v8M18 9v8M3 20h18M4 17h16"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 2 18 10l-6 12-6-12zM12 10v5"/><circle cx="12" cy="10" r="1.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-vase" viewBox="0 0 24 24"><path d="M9 3h6M10 3c0 3-4.5 5-4.5 10a6.5 6.5 0 0 0 13 0C18.5 8 14 6 14 3M6 14h12M7.5 17.5h9"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M17 20h4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 13H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-4 3 3 6-7M15 8h4v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="qr" viewBox="0 0 22 22"><g fill="#26332F"><path d="M0 0h7v7H0zM15 0h7v7h-7zM0 15h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM16 1h5v5h-5zM1 16h5v5H1z"/><path d="M2 2h3v3H2zM17 2h3v3h-3zM2 17h3v3H2zM9 1h2v2H9zM12 3h2v3h-2zM9 5h2v3H9zM8 9h3v2H8zM13 8h2v2h-2zM16 9h3v2h-3zM1 9h2v3H1zM4 10h3v2H4zM10 12h2v3h-2zM13 12h3v2h-3zM18 13h3v3h-3zM9 16h3v2H9zM13 16h2v5h-2zM16 18h2v3h-2zM19 18h2v2h-2zM9 19h3v2H9z"/></g></symbol>
+</defs></svg>
+
+<!-- ================= MẶT NGOÀI: panel gập trong | bìa sau | bìa trước ================= -->
+<section class="sheet out">
+  <i class="fold" style="left:97mm"></i><i class="fold" style="left:197mm"></i>
+
+  <!-- Panel gập vào trong: thấy đầu tiên khi mở bìa -->
+  <div class="panel flap">
+    <p class="eyebrow">Giới thiệu</p>
+    <h2 class="h">HEXA là gì?</h2>
+    <div class="rule"></div>
+    <p class="lead">HEXA là liên minh nối <b>bảo tàng, nhà thiết kế, làng nghề, doanh nghiệp và nhà phân phối</b>. Cùng nhau, các bên làm ra sản phẩm văn hóa có nguồn gốc rõ, được phép sử dụng và đúng tinh thần di sản.</p>
+
+    <p class="sub">Vì sao là lúc này</p>
+    <div class="facts">
+      <div class="fact"><div class="n">7%</div><p>GDP từ công nghiệp văn hóa vào năm 2030 (QĐ 2486/QĐ-TTg)</p></div>
+      <div class="fact"><div class="n">2025</div><p>Luật Di sản văn hóa 2024 có hiệu lực từ 01/7/2025</p></div>
+    </div>
+
+    <p class="sub">Khoảng trống cần nối</p>
+    <ul class="gaps">
+      <li><span class="ic"><svg class="i"><use href="#i-archive"/></svg></span>Hiện vật, tư liệu chưa đến tay người sáng tạo</li>
+      <li><span class="ic"><svg class="i"><use href="#i-link"/></svg></span>Các bên thiếu một nền tảng hợp tác chung</li>
+      <li><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span>Chưa rõ nguồn gốc và quyền sử dụng</li>
+      <li><span class="ic"><svg class="i"><use href="#i-vase"/></svg></span>Làng nghề thiếu thiết kế mới và kênh bán</li>
+    </ul>
+    <div class="photo"><img src="img/craft/bat-trang-xe-gom.jpg" alt="Làng gốm Bát Tràng"><span>Làng gốm Bát Tràng, Hà Nội</span></div>
+  </div>
+
+  <!-- Bìa sau -->
+  <div class="panel back">
+    <p class="eyebrow">Đồng hành</p>
+    <h2 class="h">Cùng HEXA đưa di sản vào đời sống</h2>
+    <div class="rule"></div>
+    <p class="lead">Chúng tôi chào đón các đối tác:</p>
+    <ul class="who" style="margin-top:3mm">
+      <li><svg class="i"><use href="#i-museum"/></svg>Bảo tàng, tổ chức văn hóa</li>
+      <li><svg class="i"><use href="#i-book"/></svg>Nhà nghiên cứu, chuyên gia</li>
+      <li><svg class="i"><use href="#i-pen"/></svg>Nghệ sĩ, nhà thiết kế</li>
+      <li><svg class="i"><use href="#i-vase"/></svg>Làng nghề, cơ sở sản xuất</li>
+      <li><svg class="i"><use href="#i-grow"/></svg>Doanh nghiệp, nhà đầu tư</li>
+      <li><svg class="i"><use href="#i-bag"/></svg>Nhà phân phối, bán lẻ, du lịch</li>
+      <li><svg class="i"><use href="#i-cpu"/></svg>Đơn vị công nghệ, giáo dục</li>
+    </ul>
+    <div class="contact">
+      <div class="lg"><img src="img/logo-mark-ivory.png" alt="Logo HEXA"><p><b style="color:#fff">HEXA – Heritage Exchange Alliance</b><br>Đơn vị phát triển: Tổng công ty Truyền thông đa phương tiện (VTC)</p></div>
+      <div class="row">
+        <dl><dt>Website</dt><dd>[website]</dd><dt>Email</dt><dd>[email]</dd><dt>Điện thoại</dt><dd>[số điện thoại]</dd><dt>Địa chỉ</dt><dd>[địa chỉ]</dd></dl>
+        <div class="qr">Mã QR</div>
+      </div>
+      <p class="credit">Ảnh: hiện vật, tư liệu Bảo tàng Lịch sử Quốc gia; Bát Tràng, Steven C. Price (CC BY-SA 4.0), Wikimedia Commons. Sản phẩm và giao diện là thiết kế minh họa, bản demo.</p>
+    </div>
+  </div>
+
+  <!-- Bìa trước -->
+  <div class="panel cover">
+    <div class="sun"><img src="img/art/mat-trong.jpg" alt=""></div>
+    <img class="logo" src="img/logo-full-ivory.png" alt="Logo HEXA">
+    <p class="eb">Heritage Exchange Alliance</p>
+    <h1>Kết nối di sản,<br><span>kiến tạo giá trị</span></h1>
+    <p class="tag">Hệ sinh thái đưa di sản văn hóa Việt Nam vào sản phẩm và đời sống hôm nay.</p>
+    <p class="dev"><b>Đơn vị phát triển:</b> Tổng công ty Truyền thông đa phương tiện (VTC)<br><b>Đối tác chuyên môn:</b> Bảo tàng Lịch sử Quốc gia</p>
+  </div>
+</section>
+
+<!-- ================= MẶT TRONG: 3 panel liền ================= -->
+<section class="sheet in">
+  <i class="fold" style="left:100mm"></i><i class="fold" style="left:200mm"></i>
+
+  <!-- Panel 2: cách vận hành -->
+  <div class="panel p2">
+    <p class="eyebrow">Cách vận hành</p>
+    <h2 class="h">Từ hiện vật đến sản phẩm</h2>
+    <div class="rule"></div>
+    <div class="steps">
+      <div class="phase" style="--pc:var(--green)"><span class="dot">01</span><div><h4>Nguồn gốc</h4><p>Nghiên cứu hiện vật, tư liệu. <span>Làm rõ quyền và ký thỏa thuận sử dụng.</span></p></div></div>
+      <div class="phase" style="--pc:var(--gold-d)"><span class="dot" style="background:var(--gold)">02</span><div><h4>Sáng tạo</h4><p>Nhà thiết kế làm việc với tư liệu gốc. <span>Chuyên gia góp ý độ chính xác văn hóa.</span></p></div></div>
+      <div class="phase" style="--pc:var(--indigo)"><span class="dot">03</span><div><h4>Sản xuất</h4><p>Làng nghề, nhà sản xuất hoàn thiện. <span>Lập hồ sơ nguồn gốc, gắn mã QR.</span></p></div></div>
+      <div class="phase" style="--pc:var(--red)"><span class="dot">04</span><div><h4>Thị trường</h4><p>Bán qua bảo tàng, điểm du lịch, sàn trực tuyến. <span>Người mua quét mã, xem câu chuyện.</span></p></div></div>
+    </div>
+    <div class="ex">
+      <p class="t">Ví dụ minh họa: hoa văn chim Lạc</p>
+      <div class="row">
+        <figure><div><img src="img/art/chim-muong.jpg" alt="Chim Lạc trên mặt trống đồng"></div><figcaption><b>Hiện vật</b>Mặt trống đồng</figcaption></figure>
+        <span class="arr">→</span>
+        <figure><div><img src="img/art/hoa-van-trong.jpg" alt="Bản vẽ hoa văn" style="object-position:30% 50%"></div><figcaption><b>Số hóa</b>Bản vẽ hoa văn</figcaption></figure>
+        <span class="arr">→</span>
+        <figure><div><img src="img/prod/sp-tui-vai.jpg" alt="Túi vải chim Lạc"></div><figcaption><b>Sản phẩm</b>Túi vải</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 3: minh bạch -->
+  <div class="panel p3">
+    <p class="eyebrow">Minh bạch</p>
+    <h2 class="h">Bốn lớp thông tin trên mỗi sản phẩm</h2>
+    <div class="rule"></div>
+    <ol class="layers">
+      <li style="--lc:var(--green)"><span class="no">01</span><p><b>Nguồn gốc di sản</b><span>Hoa văn lấy từ hiện vật nào, đang lưu giữ ở đâu.</span></p></li>
+      <li style="--lc:var(--indigo)"><span class="no">02</span><p><b>Quyền sử dụng</b><span>Ai cho phép, phạm vi khai thác đến đâu.</span></p></li>
+      <li style="--lc:var(--gold)"><span class="no">03</span><p><b>Độ chính xác văn hóa</b><span>Chuyên gia nào đã góp ý về ý nghĩa, cách dùng.</span></p></li>
+      <li style="--lc:var(--red)"><span class="no">04</span><p><b>Nguồn gốc sản phẩm</b><span>Ai thiết kế, ai làm ra, bán ở đâu.</span></p></li>
+    </ol>
+    <div class="tag-card">
+      <img class="p" src="img/prod/sp-tui-vai.jpg" alt="Túi vải chim Lạc">
+      <div><b>Túi vải Chim Lạc <span style="display:block;font-weight:400;font-size:7.2pt;color:#CFC5B1">Mẫu minh họa</span></b>
+        <p>Hoa văn vành thứ 10, trống đồng Ngọc Lũ (Bảo vật quốc gia). Biểu tượng của sinh sôi, no đủ.</p>
+        <div class="q"><svg class="qr"><use href="#qr"/></svg>Quét mã để xem đủ 4 lớp</div></div>
+    </div>
+    <div class="arts">
+      <p class="sub" style="margin-top:0">Từ kho bảo vật Đông Sơn</p>
+      <div class="row">
+        <figure><img src="img/art/den-nguoi-quy-crop.jpg" alt="Cây đèn hình người quỳ"></figure>
+        <figure><img src="img/art/tuong-thoi-khen.jpg" alt="Tượng người cõng nhau thổi khèn"></figure>
+        <figure><img src="img/art/qua-nhac.jpg" alt="Quả nhạc đồng"></figure>
+      </div>
+      <p>Cây đèn hình người quỳ, tượng người cõng nhau thổi khèn (Bảo vật quốc gia), quả nhạc đồng. Bảo tàng Lịch sử Quốc gia.</p>
+    </div>
+  </div>
+
+  <!-- Panel 4: nền tảng số + lợi ích -->
+  <div class="panel p4">
+    <p class="eyebrow">Nền tảng số</p>
+    <h2 class="h">Hai nền tảng đã có bản demo</h2>
+    <div class="rule"></div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/web/hub-home.jpg" alt="Giao diện IP Hub"></div>
+    <p class="cap"><b>IP Hub</b> · kho mô hình 3D, vector, ảnh số hóa từ hiện vật, kèm quyền sử dụng rõ ràng.</p>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/web/store-home.jpg" alt="Giao diện cửa hàng"></div>
+    <p class="cap"><b>Cửa hàng</b> · sản phẩm theo hiện vật gốc, có câu chuyện và mã tra cứu.</p>
+    <p class="sub" style="margin-top:1mm">Mỗi bên nhận được gì</p>
+    <ul class="ben">
+      <li style="--bc:var(--green)"><b>Bảo tàng</b>Thêm kênh đưa di sản đến công chúng</li>
+      <li style="--bc:var(--gold-d)"><b>Nhà thiết kế</b>Tư liệu gốc, có đầu ra</li>
+      <li style="--bc:var(--red)"><b>Làng nghề</b>Mẫu mã mới, thị trường rộng hơn</li>
+      <li style="--bc:var(--indigo)"><b>Doanh nghiệp</b>Sản phẩm khác biệt, có câu chuyện</li>
+      <li style="--bc:var(--teal)"><b>Nhà phân phối</b>Hàng rõ nguồn gốc</li>
+      <li style="--bc:var(--gold-d)"><b>Người mua</b>Biết thật, hiểu ý nghĩa</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
