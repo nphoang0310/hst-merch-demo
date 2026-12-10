@@ -5,6 +5,27 @@ Hai phiên bản, viết bằng HTML/CSS, mở trong trình duyệt là xem đư
 - `trifold.html` → `HEXA_Brochure_TriFold.pdf`: tờ gấp 3, khổ A4 ngang, 2 mặt. Panel 97/100/100 mm (panel gập vào trong hẹp hơn 3mm). Đường gấp nét đứt chỉ hiện trên màn hình, không in ra.
 - `index.html` → `HEXA_Brochure_Spread.pdf`: bản 20 trang đầy đủ.
 
+## Xem nhanh
+
+### Bản gấp 3
+
+![Mặt ngoài](preview/trifold-1-mat-ngoai.jpg)
+![Mặt trong](preview/trifold-2-mat-trong.jpg)
+
+### Bản 20 trang
+
+![Trang 1](preview/spread-01.jpg)
+![Trang 2](preview/spread-02.jpg)
+![Trang 3](preview/spread-03.jpg)
+![Trang 4](preview/spread-04.jpg)
+![Trang 5](preview/spread-05.jpg)
+![Trang 6](preview/spread-06.jpg)
+![Trang 7](preview/spread-07.jpg)
+![Trang 8](preview/spread-08.jpg)
+![Trang 9](preview/spread-09.jpg)
+![Trang 10](preview/spread-10.jpg)
+![Trang 11](preview/spread-11.jpg)
+
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
