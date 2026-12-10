@@ -2,6 +2,8 @@
 
 Bản demo giao diện website bán hàng HST, dựng theo tài liệu **"Đặc tả trường thông tin website bán hàng – v0.3"** (mục 1.1, 1.2, 1.3), dùng hình ảnh và ngôn ngữ thiết kế từ Figma *VTC MERCH – Giới thiệu sản phẩm v2*. Logo "Heritage Innovation Alliance" là logo giả định.
 
+> **Nghiên cứu:** mẫu sales kit cho nhóm khách designer của HIA, xem [`reports/`](reports/README.md).
+
 > **Mới:** demo **HIA | IP HUB** (kho dữ liệu IP di sản văn hóa) ở thư mục [`ip-hub/`](ip-hub/), xem [README riêng](ip-hub/README.md) hoặc online tại https://nphoang0310.github.io/hst-merch-demo/ip-hub/
 
 ![IP Hub – Trang chủ](docs/screenshots/ip-hub/index.jpg)
