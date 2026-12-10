@@ -6,486 +6,584 @@
 <title>HEXA – Heritage Exchange Alliance | Brochure</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  /* Bảng màu theo tài liệu Định hướng màu sắc thương hiệu HEXA (PA01) */
-  :root{
-    --green:#173F3A;      /* Deep Heritage Green – màu chủ đạo */
-    --gold:#A67C45;       /* Antique Gold – màu nhấn */
-    --ivory:#F5F0E6;      /* Warm Ivory – màu nền */
-    --red:#8D352D;        /* Heritage Red – nhấn phụ, dùng tiết chế */
-    --ink:#26332F;        /* Charcoal Green – màu chữ */
-    --ink-soft:#4E5C57;
-    --line:#D9CDB6;
-    --green-2:#1F4B45;
-    --serif:'Cormorant', 'Times New Roman', serif;
-    --sans:'Be Vietnam Pro', 'Inter', Arial, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  @page{size:A4;margin:0}
-  html{background:#CFC8BA}
-  body{font-family:var(--sans);color:var(--ink);font-size:9.6pt;line-height:1.6;font-weight:300;
-       -webkit-print-color-adjust:exact;print-color-adjust:exact}
-  strong,b{font-weight:500}
+:root{
+  /* Màu thương hiệu PA01 */
+  --green:#173F3A; --gold:#A67C45; --ivory:#F5F0E6; --red:#8D352D; --ink:#26332F;
+  /* Mở rộng: chàm (gợi nghề nhuộm chàm) và các sắc nhạt để phân chương */
+  --indigo:#2F4B6E;
+  --green-t:#DCE6E0; --gold-t:#EFE3CC; --red-t:#F2DDD6; --indigo-t:#DEE5EE;
+  --gold-d:#7A5A2E; --ink-soft:#56625D; --line:#DCCFB8;
+  --serif:'Cormorant','Times New Roman',serif; --sans:'Be Vietnam Pro','Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@page single{size:210mm 297mm;margin:0}
+@page spread{size:420mm 297mm;margin:0}
+html{background:#BDB6A8}
+body{font-family:var(--sans);font-weight:300;font-size:9.4pt;line-height:1.55;color:var(--ink);
+     -webkit-print-color-adjust:exact;print-color-adjust:exact}
+b,strong{font-weight:500}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.05;color:var(--green);
+     font-variant-numeric:lining-nums;text-wrap:balance}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
-  .page{width:210mm;height:297mm;margin:10mm auto;background:var(--ivory);position:relative;overflow:hidden;
-        padding:22mm 20mm 20mm;box-shadow:0 2mm 8mm rgba(23,63,58,.18);page-break-after:always;break-after:page}
-  .page:last-child{page-break-after:auto;break-after:auto}
-  @media print{html{background:none}.page{margin:0;box-shadow:none}}
+.single,.spread{position:relative;overflow:hidden;background:var(--ivory);margin:12mm auto;
+     box-shadow:0 2mm 10mm rgba(0,0,0,.18);break-after:page}
+.single{page:single;width:210mm;height:297mm}
+.spread{page:spread;width:420mm;height:297mm;display:grid;grid-template-columns:210mm 210mm}
+.spread::after{content:"";position:absolute;left:210mm;top:0;bottom:0;width:6mm;margin-left:-3mm;
+     background:linear-gradient(90deg,transparent,rgba(38,51,47,.07),transparent);pointer-events:none}
+@media print{html{background:none}.single,.spread{margin:0;box-shadow:none}.spread::after{display:none}}
+.pg{position:relative;padding:24mm 18mm 20mm;height:297mm}
+.pg.L{padding-left:20mm}.pg.R{padding-right:24mm}
 
-  .folio{position:absolute;left:20mm;right:20mm;bottom:11mm;display:flex;justify-content:space-between;
-         font-size:7pt;color:var(--ink-soft);letter-spacing:.02em}
-  .folio::before{content:"";position:absolute;left:0;right:0;top:-3mm;border-top:.25mm solid var(--line)}
+/* Đầu trang chạy và số trang: luôn cho biết đang ở chương nào */
+.run{position:absolute;top:10mm;left:20mm;right:24mm;display:flex;justify-content:space-between;align-items:center;
+     font-size:7.6pt;color:var(--ink-soft)}
+.run .ch{color:var(--cd);font-weight:500}
+.pg.R .run{left:18mm}
+.run img{height:7mm}
+.folio{position:absolute;bottom:10mm;font-size:7.4pt;color:var(--ink-soft)}
+.pg.L .folio{left:20mm}.pg.R .folio{right:24mm}
 
-  h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--green);line-height:1.08;font-variant-numeric:lining-nums;text-wrap:balance}
-  h2{font-size:31pt;letter-spacing:-.005em;max-width:150mm}
-  h3{font-size:15pt;margin-bottom:2mm}
-  .kicker{font-family:var(--serif);font-style:italic;font-weight:500;font-size:13pt;color:var(--gold);margin-bottom:3mm}
-  .lead{font-size:11pt;line-height:1.6;color:var(--ink);max-width:150mm;margin-top:7mm}
-  p+p{margin-top:2.6mm}
-  .rule{width:24mm;border-top:.5mm solid var(--gold);margin:7mm 0}
+/* Tab chương ở mép phải: như mục lục cắt cạnh */
+.tab{position:absolute;right:0;width:9mm;height:34mm;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;
+     font-family:var(--serif);font-weight:700;font-size:15pt}
+.tab span{transform:rotate(90deg);white-space:nowrap}
+[data-ch="1"] .tab{top:40mm}[data-ch="2"] .tab{top:78mm}[data-ch="3"] .tab{top:116mm}[data-ch="4"] .tab{top:154mm}
 
-  /* Lưới hai cột lệch: cột hẹp cho nhãn, cột rộng cho nội dung */
-  .split{display:grid;grid-template-columns:44mm 1fr;column-gap:10mm}
-  .split + .split{margin-top:7mm}
-  .side{font-family:var(--serif);font-size:14pt;font-weight:600;color:var(--green);line-height:1.2;padding-top:.6mm}
+.ch1{--c:var(--green);--cd:var(--green);--t:var(--green-t)}
+.ch2{--c:var(--red);--cd:var(--red);--t:var(--red-t)}
+.ch3{--c:var(--gold);--cd:var(--gold-d);--t:var(--gold-t)}
+.ch4{--c:var(--indigo);--cd:var(--indigo);--t:var(--indigo-t)}
 
-  ul.plain{list-style:none}
-  ul.plain li{position:relative;padding-left:5mm}
-  ul.plain li+li{margin-top:1.6mm}
-  ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:2mm;height:2mm;
-       clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--gold)}
+.chno{font-family:var(--serif);font-weight:700;font-size:64pt;line-height:.8;color:var(--c);font-variant-numeric:lining-nums}
+.title{font-size:34pt;margin-top:4mm;max-width:150mm}
+.title.sm{font-size:26pt}
+.intro{font-size:11pt;line-height:1.55;margin-top:5mm;max-width:140mm}
 
-  /* ---------- Bìa ---------- */
-  .cover{background:var(--green);color:var(--ivory);padding:20mm}
-  .cover .lattice{position:absolute;inset:0}
-  .cover .top{position:relative;font-size:8.5pt;letter-spacing:.04em;color:#D8CFBD}
-  .cover .mark{position:absolute;left:20mm;bottom:78mm}
-  .cover .mark h1{font-variant-numeric:normal;font-size:96pt;color:var(--ivory);font-weight:700;letter-spacing:.04em;line-height:.9}
-  .cover .mark .full{font-family:var(--serif);font-size:17pt;font-weight:500;color:#E6DCC8;margin-top:4mm;letter-spacing:.02em}
-  .cover .mark .tag{font-family:var(--serif);font-style:italic;font-size:26pt;font-weight:500;color:#C9A36E;margin-top:12mm}
-  .cover .base{position:absolute;left:20mm;right:20mm;bottom:20mm;display:flex;justify-content:space-between;align-items:flex-end;
-               border-top:.3mm solid rgba(201,163,110,.55);padding-top:5mm;font-size:9pt;color:#E6DCC8}
-  .cover .base p{max-width:95mm}
-  .cover .base .dev{text-align:right;font-size:8pt;color:#CFC5B1;max-width:60mm}
+/* Hộp ý chính */
+.key{background:var(--t);border-left:1.4mm solid var(--c);padding:4.5mm 6mm;margin-top:7mm;max-width:150mm}
+.key .k{font-family:var(--serif);font-style:italic;font-weight:600;font-size:11pt;color:var(--cd);display:block;margin-bottom:1mm}
+.key p{font-size:10pt;font-weight:400;line-height:1.5}
 
-  /* ---------- Giới thiệu ---------- */
-  .found{margin-top:11mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
-  .found article{background:#fff;border-top:1mm solid var(--green);padding:6mm 6mm 6.5mm}
-  .found article h3{font-size:14pt}
-  .found .who{font-size:8pt;color:var(--ink-soft);margin-bottom:3mm}
-  .pull{margin-top:12mm;font-family:var(--serif);font-style:italic;font-size:19pt;font-weight:500;line-height:1.3;
-        color:var(--green);max-width:150mm;padding-left:7mm;border-left:.6mm solid var(--gold)}
+h3{font-size:16pt}
+.label{font-family:var(--serif);font-style:italic;font-weight:500;font-size:12pt;color:var(--cd)}
+.muted{color:var(--ink-soft)}
 
-  /* ---------- Vì sao ---------- */
-  .policy{margin-top:9mm;background:var(--green);color:var(--ivory);padding:7mm 8mm;display:grid;grid-template-columns:38mm 1fr;gap:8mm}
-  .policy .side{color:var(--ivory)}
-  .policy .side::after{content:"";display:block;width:12mm;border-top:.6mm solid #C9A36E;margin-top:3mm}
-  .policy dl{display:grid;gap:4mm}
-  .policy dt{font-weight:500;color:#fff}
-  .policy dd{color:#DCD3C2;font-size:9pt}
-  .gaps{margin-top:9mm;display:grid;grid-template-columns:1fr 1fr;border-top:.3mm solid var(--line)}
-  .gaps div{padding:5mm 6mm 5mm 0;border-bottom:.3mm solid var(--line)}
-  .gaps div:nth-child(even){padding-left:6mm;padding-right:0;border-left:.3mm solid var(--line)}
-  .gaps h3{font-size:13.5pt}
-  .answer{margin-top:8mm;display:grid;grid-template-columns:44mm 1fr;column-gap:10mm;align-items:start}
-  .answer .side{color:var(--red)}
+/* ========== Bìa ========== */
+.cover{background:var(--green);color:var(--ivory)}
+.cover .lat,.back .lat{position:absolute;inset:0}
+.cover .logo{position:absolute;left:50%;top:40mm;width:92mm;transform:translateX(-50%)}
+.cover .name{position:absolute;left:0;right:0;top:172mm;text-align:center;font-family:var(--serif);font-size:19pt;font-weight:500;color:#E6DCC8;letter-spacing:.03em}
+.cover .tag{position:absolute;left:0;right:0;top:186mm;text-align:center;font-family:var(--serif);font-style:italic;font-size:25pt;color:#D2AE78}
+.cover .base{position:absolute;left:20mm;right:20mm;bottom:24mm;text-align:center;font-size:9.4pt;color:#E6DCC8}
+.cover .base .dev{margin-top:3mm;font-size:8pt;color:#C9BFAA}
+.stripes{position:absolute;left:0;right:0;bottom:0;height:7mm;display:grid;grid-template-columns:repeat(4,1fr)}
+.stripes i:nth-child(1){background:var(--green-t)}.stripes i:nth-child(2){background:var(--red)}
+.stripes i:nth-child(3){background:var(--gold)}.stripes i:nth-child(4){background:var(--indigo)}
 
-  /* ---------- Tầm nhìn ---------- */
-  .vision{margin-top:10mm;font-family:var(--serif);font-size:22pt;font-weight:500;line-height:1.28;color:var(--green);max-width:160mm}
-  .mission{display:grid;grid-template-columns:1fr 1fr;gap:5mm 10mm}
-  .mission li{list-style:none;border-top:.3mm solid var(--gold);padding-top:3mm}
-  .philo{margin-top:12mm;background:var(--green);color:var(--ivory);padding:10mm 11mm;position:relative;overflow:hidden}
-  .philo .q{font-family:var(--serif);font-size:20pt;font-weight:500;line-height:1.3;max-width:122mm;position:relative}
-  .philo p.n{margin-top:5mm;color:#DCD3C2;max-width:122mm;position:relative}
-  .philo svg{position:absolute;right:-34mm;top:-12mm;opacity:.45}
+/* ========== Mục lục ========== */
+.toc-l{background:var(--gold-t)}
+.toc-l .logo{width:62mm;margin-top:14mm}
+.toc-l blockquote{font-family:var(--serif);font-size:23pt;font-weight:500;line-height:1.25;color:var(--green);margin-top:16mm;max-width:140mm}
+.toc-l .how{position:absolute;left:20mm;right:18mm;bottom:26mm;display:grid;grid-template-columns:30mm 1fr;gap:6mm;align-items:center}
+.toc-l .how p{font-size:9.4pt}
+.tabdemo{display:grid;gap:1.5mm}
+.tabdemo i{height:6mm;display:block}
+.toc h2{font-size:40pt}
+.toc ol{list-style:none;margin-top:10mm}
+.toc li{display:grid;grid-template-columns:22mm 1fr;gap:6mm;padding:6mm 0;border-top:.3mm solid var(--line)}
+.toc .hx{width:20mm;height:17.3mm;background:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+     display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:18pt}
+.toc h3{font-size:19pt;color:var(--cd)}
+.toc .sub{margin-top:2mm;display:grid;gap:.8mm}
+.toc .sub div{display:flex;justify-content:space-between;gap:4mm;font-size:9.4pt}
+.toc .sub div span:last-child{color:var(--cd);font-weight:500;font-variant-numeric:tabular-nums}
 
-  /* ---------- Hệ sinh thái ---------- */
-  .eco{display:grid;grid-template-columns:96mm 1fr;gap:8mm;margin-top:7mm;align-items:start}
-  .eco svg{width:96mm;height:auto;display:block}
-  .groups{display:grid;gap:2.6mm}
-  .groups div{border-top:.3mm solid var(--line);padding-top:2.2mm}
-  .groups b{display:block;color:var(--green);font-weight:600;font-size:9.4pt}
-  .groups span{font-size:8.6pt;color:var(--ink-soft);line-height:1.5;display:block}
-  .groups .outer b{color:var(--red)}
-  .role{margin-top:8mm;display:grid;grid-template-columns:44mm 1fr;column-gap:10mm;background:#fff;padding:6mm}
+/* ========== Chương 1 ========== */
+.flow{margin-top:16mm;width:100%}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:6mm}
+.card{background:#fff;padding:7mm 6.5mm;border-top:1.2mm solid var(--c)}
+.card .ic{font-size:9mm;color:var(--c)}
+.card h4{font-size:14pt;margin:2mm 0 1mm}
+.card p{font-size:9.4pt}
+.vision{margin-top:9mm;display:grid;grid-template-columns:14mm 1fr;gap:4mm;align-items:start}
+.vision .ic{font-size:11mm;color:var(--gold)}
+.vision p{font-family:var(--serif);font-size:19.5pt;font-weight:500;line-height:1.25;color:var(--green)}
+.mission{margin-top:8mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.mission div{display:grid;grid-template-columns:12mm 1fr;gap:3.5mm;align-items:center;padding:7mm 5mm;background:var(--t)}
+.mission .ic{font-size:8mm;color:var(--cd)}
+.mission p{font-size:10.2pt;font-weight:400;line-height:1.4}
+.mission div:nth-child(2){background:var(--gold-t)}.mission div:nth-child(2) .ic{color:var(--gold-d)}
+.mission div:nth-child(3){background:var(--red-t)}.mission div:nth-child(3) .ic{color:var(--red)}
+.mission div:nth-child(4){background:var(--indigo-t)}.mission div:nth-child(4) .ic{color:var(--indigo)}
 
-  /* ---------- Giá trị đối tác ---------- */
-  .partners{margin-top:9mm;display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}
-  .partners article{padding:5mm 0 5.5mm;border-top:.3mm solid var(--line)}
-  .partners article:nth-child(-n+2){border-top:.6mm solid var(--green)}
-  .partners h3{font-size:14pt;margin-bottom:2.4mm}
-  .partners li{font-size:9pt}
+/* ========== Chương 2 ========== */
+.timeline{margin-top:12mm;width:100%}
+.gdp{margin-top:6mm;display:grid;grid-template-columns:44mm 1fr;gap:6mm;align-items:center;background:#fff;padding:5mm 6mm}
+.gdp p{font-size:9.4pt}
+.gdp .src{font-size:7.4pt;color:var(--ink-soft);margin-top:1.5mm}
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:7mm}
+.gap{padding:10mm 7mm 9mm;background:#fff;position:relative}
+.gap .ic{font-size:15mm;color:var(--red)}
+.gap h4{font-size:17pt;margin:4mm 0 2mm;color:var(--ink)}
+.gap p{font-size:9.8pt}
+.gap:nth-child(2) .ic{color:var(--gold-d)}.gap:nth-child(3) .ic{color:var(--indigo)}.gap:nth-child(4) .ic{color:var(--green)}
+.bridge{width:100%;margin-top:14mm}
 
-  /* ---------- Hành trình ---------- */
-  .steps{margin-top:9mm;list-style:none;position:relative}
-  .steps::before{content:"";position:absolute;left:6.5mm;top:5mm;bottom:5mm;border-left:.4mm solid var(--gold)}
-  .steps li{display:grid;grid-template-columns:13mm 62mm 1fr;column-gap:5mm;align-items:start;padding:3.1mm 0;position:relative}
-  .steps li+li{border-top:.25mm solid var(--line)}
-  .steps .n{font-variant-numeric:lining-nums;width:13mm;height:11.3mm;display:grid;place-items:center;background:var(--green);color:var(--ivory);
-            font-family:var(--serif);font-weight:700;font-size:13pt;position:relative;z-index:1;
-            clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-  .steps li:last-child .n{background:var(--red)}
-  .steps h3{font-size:13.5pt;margin:0;padding-top:1.6mm}
-  .steps p{font-size:9pt;padding-top:1.4mm}
-  .steps .new{display:inline-block;margin-left:1.5mm;font-family:var(--sans);font-size:6.8pt;font-weight:500;color:var(--gold);vertical-align:middle}
+/* ========== Chương 3 ========== */
+.eco{width:172mm;margin:4mm 0 0 -2mm;display:block}
+.groups{margin-top:8mm;display:grid;gap:0}
+.groups div{display:grid;grid-template-columns:10mm 1fr;gap:3.5mm;padding:5mm 0;border-top:.3mm solid var(--line);align-items:start}
+.groups i{width:7mm;height:6mm;display:block;margin-top:.8mm;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.groups b{display:block;font-weight:600;color:var(--ink);font-size:10.6pt}
+.groups span{font-size:9.4pt;color:var(--ink-soft)}
 
-  /* ---------- Xác thực ---------- */
-  .layers{margin-top:10mm;display:grid;gap:0}
-  .layers article{display:grid;grid-template-columns:26mm 58mm 1fr;column-gap:7mm;align-items:center;padding:6mm 7mm;color:var(--ivory)}
-  .layers article:nth-child(1){background:#173F3A}
-  .layers article:nth-child(2){background:#1F4B45;margin:0 3mm}
-  .layers article:nth-child(3){background:#2A5952;margin:0 6mm}
-  .layers article:nth-child(4){background:#356760;margin:0 9mm}
-  .layers .lv{font-family:var(--serif);font-size:11pt;font-style:italic;color:#D8B987}
-  .layers h3{color:var(--ivory);font-size:15pt;margin:0}
-  .layers p{font-size:9pt;color:#E3DACA}
+.journey{position:absolute;left:0;top:0;width:420mm;height:297mm;pointer-events:none}
+.phases{position:absolute;left:20mm;right:24mm;bottom:22mm;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.phases div{border-top:1.4mm solid var(--pc);padding-top:2.4mm}
+.phases b{display:block;font-family:var(--serif);font-size:13pt;font-weight:600;color:var(--pc)}
+.phases span{font-size:8.6pt}
 
-  /* ---------- Tác động ---------- */
-  .impact{margin-top:10mm;display:grid;grid-template-columns:repeat(3,1fr);gap:7mm}
-  .impact article{border-top:.6mm solid var(--green);padding-top:4mm}
-  .impact h3{font-size:17pt;margin-bottom:3mm}
-  .impact li{font-size:9pt}
-  .closing{position:absolute;left:20mm;right:20mm;bottom:28mm;background:var(--green);color:var(--ivory);padding:11mm 12mm;overflow:hidden}
-  .closing p{font-family:var(--serif);font-size:23pt;font-weight:500;line-height:1.25;max-width:128mm;position:relative}
-  .closing svg{position:absolute;right:-30mm;bottom:-22mm;opacity:.45}
+.layers{width:172mm;display:block;margin:14mm auto 0}
+.passport{background:#fff;margin-top:8mm;box-shadow:0 1mm 4mm rgba(38,51,47,.12)}
+.passport .hd{background:var(--green);color:var(--ivory);padding:7mm 7mm;display:flex;justify-content:space-between;align-items:center}
+.passport .hd b{font-family:var(--serif);font-size:15pt;font-weight:600}
+.passport .hd span{font-size:7.6pt;color:#CFC5B1}
+.passport .row{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:6.5mm 7mm;border-top:.3mm solid #EEE6D6;align-items:start}
+.passport .row .n{width:10mm;height:8.7mm;display:grid;place-items:center;color:#fff;font-family:var(--sans);font-weight:600;font-size:10pt;
+     clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.passport .row b{display:block;font-size:10.8pt;font-weight:600}
+.passport .row span{font-size:9.4pt;color:var(--ink-soft)}
+.passport .ft{display:grid;grid-template-columns:1fr 22mm;gap:5mm;padding:4mm 6mm 5mm;border-top:.3mm solid #EEE6D6;align-items:center}
+.passport .ft p{font-size:8pt;color:var(--ink-soft)}
+.qrph{width:22mm;height:22mm}
 
-  /* ---------- Bìa sau ---------- */
-  .back{background:var(--green);color:var(--ivory)}
-  .back h2{color:var(--ivory)}
-  .back .kicker{color:#C9A36E}
-  .back .lead{color:#E6DCC8}
-  .back .lattice{position:absolute;inset:0}
-  .back .seek{position:relative;margin-top:10mm;display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;max-width:150mm}
-  .back .seek li{list-style:none;padding:2.4mm 0;border-top:.3mm solid rgba(201,163,110,.45);color:#F1EADD}
-  .back .contact{z-index:1;position:absolute;left:20mm;right:20mm;bottom:20mm;display:grid;grid-template-columns:1fr 34mm;gap:10mm;align-items:end}
-  .back .contact .sig{font-family:var(--serif);font-size:21pt;font-weight:500;line-height:1.25;color:#fff;margin-bottom:6mm}
-  .back .contact dl{display:grid;grid-template-columns:22mm 1fr;row-gap:1.6mm;font-size:9pt}
-  .back .contact dt{color:#C9A36E}
-  .back .contact dd{color:#F1EADD}
-  .back .contact .dev{margin-top:6mm;padding-top:4mm;border-top:.3mm solid rgba(201,163,110,.55);font-size:8.4pt;color:#D8CFBD}
-  .qr{width:34mm;height:34mm;border:.4mm dashed #C9A36E;display:grid;place-items:center;text-align:center;font-size:7.5pt;color:#D8CFBD;padding:3mm;background:var(--green);position:relative}
-  .back .folio{color:#BFB59F}
-  .back .folio::before{border-color:rgba(201,163,110,.35)}
+/* ========== Chương 4 ========== */
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm;margin-top:8mm}
+.val{background:#fff;padding:8mm 6mm;display:grid;grid-template-columns:12mm 1fr;gap:3.5mm;align-items:start}
+.val .ic{width:13mm;height:13mm;display:grid;place-items:center;font-size:7mm;color:#fff;background:var(--vc);
+     clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.val h4{font-size:15pt;color:var(--ink);margin-bottom:1mm}
+.val p{font-size:9.4pt}
+.venn{width:166mm;display:block;margin:8mm auto 4mm}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4mm}
+.impact div{border-top:1.2mm solid var(--vc);padding-top:2.5mm}
+.impact b{font-family:var(--serif);font-size:14pt;font-weight:600;color:var(--vc);display:block;margin-bottom:1mm}
+.impact p{font-size:9.4pt;line-height:1.5}
+
+/* ========== Bìa sau ========== */
+.back{background:var(--green);color:var(--ivory)}
+.back .in{position:absolute;inset:24mm 20mm 20mm}
+.back h2{color:var(--ivory);font-size:32pt;max-width:160mm}
+.back .lead{font-size:10.5pt;color:#E6DCC8;margin-top:5mm;max-width:150mm}
+.back .who{margin-top:9mm;display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 8mm;max-width:160mm}
+.back .who div{display:grid;grid-template-columns:8mm 1fr;gap:2.5mm;align-items:center;font-size:9.4pt;color:#F1EADD}
+.back .who .ic{font-size:6mm;color:#D2AE78}
+.back .contact{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:40mm 1fr 30mm;gap:8mm;align-items:end;
+     border-top:.3mm solid rgba(210,174,120,.5);padding-top:7mm}
+.back .contact img{width:40mm}
+.back dl{display:grid;grid-template-columns:20mm 1fr;row-gap:1.4mm;font-size:8.8pt}
+.back dt{color:#D2AE78}.back dd{color:#F1EADD}
+.back .dev{margin-top:4mm;font-size:8pt;color:#CFC5B1}
+.back .qr{width:30mm;height:30mm;border:.4mm dashed #D2AE78;display:grid;place-items:center;font-size:7.4pt;color:#CFC5B1;background:var(--green);text-align:center}
+.back .folio{color:#BFB59F;left:20mm;bottom:9mm}
 </style>
 </head>
 <body>
 
-<!-- ===================== 1. BÌA ===================== -->
-<section class="page cover">
-  <svg class="lattice" id="lat-cover" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-  <div class="top">Heritage Exchange Alliance</div>
-  <div class="mark">
-    <h1>HEXA</h1>
-    <div class="full">Heritage Exchange Alliance</div>
-    <div class="tag">Kết nối di sản, kiến tạo giá trị</div>
-  </div>
+<!-- Bộ biểu tượng nét vẽ dùng chung -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9 12 3l9 6M4 9h16M6 9v8M10 9v8M14 9v8M18 9v8M3 20h18M4 17h16"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 2 18 10l-6 12-6-12zM12 10v5"/><circle cx="12" cy="10" r="1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-vase" viewBox="0 0 24 24"><path d="M9 3h6M10 3c0 3-4.5 5-4.5 10a6.5 6.5 0 0 0 13 0C18.5 8 14 6 14 3M6 14h12M7.5 17.5h9"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M17 20h4M14 20h0"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 13H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17.5" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.4c3 0 5.5 2 5.5 5.6"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+    <symbol id="i-grow" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-4 3 3 6-7M15 8h4v4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 9v12M8 21h8M9 12.5 12 9l3 3.5M6.5 6.5a7.8 7.8 0 0 1 11 0M8.8 8.8a4.5 4.5 0 0 1 6.4 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></symbol>
+    <symbol id="i-hands" viewBox="0 0 24 24"><path d="M3 12l4-4 4 2 2-1 4 3 4 0M7 8l-4 8 5 4 3-2 3 2 4-3 3-5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== BÌA TRƯỚC (tr. 1) ===================== -->
+<section class="single cover">
+  <svg class="lat" id="lat-cover" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <img class="logo" src="img/logo-full-ivory.png" alt="Logo HEXA">
+  <div class="name">Heritage Exchange Alliance</div>
+  <div class="tag">Kết nối di sản, kiến tạo giá trị</div>
   <div class="base">
-    <p>Hệ sinh thái kết nối nguồn lực di sản văn hóa với sáng tạo, sản xuất và thương mại, góp phần phát triển công nghiệp văn hóa Việt Nam.</p>
-    <div class="dev">Đơn vị phát triển<br>Tổng công ty Truyền thông đa phương tiện (VTC)</div>
+    Hệ sinh thái kết nối di sản văn hóa với sáng tạo, sản xuất và thương mại
+    <div class="dev">Đơn vị phát triển: Tổng công ty Truyền thông đa phương tiện (VTC)</div>
   </div>
+  <div class="stripes"><i></i><i></i><i></i><i></i></div>
 </section>
 
-<!-- ===================== 2. GIỚI THIỆU ===================== -->
-<section class="page">
-  <div class="kicker">Giới thiệu HEXA</div>
-  <h2>Một hệ sinh thái mới cho hành trình phát huy giá trị di sản</h2>
-  <p class="lead">HEXA (Heritage Exchange Alliance) kết nối nguồn lực di sản văn hóa với hoạt động sáng tạo, sản xuất và thương mại, để giá trị văn hóa Việt Nam đi từ kho tàng di sản vào đời sống hôm nay.</p>
-  <div class="rule"></div>
-  <div class="split">
-    <div class="side">Mạng lưới hợp tác</div>
-    <div>
-      <p>HEXA quy tụ bảo tàng, tổ chức văn hóa, chuyên gia, nghệ sĩ, nhà thiết kế, doanh nghiệp sản xuất, làng nghề và đối tác phân phối trong cùng một mạng lưới.</p>
-      <p>Các bên được kết nối với nguồn tư liệu, được hỗ trợ làm rõ quyền khai thác, được tham vấn chuyên môn về văn hóa khi phát triển sản phẩm, và cùng minh bạch hóa chuỗi cung ứng. Nhờ vậy, di sản không chỉ được lưu giữ mà còn tiếp tục được sáng tạo, phát huy và tạo ra giá trị kinh tế lâu dài.</p>
+<!-- ===================== MỤC LỤC (tr. 2–3) ===================== -->
+<section class="spread">
+  <div class="pg L toc-l">
+    <img class="logo" src="img/logo-full-green.png" alt="Logo HEXA">
+    <blockquote>Di sản được gìn giữ để hiểu quá khứ, và được phát huy để làm giàu cho hôm nay.</blockquote>
+    <div class="how">
+      <div class="tabdemo"><i style="background:var(--green)"></i><i style="background:var(--red)"></i><i style="background:var(--gold)"></i><i style="background:var(--indigo)"></i></div>
+      <p>Brochure gồm bốn chương. Mỗi chương có một màu riêng ở mép phải trang và ở đầu trang, để bạn luôn biết mình đang đọc phần nào. Hộp <b>“Ý chính”</b> trong mỗi trang đôi tóm tắt điều cần nhớ.</p>
     </div>
+    <div class="folio">2</div>
   </div>
-
-  <div class="found">
-    <article>
-      <h3>Tổng công ty Truyền thông đa phương tiện (VTC)</h3>
-      <div class="who">Đơn vị phát triển HEXA</div>
-      <p>VTC là doanh nghiệp nhà nước thuộc Bộ Văn hóa, Thể thao và Du lịch, có năng lực hoạt động đa ngành cùng hạ tầng để triển khai các mô hình kết nối, công nghệ và thương mại.</p>
-    </article>
-    <article>
-      <h3>Bảo tàng Lịch sử Quốc gia</h3>
-      <div class="who">Đối tác chuyên môn</div>
-      <p>Đơn vị sự nghiệp công lập trực thuộc Bộ Văn hóa, Thể thao và Du lịch. HEXA hợp tác với Bảo tàng để kết nối nguồn lực di sản và chuyên môn bảo tàng với hoạt động nghiên cứu, sáng tạo và phát triển sản phẩm văn hóa.</p>
-    </article>
+  <div class="pg R toc">
+    <h2>Mục lục</h2>
+    <ol>
+      <li class="ch1"><div class="hx">01</div><div><h3>HEXA là ai</h3><div class="sub">
+        <div><span>Giới thiệu, nền tảng, tầm nhìn và sứ mệnh</span><span>4</span></div></div></div></li>
+      <li class="ch2"><div class="hx">02</div><div><h3>Vì sao cần HEXA</h3><div class="sub">
+        <div><span>Bối cảnh chính sách và bốn khoảng trống</span><span>6</span></div></div></div></li>
+      <li class="ch3"><div class="hx">03</div><div><h3>HEXA vận hành thế nào</h3><div class="sub">
+        <div><span>Hệ sinh thái bảy nhóm đối tác</span><span>8</span></div>
+        <div><span>Hành trình tám bước từ di sản đến thị trường</span><span>10</span></div>
+        <div><span>Xác thực văn hóa, minh bạch nguồn gốc</span><span>12</span></div></div></div></li>
+      <li class="ch4"><div class="hx">04</div><div><h3>Giá trị và đồng hành</h3><div class="sub">
+        <div><span>Giá trị cho đối tác và tác động</span><span>14</span></div>
+        <div><span>Đồng hành cùng HEXA</span><span>16</span></div></div></div></li>
+    </ol>
+    <div class="folio">3</div>
   </div>
-
-  <p class="pull">Di sản được gìn giữ để hiểu quá khứ. Di sản được phát huy để làm giàu cho hôm nay.</p>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>02</span></div>
 </section>
 
-<!-- ===================== 3. VÌ SAO CẦN HEXA ===================== -->
-<section class="page">
-  <div class="kicker">Vì sao cần HEXA</div>
-  <h2>Khơi mở tiềm năng từ nguồn lực di sản</h2>
-  <p class="lead">Việt Nam có kho tàng di sản văn hóa phong phú: hiện vật, tư liệu lịch sử, tri thức dân gian, nghệ thuật truyền thống và nhiều nghề thủ công lâu đời. Tiềm năng này vẫn chưa được khai thác tương xứng trong sáng tạo và kinh tế.</p>
-
-  <div class="policy">
-    <div class="side">Bối cảnh chính sách</div>
-    <dl>
-      <div>
-        <dt>Luật Di sản văn hóa số 45/2024/QH15</dt>
-        <dd>Có hiệu lực từ ngày 01/7/2025, tạo khung pháp lý mới cho việc bảo vệ và phát huy giá trị di sản, trong đó có huy động nguồn lực xã hội.</dd>
-      </div>
-      <div>
-        <dt>Quyết định số 2486/QĐ-TTg ngày 14/11/2025</dt>
-        <dd>Phê duyệt Chiến lược phát triển các ngành công nghiệp văn hóa Việt Nam đến năm 2030, tầm nhìn đến năm 2045, với mục tiêu các ngành công nghiệp văn hóa đóng góp 7% GDP vào năm 2030.</dd>
-      </div>
-    </dl>
+<!-- ===================== CHƯƠNG 1 (tr. 4–5) ===================== -->
+<section class="spread ch1" data-ch="1">
+  <div class="pg L">
+    <div class="run"><span class="ch">Chương 01 &nbsp;|&nbsp; HEXA là ai</span></div>
+    <div class="chno">01</div>
+    <h2 class="title">HEXA là ai</h2>
+    <p class="intro">HEXA (Heritage Exchange Alliance) là hệ sinh thái nối di sản văn hóa với sáng tạo, sản xuất và thương mại.</p>
+    <svg class="flow" viewBox="0 0 520 330" role="img" aria-label="Di sản từ kho lưu trữ qua HEXA đến đời sống hôm nay">
+      <g font-family="Be Vietnam Pro" text-anchor="middle">
+        <rect x="0" y="70" width="150" height="180" fill="#DCE6E0"/>
+        <g transform="translate(45,95) scale(2.5)" fill="none" stroke="#173F3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-archive" width="24" height="24"/></g>
+        <text x="75" y="190" font-size="16" font-weight="600" fill="#173F3A">Kho tàng di sản</text>
+        <text x="75" y="212" font-size="12.5" fill="#56625D">hiện vật, tư liệu,</text>
+        <text x="75" y="229" font-size="12.5" fill="#56625D">tri thức, nghề</text>
+        <path d="M158 160h46" stroke="#A67C45" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <polygon points="260,48 342,95 342,225 260,272 178,225 178,95" fill="#173F3A"/>
+        <image href="img/logo-mark-ivory.png" x="218" y="88" width="84" height="94"/>
+        <text x="260" y="214" font-size="17" font-weight="600" fill="#F5F0E6" letter-spacing="2">HEXA</text>
+        <path d="M316 160h46" stroke="#A67C45" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <rect x="370" y="70" width="150" height="180" fill="#EFE3CC"/>
+        <g transform="translate(415,95) scale(2.5)" fill="none" stroke="#7A5A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bag" width="24" height="24"/></g>
+        <text x="445" y="190" font-size="16" font-weight="600" fill="#7A5A2E">Đời sống hôm nay</text>
+        <text x="445" y="212" font-size="12.5" fill="#56625D">sản phẩm,</text>
+        <text x="445" y="229" font-size="12.5" fill="#56625D">trải nghiệm</text>
+        <text x="260" y="310" font-size="13" fill="#56625D">Nối tư liệu, quyền khai thác, chuyên môn và thị trường</text>
+      </g>
+    </svg>
+    <div class="key"><span class="k">Ý chính</span><p>HEXA là đầu mối kết nối, giúp di sản đi từ kho lưu trữ vào sản phẩm và đời sống hôm nay.</p></div>
+    <div class="folio">4</div>
   </div>
-
-  <h3 style="margin-top:10mm;font-size:17pt">Những khoảng trống cần được nối</h3>
-  <div class="gaps">
-    <div><h3>Di sản còn nằm trong kho</h3><p>Nhiều hiện vật, hình ảnh và tư liệu vẫn nằm trong kho lưu trữ, chưa có điều kiện để giới sáng tạo tiếp cận và chuyển hóa thành cảm hứng.</p></div>
-    <div><h3>Các bên chưa nối được với nhau</h3><p>Nghệ sĩ, nhà thiết kế, doanh nghiệp sản xuất và đơn vị phân phối còn thiếu một nền tảng hợp tác xuyên suốt để cùng làm sản phẩm.</p></div>
-    <div><h3>Thiếu cơ chế xác thực minh bạch</h3><p>Thị trường cần tiêu chí rõ ràng về nguồn gốc văn hóa, quyền sử dụng và mức độ phù hợp của các yếu tố di sản trong sản phẩm.</p></div>
-    <div><h3>Làng nghề chưa phát huy hết giá trị</h3><p>Nhiều cơ sở truyền thống còn hạn chế về thiết kế, bao bì, công nghệ, vốn đầu tư và kênh phân phối hiện đại.</p></div>
+  <div class="pg R">
+    <div class="run"><span>Giới thiệu, nền tảng, tầm nhìn</span><img src="img/logo-mark-green.png" alt=""></div>
+    <div class="tab"><span>01</span></div>
+    <span class="label">Nền tảng phát triển</span>
+    <div class="cards">
+      <div class="card"><svg class="i ic"><use href="#i-tower"/></svg>
+        <h4>VTC</h4><p><b>Đơn vị phát triển.</b> Tổng công ty Truyền thông đa phương tiện, doanh nghiệp nhà nước thuộc Bộ Văn hóa, Thể thao và Du lịch, có năng lực đa ngành và hạ tầng công nghệ, thương mại.</p></div>
+      <div class="card" style="--c:var(--gold)"><svg class="i ic"><use href="#i-museum"/></svg>
+        <h4>Bảo tàng Lịch sử Quốc gia</h4><p><b>Đối tác chuyên môn.</b> Đơn vị sự nghiệp công lập trực thuộc Bộ Văn hóa, Thể thao và Du lịch, kết nối nguồn lực di sản và chuyên môn bảo tàng.</p></div>
+    </div>
+    <div class="vision"><svg class="i ic"><use href="#i-eye"/></svg>
+      <div><span class="label">Tầm nhìn</span><p>Trở thành hệ sinh thái kết nối và phát triển giá trị di sản văn hóa Việt Nam, góp phần hình thành nền công nghiệp văn hóa hiện đại, sáng tạo, bền vững.</p></div></div>
+    <div style="margin-top:8mm"><span class="label">Sứ mệnh</span></div>
+    <div class="mission" style="margin-top:3mm">
+      <div><svg class="i ic"><use href="#i-archive"/></svg><p>Lưu giữ và phát huy di sản quý báu của dân tộc</p></div>
+      <div><svg class="i ic"><use href="#i-globe"/></svg><p>Lan tỏa văn hóa Việt Nam trong nước và quốc tế</p></div>
+      <div><svg class="i ic"><use href="#i-grow"/></svg><p>Biến di sản thành nguồn lực phát triển kinh tế</p></div>
+      <div><svg class="i ic"><use href="#i-shield"/></svg><p>Xây dựng thị trường minh bạch, khai thác có trách nhiệm</p></div>
+    </div>
+    <div class="folio">5</div>
   </div>
-
-  <div class="answer">
-    <div class="side">HEXA ra đời để nối những khoảng trống đó</div>
-    <p>Thông qua một hệ sinh thái hợp tác mở, HEXA giúp nguồn lực di sản được tiếp cận, sáng tạo và thương mại hóa có trách nhiệm, đồng thời bảo đảm lợi ích hài hòa cho các bên tham gia.</p>
-  </div>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>03</span></div>
 </section>
 
-<!-- ===================== 4. TẦM NHÌN & SỨ MỆNH ===================== -->
-<section class="page">
-  <div class="kicker">Tầm nhìn và sứ mệnh</div>
-  <h2>Đưa di sản trở thành nguồn lực sống động cho hiện tại và tương lai</h2>
-
-  <p class="vision">Trở thành hệ sinh thái kết nối và phát triển giá trị di sản văn hóa Việt Nam, góp phần hình thành nền công nghiệp văn hóa hiện đại, sáng tạo và bền vững.</p>
-  <div class="rule"></div>
-
-  <div class="split">
-    <div class="side">Sứ mệnh</div>
-    <ul class="mission">
-      <li>Lưu giữ và phát huy những giá trị di sản quý báu của dân tộc.</li>
-      <li>Lan tỏa giá trị tích cực của văn hóa Việt Nam đến cộng đồng trong nước và quốc tế.</li>
-      <li>Kết nối nguồn lực sáng tạo, sản xuất và thương mại để di sản trở thành nguồn lực phát triển kinh tế.</li>
-      <li>Góp phần xây dựng thị trường sản phẩm văn hóa có nguồn gốc rõ ràng, nội dung chính xác và được khai thác có trách nhiệm.</li>
-    </ul>
+<!-- ===================== CHƯƠNG 2 (tr. 6–7) ===================== -->
+<section class="spread ch2" data-ch="2">
+  <div class="pg L">
+    <div class="run"><span class="ch">Chương 02 &nbsp;|&nbsp; Vì sao cần HEXA</span></div>
+    <div class="chno">02</div>
+    <h2 class="title">Vì sao cần HEXA</h2>
+    <p class="intro">Việt Nam giàu di sản, nhưng tiềm năng ấy chưa được khai thác tương xứng trong sáng tạo và kinh tế.</p>
+    <svg class="timeline" viewBox="0 0 600 160" role="img" aria-label="Mốc chính sách: Luật Di sản văn hóa 2024, hiệu lực 01/7/2025, Chiến lược công nghiệp văn hóa 14/11/2025, mục tiêu 2030 và 2045">
+      <g font-family="Be Vietnam Pro">
+        <line x1="20" y1="70" x2="590" y2="70" stroke="#DCCFB8" stroke-width="3"/>
+        <line x1="20" y1="70" x2="316" y2="70" stroke="#8D352D" stroke-width="3"/>
+        <line x1="316" y1="70" x2="590" y2="70" stroke="#8D352D" stroke-width="3" stroke-dasharray="4 6"/>
+        <polygon points="31,58 42,64 42,76 31,82 20,76 20,64" fill="#8D352D" stroke="#8D352D" stroke-width="2.5"/><text x="20" y="40" font-size="21" font-weight="600" fill="#8D352D" font-family="Cormorant">2024</text><text x="20" y="108" font-size="13" font-weight="600" fill="#26332F">Luật Di sản văn hóa</text><text x="20" y="126" font-size="12" fill="#56625D">số 45/2024/QH15</text><polygon points="179,58 172,64 172,76 161,82 150,76 150,64" fill="#8D352D" stroke="#8D352D" stroke-width="2.5"/><text x="168" y="40" font-size="21" font-weight="600" fill="#8D352D" font-family="Cormorant">01/7/2025</text><text x="168" y="108" font-size="13" font-weight="600" fill="#26332F">Luật có hiệu lực</text><text x="168" y="126" font-size="12" fill="#56625D">huy động nguồn lực</text><text x="168" y="142" font-size="12" fill="#56625D">xã hội</text><polygon points="316,58 312,64 312,76 301,82 290,76 290,64" fill="#8D352D" stroke="#8D352D" stroke-width="2.5"/><text x="305" y="40" font-size="21" font-weight="600" fill="#8D352D" font-family="Cormorant">14/11/2025</text><text x="305" y="108" font-size="13" font-weight="600" fill="#26332F">QĐ 2486/QĐ-TTg</text><text x="305" y="126" font-size="12" fill="#56625D">Chiến lược công nghiệp</text><text x="305" y="142" font-size="12" fill="#56625D">văn hóa</text><polygon points="461,58 462,64 462,76 451,82 440,76 440,64" fill="#F5F0E6" stroke="#8D352D" stroke-width="2.5"/><text x="450" y="40" font-size="21" font-weight="600" fill="#8D352D" font-family="Cormorant">2030</text><text x="450" y="108" font-size="13" font-weight="600" fill="#26332F">7% GDP</text><text x="450" y="126" font-size="12" fill="#56625D">mục tiêu</text><polygon points="541,58 552,64 552,76 541,82 530,76 530,64" fill="#F5F0E6" stroke="#8D352D" stroke-width="2.5"/><text x="530" y="40" font-size="21" font-weight="600" fill="#8D352D" font-family="Cormorant">2045</text><text x="530" y="108" font-size="13" font-weight="600" fill="#26332F">9% GDP</text><text x="530" y="126" font-size="12" fill="#56625D">tầm nhìn</text>
+      </g>
+    </svg>
+    <div class="gdp">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Mục tiêu 7% GDP năm 2030">
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#F2DDD6" stroke-width="14"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#8D352D" stroke-width="14" stroke-dasharray="21.1 280.5" transform="rotate(-90 60 60)"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Cormorant" font-weight="700" font-size="34" fill="#8D352D">7%</text>
+      </svg>
+      <div><p><b>Mục tiêu đến năm 2030:</b> các ngành công nghiệp văn hóa đóng góp 7% GDP. Đến năm 2045 là 9% GDP.</p>
+        <p class="src">Nguồn: Quyết định 2486/QĐ-TTg ngày 14/11/2025.</p></div>
+    </div>
+    <div class="key"><span class="k">Ý chính</span><p>Chính sách đã mở đường. Điều còn thiếu là cơ chế nối các bên lại với nhau.</p></div>
+    <div class="folio">6</div>
   </div>
-
-  <div class="philo">
-    <svg width="90mm" height="90mm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#C9A36E" stroke-width=".5">
-      <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,18 78,34 78,66 50,82 22,66 22,34"/><polygon points="50,32 66,41 66,59 50,68 34,59 34,41"/></g></svg>
-    <p class="q">Di sản không chỉ là giá trị cần gìn giữ từ quá khứ. Di sản còn là nguồn lực sáng tạo cho hôm nay và mai sau.</p>
-    <p class="n">Triết lý hoạt động của HEXA: mỗi giá trị văn hóa, khi được tiếp cận đúng, phát triển đúng và đến đúng thị trường, đều có thể tạo ra những giá trị mới cho xã hội.</p>
+  <div class="pg R">
+    <div class="run"><span>Bốn khoảng trống cần được nối</span><img src="img/logo-mark-green.png" alt=""></div>
+    <div class="tab"><span>02</span></div>
+    <h2 class="title sm">Bốn khoảng trống cần được nối</h2>
+    <div class="gaps">
+      <div class="gap"><svg class="i ic"><use href="#i-archive"/></svg><h4>Di sản còn nằm trong kho</h4><p>Hiện vật, hình ảnh, tư liệu chưa đến được tay người sáng tạo.</p></div>
+      <div class="gap"><svg class="i ic"><use href="#i-link"/></svg><h4>Các bên chưa nối với nhau</h4><p>Nghệ sĩ, nhà sản xuất, nhà phân phối thiếu một nền tảng chung.</p></div>
+      <div class="gap"><svg class="i ic"><use href="#i-shield"/></svg><h4>Thiếu cơ chế xác thực</h4><p>Chưa có tiêu chí rõ về nguồn gốc văn hóa và quyền sử dụng.</p></div>
+      <div class="gap"><svg class="i ic"><use href="#i-vase"/></svg><h4>Làng nghề chưa phát huy hết</h4><p>Hạn chế về thiết kế, bao bì, vốn và kênh phân phối hiện đại.</p></div>
+    </div>
+    <svg class="bridge" viewBox="0 0 520 120" role="img" aria-label="HEXA là cây cầu nối các bên">
+      <g font-family="Be Vietnam Pro">
+        <rect x="0" y="70" width="110" height="40" fill="#F2DDD6"/><rect x="410" y="70" width="110" height="40" fill="#F2DDD6"/>
+        <text x="55" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="#8D352D">Nguồn lực di sản</text>
+        <text x="465" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="#8D352D">Thị trường</text>
+        <path d="M110 75 Q260 -5 410 75" fill="none" stroke="#8D352D" stroke-width="3"/>
+        <path d="M110 75H410" stroke="#8D352D" stroke-width="3"/>
+        <g stroke="#8D352D" stroke-width="1.5">
+          <line x1="160" y1="75" x2="160" y2="47"/><line x1="210" y1="75" x2="210" y2="32"/><line x1="310" y1="75" x2="310" y2="32"/><line x1="360" y1="75" x2="360" y2="47"/></g>
+        <polygon points="260,12 286,27 286,57 260,72 234,57 234,27" fill="#173F3A"/>
+        <text x="260" y="47" text-anchor="middle" font-size="12" font-weight="600" fill="#F5F0E6">HEXA</text>
+      </g>
+    </svg>
+    <div class="folio">7</div>
   </div>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>04</span></div>
 </section>
 
-<!-- ===================== 5. HỆ SINH THÁI ===================== -->
-<section class="page">
-  <div class="kicker">Hệ sinh thái HEXA</div>
-  <h2>Một liên minh, nhiều nguồn lực, giá trị chung</h2>
-  <p class="lead">HEXA nối các bên trong chuỗi giá trị văn hóa thành một mạng lưới hợp tác thống nhất. Mỗi bên giữ vai trò, năng lực và cơ hội phát triển riêng.</p>
-
-  <div class="eco">
-    <svg id="eco" viewBox="0 0 600 600" role="img" aria-label="Sơ đồ hệ sinh thái HEXA: sáu nhóm đối tác bao quanh HEXA, người tiêu dùng và cộng đồng ở vòng ngoài"></svg>
+<!-- ===================== CHƯƠNG 3a: HỆ SINH THÁI (tr. 8–9) ===================== -->
+<section class="spread ch3" data-ch="3">
+  <div class="pg L">
+    <div class="run"><span class="ch">Chương 03 &nbsp;|&nbsp; HEXA vận hành thế nào</span></div>
+    <div class="chno">03</div>
+    <h2 class="title">Một liên minh, nhiều nguồn lực</h2>
+    <svg class="eco" id="eco" viewBox="0 0 600 600" role="img" aria-label="Sơ đồ hệ sinh thái: sáu nhóm đối tác quanh HEXA, người tiêu dùng và cộng đồng ở vòng ngoài"></svg>
+    <div class="folio">8</div>
+  </div>
+  <div class="pg R">
+    <div class="run"><span>Hệ sinh thái bảy nhóm đối tác</span><img src="img/logo-mark-green.png" alt=""></div>
+    <div class="tab"><span>03</span></div>
+    <span class="label">Bảy nhóm tham gia</span>
     <div class="groups">
-      <div><b>Di sản và tư liệu</b><span>Bảo tàng, cơ quan quản lý di sản, tổ chức văn hóa, nhà nghiên cứu.</span></div>
-      <div><b>Chuyên môn và quyền</b><span>Chuyên gia văn hóa, hội đồng chuyên môn, tư vấn pháp lý và sở hữu trí tuệ, chủ thể quyền.</span></div>
-      <div><b>Sáng tạo và thiết kế</b><span>Nghệ sĩ, nhà thiết kế, chuyên gia sáng tạo, đơn vị phát triển sản phẩm.</span></div>
-      <div><b>Đầu tư và sản xuất</b><span>Doanh nghiệp, nhà đầu tư, cơ sở sản xuất, nghệ nhân và làng nghề.</span></div>
-      <div><b>Công nghệ và truy xuất</b><span>Đối tác công nghệ, dữ liệu, định danh và truy xuất nguồn gốc.</span></div>
-      <div><b>Phân phối và thương mại</b><span>Nhãn hàng, nhà bán lẻ, cửa hàng bảo tàng, điểm du lịch, sân bay, sàn thương mại điện tử.</span></div>
-      <div class="outer"><b>Người tiêu dùng và cộng đồng</b><span>Người mua, người sưu tầm, khách du lịch và cộng đồng yêu văn hóa.</span></div>
+      <div><i style="background:var(--green)"></i><p><b>Di sản và tư liệu</b><span>Bảo tàng, cơ quan quản lý di sản, nhà nghiên cứu</span></p></div>
+      <div><i style="background:var(--indigo)"></i><p><b>Chuyên môn và quyền</b><span>Chuyên gia văn hóa, tư vấn pháp lý, sở hữu trí tuệ</span></p></div>
+      <div><i style="background:var(--gold)"></i><p><b>Sáng tạo và thiết kế</b><span>Nghệ sĩ, nhà thiết kế, đơn vị phát triển sản phẩm</span></p></div>
+      <div><i style="background:var(--red)"></i><p><b>Đầu tư và sản xuất</b><span>Doanh nghiệp, nhà đầu tư, nghệ nhân, làng nghề</span></p></div>
+      <div><i style="background:#3E6B64"></i><p><b>Công nghệ và truy xuất</b><span>Dữ liệu, định danh, truy xuất nguồn gốc</span></p></div>
+      <div><i style="background:var(--gold-d)"></i><p><b>Phân phối và thương mại</b><span>Bán lẻ, cửa hàng bảo tàng, điểm du lịch, sân bay, sàn trực tuyến</span></p></div>
+      <div><i style="background:var(--red-t);outline:.4mm dashed var(--red)"></i><p><b>Người tiêu dùng và cộng đồng</b><span>Người mua, người sưu tầm, du khách</span></p></div>
+    </div>
+    <div class="key"><span class="k">Ý chính</span><p>HEXA đứng giữa để điều phối: xây cơ chế hợp tác, nối nguồn lực, hỗ trợ quản lý quyền khai thác và gắn kết các công đoạn.</p></div>
+    <div class="folio">9</div>
+  </div>
+</section>
+
+<!-- ===================== CHƯƠNG 3b: HÀNH TRÌNH (tr. 10–11) ===================== -->
+<section class="spread ch3" data-ch="3">
+  <svg class="journey" id="journey" viewBox="0 0 420 297" aria-hidden="true"></svg>
+  <div class="pg L">
+    <div class="run"><span class="ch">Chương 03 &nbsp;|&nbsp; HEXA vận hành thế nào</span></div>
+    <h2 class="title sm" style="max-width:120mm">Tám bước từ di sản đến thị trường</h2>
+    <p class="intro" style="max-width:110mm">Mỗi công đoạn được nối liền, từ nguồn gốc và quyền khai thác đến sáng tạo, sản xuất và thương mại.</p>
+    <div class="folio">10</div>
+  </div>
+  <div class="pg R">
+    <div class="run"><span>Hành trình tám bước</span><img src="img/logo-mark-green.png" alt=""></div>
+    <div class="tab"><span>03</span></div>
+    <div class="key" style="position:absolute;left:18mm;right:24mm;bottom:22mm;margin:0;max-width:none"><span class="k">Ý chính</span><p>Sản phẩm chỉ ra thị trường khi đã rõ nguồn gốc, rõ quyền và được chuyên gia góp ý về văn hóa.</p></div>
+    <div class="folio">11</div>
+  </div>
+  </section>
+
+<!-- ===================== CHƯƠNG 3c: XÁC THỰC (tr. 12–13) ===================== -->
+<section class="spread ch3" data-ch="3">
+  <div class="pg L">
+    <div class="run"><span class="ch">Chương 03 &nbsp;|&nbsp; HEXA vận hành thế nào</span></div>
+    <h2 class="title sm">Bốn lớp thông tin tạo nên sự tin cậy</h2>
+    <p class="intro">Mỗi sản phẩm trong hệ sinh thái cần trả lời được bốn câu hỏi, từ lõi di sản ra đến chuỗi cung ứng.</p>
+    <svg class="layers" id="layers" viewBox="0 0 400 360" role="img" aria-label="Bốn lớp thông tin lồng nhau: nguồn gốc di sản ở lõi, sau đó là quyền sử dụng, độ chính xác văn hóa, nguồn gốc sản phẩm"></svg>
+    <div class="folio">12</div>
+  </div>
+  <div class="pg R">
+    <div class="run"><span>Xác thực văn hóa, minh bạch nguồn gốc</span><img src="img/logo-mark-green.png" alt=""></div>
+    <div class="tab"><span>03</span></div>
+    <span class="label">Hồ sơ sản phẩm (minh họa)</span>
+    <div class="passport">
+      <div class="hd"><b>Hồ sơ sản phẩm HEXA</b><span>Mẫu minh họa, chưa phải dữ liệu thật</span></div>
+      <div class="row"><span class="n" style="background:var(--green)">1</span><p><b>Nguồn gốc di sản</b><span>Hiện vật, tư liệu hay chất liệu văn hóa nào? Bối cảnh và ý nghĩa ra sao?</span></p></div>
+      <div class="row"><span class="n" style="background:var(--indigo)">2</span><p><b>Quyền sử dụng và khai thác</b><span>Ai là chủ thể quyền? Phạm vi và căn cứ cấp quyền?</span></p></div>
+      <div class="row"><span class="n" style="background:var(--gold)">3</span><p><b>Độ chính xác văn hóa</b><span>Thiết kế có phản ánh đúng giá trị và bối cảnh văn hóa?</span></p></div>
+      <div class="row"><span class="n" style="background:var(--red)">4</span><p><b>Nguồn gốc sản phẩm</b><span>Ai thiết kế, sản xuất ở đâu, qua kênh nào đến tay người mua?</span></p></div>
+      <div class="ft"><p>Người mua quét mã để xem câu chuyện và hành trình của sản phẩm.</p>
+        <svg class="qrph" viewBox="0 0 22 22" aria-label="Minh họa mã QR"><g fill="#26332F">
+          <path d="M0 0h7v7H0zM15 0h7v7h-7zM0 15h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM16 1h5v5h-5zM1 16h5v5H1z"/>
+          <path d="M2 2h3v3H2zM17 2h3v3h-3zM2 17h3v3H2zM9 1h2v2H9zM12 3h2v3h-2zM9 5h2v3H9zM8 9h3v2H8zM13 8h2v2h-2zM16 9h3v2h-3zM1 9h2v3H1zM4 10h3v2H4zM10 12h2v3h-2zM13 12h3v2h-3zM18 13h3v3h-3zM9 16h3v2H9zM13 16h2v5h-2zM16 18h2v3h-2zM19 18h2v2h-2zM9 19h3v2H9z"/></g></svg></div>
+    </div>
+    <div class="key"><span class="k">Ý chính</span><p>HEXA dựa trên năng lực đa ngành, hạ tầng của VTC và mạng lưới chuyên môn bảo tàng để từng bước minh bạch hóa chuỗi giá trị.</p></div>
+    <div class="folio">13</div>
+  </div>
+</section>
+
+<!-- ===================== CHƯƠNG 4 (tr. 14–15) ===================== -->
+<section class="spread ch4" data-ch="4">
+  <div class="pg L">
+    <div class="run"><span class="ch">Chương 04 &nbsp;|&nbsp; Giá trị và đồng hành</span></div>
+    <div class="chno">04</div>
+    <h2 class="title">Mỗi đối tác nhận được gì</h2>
+    <div class="vals">
+      <div class="val" style="--vc:var(--green)"><span class="ic"><svg class="i"><use href="#i-museum"/></svg></span><div><h4>Bảo tàng, tổ chức văn hóa</h4><p>Thêm cách đưa di sản đến công chúng, thêm nguồn lực hợp tác.</p></div></div>
+      <div class="val" style="--vc:var(--gold)"><span class="ic"><svg class="i"><use href="#i-pen"/></svg></span><div><h4>Nghệ sĩ, nhà thiết kế</h4><p>Tư liệu có căn cứ, và cơ hội đưa thiết kế ra thị trường.</p></div></div>
+      <div class="val" style="--vc:var(--indigo)"><span class="ic"><svg class="i"><use href="#i-grow"/></svg></span><div><h4>Doanh nghiệp, nhãn hàng</h4><p>Sản phẩm khác biệt, câu chuyện thương hiệu có chiều sâu.</p></div></div>
+      <div class="val" style="--vc:var(--red)"><span class="ic"><svg class="i"><use href="#i-vase"/></svg></span><div><h4>Làng nghề, nhà sản xuất</h4><p>Mẫu mã mới, đầu ra rộng hơn, giữ được nghề truyền thống.</p></div></div>
+      <div class="val" style="--vc:#3E6B64"><span class="ic"><svg class="i"><use href="#i-bag"/></svg></span><div><h4>Đối tác phân phối</h4><p>Danh mục hàng có câu chuyện văn hóa và nguồn gốc rõ ràng.</p></div></div>
+      <div class="val" style="--vc:var(--gold-d)"><span class="ic"><svg class="i"><use href="#i-people"/></svg></span><div><h4>Người tiêu dùng</h4><p>Biết rõ sản phẩm từ đâu, tự hào giới thiệu văn hóa Việt.</p></div></div>
+    </div>
+    <div class="key"><span class="k">Ý chính</span><p>Mỗi bên tham gia vì lợi ích riêng, và cùng nhau tạo ra giá trị chung cho di sản.</p></div>
+    <div class="folio">14</div>
+  </div>
+  <div class="pg R">
+    <div class="run"><span>Giá trị vượt ra ngoài sản phẩm</span><img src="img/logo-mark-green.png" alt=""></div>
+    <div class="tab"><span>04</span></div>
+    <h2 class="title sm">Tác động trên ba phương diện</h2>
+    <svg class="venn" viewBox="0 0 400 300" role="img" aria-label="Ba vòng tròn giao nhau: văn hóa, kinh tế, xã hội; HEXA ở giao điểm">
+      <g style="mix-blend-mode:multiply">
+        <circle cx="200" cy="105" r="88" fill="#DCE6E0"/><circle cx="148" cy="190" r="88" fill="#EFE3CC" style="mix-blend-mode:multiply"/><circle cx="252" cy="190" r="88" fill="#F2DDD6" style="mix-blend-mode:multiply"/></g>
+      <g fill="none" stroke-width="2"><circle cx="200" cy="105" r="88" stroke="#173F3A"/><circle cx="148" cy="190" r="88" stroke="#A67C45"/><circle cx="252" cy="190" r="88" stroke="#8D352D"/></g>
+      <g font-family="Cormorant" font-weight="700" text-anchor="middle" font-size="24">
+        <text x="200" y="62" fill="#173F3A">Văn hóa</text><text x="118" y="225" fill="#7A5A2E">Kinh tế</text><text x="282" y="225" fill="#8D352D">Xã hội</text></g>
+      <polygon points="200,140 222,153 222,179 200,192 178,179 178,153" fill="#2F4B6E"/>
+      <text x="200" y="171" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="600" font-size="11" fill="#fff">HEXA</text>
+    </svg>
+    <div class="impact">
+      <div style="--vc:var(--green)"><b>Văn hóa</b><p>Bảo tồn, phát huy di sản. Dùng yếu tố văn hóa chính xác, có trách nhiệm.</p></div>
+      <div style="--vc:var(--gold-d)"><b>Kinh tế</b><p>Gia tăng giá trị sản phẩm. Thêm việc làm, thu nhập cho chuỗi cung ứng.</p></div>
+      <div style="--vc:var(--red)"><b>Xã hội</b><p>Giữ sức sống làng nghề. Nuôi dưỡng niềm tự hào văn hóa Việt.</p></div>
+    </div>
+    <div class="key"><span class="k">Ý chính</span><p>Khi mỗi bên cùng phát triển, di sản không chỉ được bảo tồn mà trở thành nguồn lực sống động cho tương lai.</p></div>
+    <div class="folio">15</div>
+  </div>
+</section>
+
+<!-- ===================== BÌA SAU (tr. 16) ===================== -->
+<section class="single back ch4" data-ch="4">
+  <svg class="lat" id="lat-back" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="in">
+    <span class="label" style="color:#D2AE78">Đồng hành cùng HEXA</span>
+    <h2 style="margin-top:3mm">Cùng kết nối nguồn lực, cùng kiến tạo tương lai di sản</h2>
+    <p class="lead">HEXA chào đón tổ chức, doanh nghiệp và cá nhân cùng xây dựng một hệ sinh thái văn hóa mở.</p>
+    <div class="who">
+      <div><svg class="i ic"><use href="#i-museum"/></svg>Bảo tàng, tổ chức văn hóa</div>
+      <div><svg class="i ic"><use href="#i-book"/></svg>Nhà nghiên cứu, chuyên gia</div>
+      <div><svg class="i ic"><use href="#i-pen"/></svg>Nghệ sĩ, nhà thiết kế</div>
+      <div><svg class="i ic"><use href="#i-grow"/></svg>Doanh nghiệp, nhãn hàng</div>
+      <div><svg class="i ic"><use href="#i-vase"/></svg>Làng nghề, cơ sở sản xuất</div>
+      <div><svg class="i ic"><use href="#i-bag"/></svg>Nhà đầu tư, đối tác phân phối</div>
+      <div><svg class="i ic"><use href="#i-qr"/></svg>Tổ chức công nghệ, giáo dục</div>
+    </div>
+    <div class="contact">
+      <img src="img/logo-full-ivory.png" alt="Logo HEXA">
+      <div>
+        <dl><dt>Website</dt><dd>[Điền website]</dd><dt>Email</dt><dd>[Điền email]</dd>
+          <dt>Điện thoại</dt><dd>[Điền số điện thoại]</dd><dt>Địa chỉ</dt><dd>[Điền địa chỉ]</dd></dl>
+        <div class="dev">Đơn vị phát triển: Tổng công ty Truyền thông đa phương tiện (VTC)</div>
+      </div>
+      <div class="qr">Vị trí<br>mã QR</div>
     </div>
   </div>
-
-  <div class="role">
-    <div class="side">Vai trò của HEXA</div>
-    <p>Kết nối và điều phối hệ sinh thái: xây dựng cơ chế hợp tác, kết nối nguồn lực, hỗ trợ quản lý quyền khai thác và gắn kết các công đoạn trong chuỗi giá trị.</p>
-  </div>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>05</span></div>
-</section>
-
-<!-- ===================== 6. GIÁ TRỊ CHO ĐỐI TÁC ===================== -->
-<section class="page">
-  <div class="kicker">Giá trị dành cho mỗi đối tác</div>
-  <h2>Cùng tham gia, cùng phát triển, cùng tạo giá trị</h2>
-
-  <div class="partners">
-    <article><h3>Bảo tàng và tổ chức văn hóa</h3><ul class="plain">
-      <li>Mở rộng cách công chúng tiếp cận tư liệu, hiện vật và giá trị di sản.</li>
-      <li>Thêm cơ hội phát huy di sản qua hoạt động sáng tạo và giáo dục.</li>
-      <li>Kết nối với doanh nghiệp và nguồn lực xã hội cho các chương trình hợp tác.</li></ul></article>
-    <article><h3>Nghệ sĩ và nhà thiết kế</h3><ul class="plain">
-      <li>Tiếp cận nguồn tư liệu văn hóa có căn cứ và giá trị chuyên môn.</li>
-      <li>Mở rộng không gian sáng tạo từ chất liệu di sản phong phú.</li>
-      <li>Có thêm cơ hội đưa thiết kế thành sản phẩm và ra thị trường.</li></ul></article>
-    <article><h3>Doanh nghiệp và nhãn hàng</h3><ul class="plain">
-      <li>Tiếp cận ý tưởng và thiết kế có nền tảng văn hóa rõ ràng.</li>
-      <li>Phát triển sản phẩm khác biệt với câu chuyện thương hiệu có chiều sâu.</li>
-      <li>Nâng giá trị hàng hóa và uy tín doanh nghiệp nhờ sử dụng yếu tố văn hóa đúng và có căn cứ.</li></ul></article>
-    <article><h3>Làng nghề và nhà sản xuất</h3><ul class="plain">
-      <li>Kết nối với nghệ sĩ, nhà thiết kế, đối tác bao bì và nhãn hàng.</li>
-      <li>Nâng cấp mẫu mã, chất lượng và sức cạnh tranh của sản phẩm.</li>
-      <li>Mở rộng đầu ra, tăng thu nhập, góp phần duy trì sinh kế và nghề truyền thống.</li></ul></article>
-    <article><h3>Đối tác phân phối</h3><ul class="plain">
-      <li>Tiếp cận danh mục sản phẩm có câu chuyện văn hóa và nguồn gốc rõ ràng.</li>
-      <li>Phát triển các dòng hàng có giá trị gia tăng.</li>
-      <li>Mở rộng cơ hội kinh doanh trong lĩnh vực sản phẩm văn hóa.</li></ul></article>
-    <article><h3>Người tiêu dùng</h3><ul class="plain">
-      <li>Chọn được sản phẩm có nguồn gốc văn hóa rõ ràng, thông tin sản xuất minh bạch.</li>
-      <li>Tra cứu câu chuyện và các công đoạn làm nên mỗi sản phẩm.</li>
-      <li>Tự hào sở hữu và giới thiệu sản phẩm mang giá trị văn hóa Việt Nam với bạn bè quốc tế.</li></ul></article>
-  </div>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>06</span></div>
-</section>
-
-<!-- ===================== 7. HÀNH TRÌNH ===================== -->
-<section class="page">
-  <div class="kicker">Hành trình từ di sản đến thị trường</div>
-  <h2>Từ nguồn tư liệu đến tay người dùng</h2>
-  <p class="lead">HEXA xây dựng quy trình nối liền các công đoạn trong chuỗi giá trị, giữ sự liên tục giữa nguồn gốc di sản, quyền khai thác, sáng tạo, sản xuất và thương mại.</p>
-
-  <ol class="steps">
-    <li><span class="n">1</span><h3>Tiếp cận và nghiên cứu di sản</h3><p>Tìm kiếm, nghiên cứu và hệ thống hóa thông tin về hiện vật, tư liệu và các nguồn lực văn hóa.</p></li>
-    <li><span class="n">2</span><h3>Làm rõ quyền khai thác</h3><p>Xác định nguồn gốc, chủ thể quyền và phạm vi sử dụng; hỗ trợ các bên ký thỏa thuận cấp quyền theo quy định về di sản văn hóa và sở hữu trí tuệ.</p></li>
-    <li><span class="n">3</span><h3>Sáng tạo và phát triển thiết kế</h3><p>Kết nối nghệ sĩ, nhà thiết kế với nguồn tư liệu di sản để phát triển ý tưởng và sản phẩm.</p></li>
-    <li><span class="n">4</span><h3>Tham vấn chuyên môn văn hóa</h3><p>Chuyên gia góp ý về tính chính xác, sự phù hợp và cách sử dụng có trách nhiệm các yếu tố văn hóa trong thiết kế.</p></li>
-    <li><span class="n">5</span><h3>Sản xuất và kiểm soát chất lượng</h3><p>Kết nối nhà sản xuất, làng nghề và đối tác cung ứng để hoàn thiện sản phẩm theo yêu cầu.</p></li>
-    <li><span class="n">6</span><h3>Định danh và truy xuất</h3><p>Lập hồ sơ sản phẩm, ghi nhận thông tin về nguồn gốc, thiết kế, sản xuất và các công đoạn liên quan.</p></li>
-    <li><span class="n">7</span><h3>Phân phối và thương mại</h3><p>Đưa sản phẩm vào hệ thống phân phối, bán lẻ, bảo tàng, điểm du lịch và thị trường trong nước, quốc tế.</p></li>
-    <li><span class="n">8</span><h3>Đến tay người dùng và lan tỏa</h3><p>Người dùng khám phá câu chuyện văn hóa, tra cứu nguồn gốc và chia sẻ giá trị của sản phẩm.</p></li>
-  </ol>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>07</span></div>
-</section>
-
-<!-- ===================== 8. XÁC THỰC ===================== -->
-<section class="page">
-  <div class="kicker">Xác thực văn hóa, minh bạch nguồn gốc</div>
-  <h2>Giá trị văn hóa cần được xác thực. Sản phẩm cần có nguồn gốc minh bạch.</h2>
-  <p class="lead">HEXA hướng tới bộ tiêu chí và quy trình quản lý để bảo đảm tính xác thực văn hóa, quyền khai thác và khả năng truy xuất của sản phẩm trong hệ sinh thái. Mỗi sản phẩm trả lời được bốn câu hỏi.</p>
-
-  <div class="layers">
-    <article><span class="lv">Lớp thông tin 1</span><h3>Nguồn gốc di sản</h3><p>Sản phẩm được phát triển từ hiện vật, tư liệu, hình ảnh hay chất liệu văn hóa nào? Bối cảnh lịch sử và ý nghĩa ra sao?</p></article>
-    <article><span class="lv">Lớp thông tin 2</span><h3>Quyền sử dụng và khai thác</h3><p>Ai là chủ thể quyền? Phạm vi sử dụng và căn cứ cấp quyền được xác định thế nào?</p></article>
-    <article><span class="lv">Lớp thông tin 3</span><h3>Độ chính xác văn hóa</h3><p>Thiết kế và nội dung có phản ánh đúng giá trị, bối cảnh và ý nghĩa văn hóa không?</p></article>
-    <article><span class="lv">Lớp thông tin 4</span><h3>Nguồn gốc sản phẩm</h3><p>Ai thiết kế, sản xuất ở đâu, qua những công đoạn nào và đến thị trường qua kênh nào?</p></article>
-  </div>
-
-  <div class="split" style="margin-top:12mm">
-    <div class="side">Nền tảng năng lực</div>
-    <div>
-      <p>HEXA dựa trên năng lực đa ngành và hạ tầng triển khai của VTC, cùng mạng lưới hợp tác chuyên môn với các tổ chức văn hóa và bảo tàng.</p>
-      <p>Đây là cơ sở để HEXA từng bước phát triển giải pháp quản lý dữ liệu, kết nối nguồn lực và minh bạch hóa chuỗi giá trị sản phẩm văn hóa.</p>
-    </div>
-  </div>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>08</span></div>
-</section>
-
-<!-- ===================== 9. TÁC ĐỘNG ===================== -->
-<section class="page">
-  <div class="kicker">Giá trị vượt ra ngoài sản phẩm</div>
-  <h2>Không chỉ làm ra sản phẩm, mà cùng tạo giá trị lâu dài</h2>
-  <p class="lead">HEXA hướng tới tác động tích cực trên ba phương diện.</p>
-
-  <div class="impact">
-    <article><h3>Văn hóa</h3><ul class="plain">
-      <li>Góp phần bảo tồn và phát huy giá trị di sản.</li>
-      <li>Mở rộng khả năng tiếp cận tư liệu văn hóa.</li>
-      <li>Lan tỏa giá trị văn hóa Việt Nam.</li>
-      <li>Khuyến khích sử dụng yếu tố văn hóa chính xác, có trách nhiệm.</li></ul></article>
-    <article><h3>Kinh tế</h3><ul class="plain">
-      <li>Gia tăng giá trị cho sản phẩm và dịch vụ văn hóa.</li>
-      <li>Mở rộng cơ hội kinh doanh cho doanh nghiệp và làng nghề.</li>
-      <li>Thúc đẩy liên kết giữa đầu tư, sản xuất và phân phối.</li>
-      <li>Tạo việc làm, nâng thu nhập cho các bên trong chuỗi cung ứng.</li></ul></article>
-    <article><h3>Xã hội</h3><ul class="plain">
-      <li>Khuyến khích sáng tạo và đổi mới trên nền tảng văn hóa.</li>
-      <li>Duy trì sinh kế và sức sống của làng nghề truyền thống.</li>
-      <li>Đưa cộng đồng đến gần di sản qua sản phẩm và trải nghiệm.</li>
-      <li>Nuôi dưỡng niềm tự hào về văn hóa Việt Nam.</li></ul></article>
-  </div>
-
-  <div class="closing">
-    <svg width="80mm" height="80mm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#C9A36E" stroke-width=".5">
-      <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,18 78,34 78,66 50,82 22,66 22,34"/></g></svg>
-    <p>Khi mỗi bên trong chuỗi giá trị cùng phát triển, di sản không chỉ được bảo tồn mà còn trở thành nguồn lực sống động cho tương lai.</p>
-  </div>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>09</span></div>
-</section>
-
-<!-- ===================== 10. BÌA SAU ===================== -->
-<section class="page back">
-  <svg class="lattice" id="lat-back" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-  <div style="position:relative">
-    <div class="kicker">Đồng hành cùng HEXA</div>
-    <h2>Cùng kết nối nguồn lực, cùng kiến tạo tương lai di sản</h2>
-    <p class="lead">HEXA chào đón tổ chức, doanh nghiệp và cá nhân cùng xây dựng một hệ sinh thái văn hóa mở, nơi mỗi nguồn lực đều có cơ hội đóng góp, phát triển và tạo ra giá trị.</p>
-  </div>
-  <ul class="seek">
-    <li>Bảo tàng và tổ chức văn hóa</li>
-    <li>Nhà nghiên cứu, chuyên gia và nghệ sĩ</li>
-    <li>Nhà thiết kế và đơn vị sáng tạo</li>
-    <li>Doanh nghiệp và nhãn hàng</li>
-    <li>Làng nghề và cơ sở sản xuất</li>
-    <li>Nhà đầu tư và đối tác phân phối</li>
-    <li>Tổ chức công nghệ và giáo dục</li>
-  </ul>
-
-  <div class="contact">
-    <div>
-      <p class="sig">HEXA. Kết nối di sản, kiến tạo giá trị cho hôm nay và mai sau.</p>
-      <dl>
-        <dt>Website</dt><dd>[Điền website]</dd>
-        <dt>Email</dt><dd>[Điền email]</dd>
-        <dt>Điện thoại</dt><dd>[Điền số điện thoại]</dd>
-        <dt>Địa chỉ</dt><dd>[Điền địa chỉ]</dd>
-      </dl>
-      <div class="dev">Đơn vị phát triển: Tổng công ty Truyền thông đa phương tiện (VTC)</div>
-    </div>
-    <div class="qr">Vị trí mã QR</div>
-  </div>
-  <div class="folio"><span>HEXA · Heritage Exchange Alliance</span><span>10</span></div>
+  <div class="stripes"><i></i><i></i><i></i><i></i></div>
 </section>
 
 <script>
-/* Hoa văn lưới lục giác cho bìa trước và bìa sau */
 const NS='http://www.w3.org/2000/svg';
-function hex(cx,cy,r,flat){const p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i+(flat?0:30));p.push((cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2))}return p.join(' ')}
+const el=(p,tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const hex=(cx,cy,r,flat)=>{const p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i+(flat?0:30));p.push((cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2))}return p.join(' ')};
+const icon=(p,id,x,y,s,color)=>{const g=el(p,'g',{transform:`translate(${x},${y}) scale(${s/24})`,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'});el(g,'use',{href:'#'+id,width:24,height:24});return g};
+
+/* Hoa văn lưới lục giác cho bìa */
 function lattice(id,ox,oy,maxD){
-  const s=document.getElementById(id),r=9,w=Math.sqrt(3)*r,g=document.createElementNS(NS,'g');
-  g.setAttribute('fill','none');g.setAttribute('stroke','#C9A36E');
+  const s=document.getElementById(id),r=9,w=Math.sqrt(3)*r,g=el(s,'g',{fill:'none',stroke:'#D2AE78'});
   for(let row=-2;row<24;row++)for(let col=-2;col<16;col++){
-    const cx=col*w+(row%2?w/2:0),cy=row*r*1.5,d=Math.hypot(cx-ox,cy-oy);
-    if(d>maxD)continue;
-    const o=Math.max(0,1-d/maxD);
-    const el=document.createElementNS(NS,'polygon');el.setAttribute('points',hex(cx,cy,r*.94,false));
-    el.setAttribute('stroke-width',(.12+o*.25).toFixed(2));el.setAttribute('opacity',(o*.75).toFixed(2));g.appendChild(el)}
-  /* một lục giác lớn làm điểm neo */
-  const big=document.createElementNS(NS,'polygon');big.setAttribute('points',hex(ox,oy,46,false));
-  big.setAttribute('stroke-width','.5');big.setAttribute('opacity','.9');g.appendChild(big);
-  s.appendChild(g);
+    const cx=col*w+(row%2?w/2:0),cy=row*r*1.5,d=Math.hypot(cx-ox,cy-oy);if(d>maxD)continue;const o=1-d/maxD;
+    el(g,'polygon',{points:hex(cx,cy,r*.94,false),'stroke-width':(.12+o*.22).toFixed(2),opacity:(o*.6).toFixed(2)})}
 }
-lattice('lat-cover',168,70,120);
-lattice('lat-back',196,262,92);
+lattice('lat-cover',105,100,135);
+lattice('lat-back',160,175,120);
 
 /* Sơ đồ hệ sinh thái */
 (function(){
   const s=document.getElementById('eco'),C=300,R=180;
-  const add=(tag,attrs,txt)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt)e.textContent=txt;s.appendChild(e);return e};
-  // vòng ngoài: người tiêu dùng và cộng đồng
-  add('polygon',{points:hex(C,C,272,true),fill:'#EDE5D5',stroke:'#8D352D','stroke-width':1.4,'stroke-dasharray':'5 5'});
-  add('polygon',{points:hex(C,C,R,true),fill:'none',stroke:'#A67C45','stroke-width':1.2});
-  const nodes=[
-    [240,['Di sản','và tư liệu']],[300,['Chuyên môn','và quyền']],[0,['Sáng tạo','và thiết kế']],
-    [60,['Đầu tư','và sản xuất']],[120,['Công nghệ','và truy xuất']],[180,['Phân phối','và thương mại']]];
-  nodes.forEach(([a])=>{const t=a*Math.PI/180;add('line',{x1:C,y1:C,x2:C+R*Math.cos(t),y2:C+R*Math.sin(t),stroke:'#A67C45','stroke-width':1.2})});
-  nodes.forEach(([a,l])=>{const t=a*Math.PI/180,x=C+R*Math.cos(t),y=C+R*Math.sin(t);
-    add('polygon',{points:hex(x,y,62,true),fill:'#173F3A'});
-    add('text',{x,y:y-4,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':15,'font-weight':600,fill:'#F5F0E6'},l[0]);
-    add('text',{x,y:y+15,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':13.5,'font-weight':400,fill:'#E6DCC8'},l[1]);});
-  add('polygon',{points:hex(C,C,78,true),fill:'#F5F0E6',stroke:'#A67C45','stroke-width':2.5});
-  add('text',{x:C,y:C+10,'text-anchor':'middle','font-family':'Cormorant','font-size':38,'font-weight':700,fill:'#173F3A','letter-spacing':2},'HEXA');
-  // nhãn vòng ngoài
-  add('rect',{x:C-112,y:C+222,width:224,height:30,fill:'#F5F0E6'});
-  add('text',{x:C,y:C+242,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':14,'font-weight':600,fill:'#8D352D'},'Người tiêu dùng và cộng đồng');
+  el(s,'polygon',{points:hex(C,C,272,true),fill:'#F2DDD6',stroke:'#8D352D','stroke-width':1.6,'stroke-dasharray':'6 6'});
+  el(s,'polygon',{points:hex(C,C,R,true),fill:'#F5F0E6',stroke:'#A67C45','stroke-width':1.4});
+  const N=[[240,'Di sản','và tư liệu','#173F3A','i-museum'],[300,'Chuyên môn','và quyền','#2F4B6E','i-shield'],[0,'Sáng tạo','và thiết kế','#A67C45','i-pen'],
+           [60,'Đầu tư','và sản xuất','#8D352D','i-vase'],[120,'Công nghệ','và truy xuất','#3E6B64','i-qr'],[180,'Phân phối','và thương mại','#7A5A2E','i-bag']];
+  N.forEach(([a])=>{const t=a*Math.PI/180;el(s,'line',{x1:C,y1:C,x2:C+R*Math.cos(t),y2:C+R*Math.sin(t),stroke:'#A67C45','stroke-width':1.6})});
+  N.forEach(([a,l1,l2,col,ic])=>{const t=a*Math.PI/180,x=C+R*Math.cos(t),y=C+R*Math.sin(t);
+    el(s,'polygon',{points:hex(x,y,64,true),fill:col});
+    icon(s,ic,x-14,y-38,28,'#F5F0E6');
+    el(s,'text',{x,y:y+11,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':14.5,'font-weight':600,fill:'#fff'},l1);
+    el(s,'text',{x,y:y+29,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':12.5,fill:'#F1EADD'},l2)});
+  el(s,'polygon',{points:hex(C,C,80,true),fill:'#F5F0E6',stroke:'#173F3A','stroke-width':3});
+  el(s,'image',{href:'img/logo-mark-green.png',x:C-34,y:C-50,width:68,height:76});
+  el(s,'text',{x:C,y:C+48,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':15,'font-weight':600,fill:'#173F3A','letter-spacing':2},'HEXA');
+  el(s,'rect',{x:C-118,y:C+222,width:236,height:30,fill:'#F5F0E6'});
+  el(s,'text',{x:C,y:C+242,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':14.5,'font-weight':600,fill:'#8D352D'},'Người tiêu dùng và cộng đồng');
+})();
+
+/* Hành trình tám bước, trải trên cả trang đôi (đơn vị mm) */
+(function(){
+  const s=document.getElementById('journey');
+  const P=[['Nguồn gốc','#173F3A','#DCE6E0',20],['Sáng tạo','#7A5A2E','#EFE3CC',112],['Sản xuất','#2F4B6E','#DEE5EE',224],['Thị trường','#8D352D','#F2DDD6',316]];
+  P.forEach(([n,c,t,x],i)=>{el(s,'rect',{x,y:90,width:84,height:128,fill:t});
+    el(s,'rect',{x,y:90,width:84,height:1.6,fill:c});
+    el(s,'text',{x:x+5,y:102,'font-family':'Cormorant','font-weight':700,'font-size':7.5,fill:c},n);
+    el(s,'text',{x:x+79,y:102,'text-anchor':'end','font-family':'Be Vietnam Pro','font-size':3.4,fill:c},`Bước ${i*2+1}–${i*2+2}`)});
+  const S=[
+    ['i-search','Tiếp cận, nghiên cứu','Tìm hiểu, hệ thống hóa hiện vật và tư liệu'],
+    ['i-shield','Làm rõ quyền','Xác định chủ thể quyền, ký thỏa thuận cấp quyền'],
+    ['i-pen','Sáng tạo thiết kế','Nghệ sĩ, nhà thiết kế làm việc với tư liệu'],
+    ['i-chat','Tham vấn văn hóa','Chuyên gia góp ý độ chính xác, sự phù hợp'],
+    ['i-vase','Sản xuất','Làng nghề, nhà sản xuất hoàn thiện sản phẩm'],
+    ['i-qr','Định danh, truy xuất','Lập hồ sơ nguồn gốc, thiết kế, sản xuất'],
+    ['i-bag','Phân phối','Bán lẻ, bảo tàng, du lịch, trong nước và quốc tế'],
+    ['i-people','Đến tay người dùng','Khám phá câu chuyện, chia sẻ giá trị']];
+  const X=[41,83,133,175,245,287,337,379],Y=[128,170,128,170,128,170,128,170];
+  let d=`M${X[0]} ${Y[0]}`;for(let i=1;i<8;i++){const mx=(X[i-1]+X[i])/2;d+=` C${mx} ${Y[i-1]} ${mx} ${Y[i]} ${X[i]} ${Y[i]}`}
+  el(s,'path',{d,fill:'none',stroke:'#A67C45','stroke-width':.8,'stroke-dasharray':'1.2 2.2','stroke-linecap':'round'});
+  S.forEach(([ic,t,dsc],i)=>{const x=X[i],y=Y[i],col=P[i>>1][1];
+    el(s,'polygon',{points:hex(x,y,14,true),fill:col,stroke:'#F5F0E6','stroke-width':1});
+    icon(s,ic,x-5.5,y-8.5,11,'#F5F0E6');
+    el(s,'text',{x,y:y+8.6,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-weight':600,'font-size':4.4,fill:'#fff'},String(i+1));
+    const ty=y+21;
+    el(s,'text',{x,y:ty,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-weight':600,'font-size':4,fill:col},t);
+    const words=dsc.split(' '),lines=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>21){lines.push(cur.trim());cur=w}else cur+=' '+w});lines.push(cur.trim());
+    lines.forEach((ln,j)=>el(s,'text',{x,y:ty+5.2+j*4.2,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-size':3.3,fill:'#3F4B47'},ln));
+  });
+})();
+
+/* Bốn lớp thông tin lồng nhau */
+(function(){
+  const s=document.getElementById('layers'),C=[200,185];
+  const L=[[175,'#DEE5EE','4. Nguồn gốc sản phẩm','#2F4B6E'],[137,'#EFE3CC','3. Độ chính xác văn hóa','#7A5A2E'],[99,'#F2DDD6','2. Quyền sử dụng','#8D352D'],[61,'#173F3A','','']];
+  L.forEach(([r,f])=>el(s,'polygon',{points:hex(C[0],C[1],r,true),fill:f,stroke:'#F5F0E6','stroke-width':3}));
+  for(let i=0;i<3;i++){const ro=L[i][0],ri=L[i+1][0],y=C[1]-0.866*(ro+ri)/2+5;
+    el(s,'text',{x:C[0],y,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-weight':600,'font-size':13.5,fill:L[i][3]},L[i][2])}
+  el(s,'text',{x:C[0],y:C[1]-4,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-weight':600,'font-size':13,fill:'#fff'},'1. Nguồn gốc');
+  el(s,'text',{x:C[0],y:C[1]+14,'text-anchor':'middle','font-family':'Be Vietnam Pro','font-weight':600,'font-size':13,fill:'#fff'},'di sản');
 })();
 </script>
 </body>
